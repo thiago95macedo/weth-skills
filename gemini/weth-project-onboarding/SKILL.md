@@ -179,10 +179,10 @@ Quando o projeto envolver banco de dados relacional, NoSQL ou cache:
 3. **Equipe Multiagente WETH (`orchestrator` + Especialistas):**
    - Na **Fase 1 (Diagnóstico)**, verificar conforme `docs/ADOPTION_GUIDE.md` (§2 e §5) se `<projeto>/.agents/` possui os 5 perfis canônicos (`orchestrator`, `architect`, `developer`, `qa-security`, `reviewer`), `.agents/hooks.json` / `.agents/hooks/`, `.agents/skills/weth-multi-agent-workflow`, e se o `.gitignore` cobre os artefatos de execução paralela (`.worktrees/`, `.agents/state/`, `progress.md` e `.superpowers/`).
    - Na **Fase 2 (quando incluído no plano aprovado)**:
-     - Seguir `docs/ADOPTION_GUIDE.md` (§2 e §5) para disponibilizar os 5 perfis em `<projeto>/.agents/agents/*.md`, `.agents/hooks.json` / `.agents/hooks/` e a skill `weth-multi-agent-workflow` em `<projeto>/.agents/skills/`.
-     - Em projetos já integrados ou legados, realizar sincronização segura via `diff -u` sem sobrescrever customizações locais não previstas no plano.
+     - Seguir `docs/ADOPTION_GUIDE.md` (§2, §4 e §5) para disponibilizar os 5 perfis em `<projeto>/.agents/agents/*.md`, `.agents/hooks.json` / `.agents/hooks/` e a skill `weth-multi-agent-workflow` em `<projeto>/.agents/skills/`. **Importante:** os 5 perfis `.agents/agents/*.md` e os hooks devem ser **cópias físicas** (nunca symlinks, pois o CLI `agy` não descobre agentes locais via symlink e worktrees exigem portabilidade).
+     - Em projetos já integrados ou legados, realizar sincronização segura via `diff -u` / `diff -ru` sem sobrescrever customizações locais não previstas no plano.
      - Adicionar `.worktrees/`, `.agents/state/`, `progress.md` e `.superpowers/` ao `.gitignore` padrão (preservando projetos legados que versionam `.superpowers/`).
-     - Validar integralmente a descoberta executando `agy --agent orchestrator -p "Reply only: OK" --output-format json` na raiz do projeto.
+     - Validar integralmente a descoberta executando `agy --agent orchestrator -p "Reply only: OK" --output-format json` na raiz do projeto e, quando hooks WETH estiverem presentes, `python3 .agents/hooks/test_pre_tool_use.py -v`.
 
 ---
 
@@ -208,7 +208,7 @@ Ao concluir a inspeção, apresente o diagnóstico seguindo este modelo:
 
 #### B. Ações Recomendadas
 - [ ] Criação de `docs/tasks.md` para acompanhamento de fases.
-- [ ] Integração da equipe multiagente WETH (`.agents/agents/{orchestrator,architect,developer,qa-security,reviewer}.md`, `.agents/skills/weth-multi-agent-workflow` e `.gitignore` para `.worktrees/`, `.agents/state/`, `progress.md`).
+- [ ] Integração da equipe multiagente WETH (cópias físicas de `.agents/agents/{orchestrator,architect,developer,qa-security,reviewer}.md`, `.agents/hooks.json` + `.agents/hooks/`, `.agents/skills/weth-multi-agent-workflow` e `.gitignore` para `.worktrees/`, `.agents/state/`, `progress.md`).
 - [ ] Link local para skills especializadas pertinentes à stack (ex.: `design-systems`, `frontend-design`, `emil-design-eng`, `svg-design`, `web-design-guidelines`; `epic-design` se 2.5D; `shadcn` se React/Tailwind), preservando skills de nicho (`openchart`, `opendata-api`) em Tier 2 sob demanda.
 
 #### C. Ações Desnecessárias / Veto Explícito
