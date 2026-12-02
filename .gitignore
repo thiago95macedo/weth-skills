@@ -1,0 +1,18 @@
+# Credenciais e segredos locais
+.env
+.env.*
+*.key
+*.pem
+
+# Artefatos temporários de execução multiagente WETH
+.worktrees/
+.agents/state/
+progress.md
+.superpowers/
+
+# Graphify local index
+graphify-out/
+
+# Python cache
+__pycache__/
+*.py[cod]
