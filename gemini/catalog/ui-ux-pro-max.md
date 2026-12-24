@@ -37,7 +37,7 @@ Documentação técnica da skill de inteligência de design, busca de paletas, t
 ## 4. Estrutura de Arquivos e Execução Independente
 
 ```text
-/home/arcanus/Workspace/skills/gemini/ui-ux-pro-max/
+<CATALOG_ROOT>/ui-ux-pro-max/
 ├── SKILL.md                       # Diretrizes, contrato de consultas e exemplos de CLI
 ├── data/                          # 13 arquivos CSV e 22 stacks em data/stacks/
 ├── references/                    # pro-rules.md e quick-reference.md
@@ -46,7 +46,7 @@ Documentação técnica da skill de inteligência de design, busca de paletas, t
 
 ### Invocação Canônica:
 ```bash
-python3 /home/arcanus/Workspace/skills/gemini/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain>
+python3 <CATALOG_ROOT>/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain>
 ```
 
 ---

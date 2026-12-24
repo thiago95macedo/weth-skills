@@ -58,7 +58,7 @@ Documentação técnica da skill de engenharia de interfaces para o ecossistema 
 
 ## 6. Estrutura de Arquivos
 
-A skill reside canonicamente em `/home/arcanus/Workspace/skills/gemini/frontend-ui-engineering/` e possui a seguinte árvore:
+A skill reside canonicamente em `<CATALOG_ROOT>/frontend-ui-engineering/` e possui a seguinte árvore:
 
 ```text
 skills/gemini/frontend-ui-engineering/
@@ -90,10 +90,10 @@ cd /tmp/frontend-ui-engineering
 git checkout 9d9a216adbc996880e2ca15088605a9a8a15f3f4
 
 # 2. Criar o diretório de destino canônico
-mkdir -p /home/arcanus/Workspace/skills/gemini/frontend-ui-engineering
+mkdir -p <CATALOG_ROOT>/frontend-ui-engineering
 
 # 3. Copiar os arquivos preservando a árvore (sem o diretório .git)
-cp -a SKILL.md README.md agents references /home/arcanus/Workspace/skills/gemini/frontend-ui-engineering/
+cp -a SKILL.md README.md agents references <CATALOG_ROOT>/frontend-ui-engineering/
 
 # 4. Limpar o temporário
 rm -rf /tmp/frontend-ui-engineering
@@ -103,10 +103,10 @@ rm -rf /tmp/frontend-ui-engineering
 
 ## 9. Como Instalar ou Disponibilizar ao Antigravity
 
-No Workspace WETH, a descoberta de skills pelo Antigravity ocorre em `/home/arcanus/Workspace/.agents/skills/`. A disponibilização é feita exclusivamente por link simbólico apontando para a fonte canônica:
+No Workspace WETH, a descoberta de skills pelo Antigravity ocorre em `<WORKSPACE_ROOT>/.agents/skills/`. A disponibilização é feita exclusivamente por link simbólico apontando para a fonte canônica:
 
 ```bash
-ln -s /home/arcanus/Workspace/skills/gemini/frontend-ui-engineering /home/arcanus/Workspace/.agents/skills/frontend-ui-engineering
+ln -s <CATALOG_ROOT>/frontend-ui-engineering <WORKSPACE_ROOT>/.agents/skills/frontend-ui-engineering
 ```
 
 *Não crie cópias físicas da skill dentro de projetos individuais.*

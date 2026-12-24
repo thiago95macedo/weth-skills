@@ -63,7 +63,7 @@ Documentação técnica da suíte de design e refinamento de interfaces Impeccab
 
 ## 6. Estrutura de Arquivos
 
-A skill canônica reside em `/home/arcanus/Workspace/skills/gemini/impeccable/`:
+A skill canônica reside em `<CATALOG_ROOT>/impeccable/`:
 
 ```text
 skills/gemini/impeccable/
@@ -109,11 +109,11 @@ cd /tmp/impeccable
 git checkout a90602e9f6fed600d6d9b18cf78275d66cac7a6c
 
 # 2. Criar o diretório canônico da skill no Workspace
-mkdir -p /home/arcanus/Workspace/skills/gemini/impeccable
+mkdir -p <CATALOG_ROOT>/impeccable
 
 # 3. Copiar os arquivos da skill Gemini e as licenças
-cp -a .gemini/skills/impeccable/* /home/arcanus/Workspace/skills/gemini/impeccable/
-cp -a LICENSE NOTICE.md /home/arcanus/Workspace/skills/gemini/impeccable/
+cp -a .gemini/skills/impeccable/* <CATALOG_ROOT>/impeccable/
+cp -a LICENSE NOTICE.md <CATALOG_ROOT>/impeccable/
 
 # 4. Remover diretório temporário
 rm -rf /tmp/impeccable
@@ -126,7 +126,7 @@ rm -rf /tmp/impeccable
 Disponibilizada via link simbólico no diretório descoberto pelo Antigravity:
 
 ```bash
-ln -s /home/arcanus/Workspace/skills/gemini/impeccable /home/arcanus/Workspace/.agents/skills/impeccable
+ln -s <CATALOG_ROOT>/impeccable <WORKSPACE_ROOT>/.agents/skills/impeccable
 ```
 
 ---
@@ -156,15 +156,15 @@ Por determinação expressa de governança WETH, **nenhum dos seguintes comandos
 ### Como Ativar e Consequências de Cada Recurso:
 
 1. **Inicialização de Projeto (`impeccable init`):**
-   - **Comando:** `/home/arcanus/Workspace/skills/gemini/impeccable/scripts/impeccable init`
+   - **Comando:** `<CATALOG_ROOT>/impeccable/scripts/impeccable init`
    - **O que faz:** Inicia uma entrevista interativa para mapear o propósito do produto, personas e princípios visuais, criando os arquivos `PRODUCT.md` e `DESIGN.md` na raiz do projeto.
    - **Consequência:** Modifica o projeto adicionando documentação normativa que o agente passa a respeitar obrigatoriamente em futuras edições de UI.
 2. **Hooks de Detecção Automática (`impeccable hooks on`):**
-   - **Comando:** `/home/arcanus/Workspace/skills/gemini/impeccable/scripts/impeccable hooks on`
+   - **Comando:** `<CATALOG_ROOT>/impeccable/scripts/impeccable hooks on`
    - **O que faz:** Registra um script pós-edição para inspecionar arquivos CSS/TSX alterados e reportar desvios de design em tempo real.
    - **Consequência:** Aumenta o tempo de ciclo de cada salvamento de arquivo e pode interromper o fluxo se regras de detector forem violadas.
 3. **Doctor de Integridade (`impeccable doctor`):**
-   - **Comando:** `/home/arcanus/Workspace/skills/gemini/impeccable/scripts/impeccable doctor`
+   - **Comando:** `<CATALOG_ROOT>/impeccable/scripts/impeccable doctor`
    - **O que faz:** Avalia a coerência entre `PRODUCT.md`, `DESIGN.md`, arquivos de configuração e o código.
    - **Consequência:** Puramente analítico (leitura), exceto quando solicitado o reparo explícito.
 

@@ -35,7 +35,7 @@ Documentação técnica da skill de engenharia de movimento, física de transiç
 ## 4. Estrutura de Arquivos
 
 ```text
-/home/arcanus/Workspace/skills/gemini/emil-design-eng/
+<CATALOG_ROOT>/emil-design-eng/
 ├── SKILL.md                                        # Princípios de cinemática, regras de GPU e checklist
 └── references/
     └── motion-cheatsheet.md                        # Curvas bézier, tokens de duração e padrões de código

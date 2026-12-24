@@ -64,7 +64,7 @@ Documentação técnica da skill de design e revisão visual baseada no Apple Hu
 
 ## 6. Estrutura de Arquivos
 
-A skill reside canonicamente em `/home/arcanus/Workspace/skills/gemini/apple-design/` com a seguinte estrutura:
+A skill reside canonicamente em `<CATALOG_ROOT>/apple-design/` com a seguinte estrutura:
 
 ```text
 skills/gemini/apple-design/
@@ -105,10 +105,10 @@ cd /tmp/apple-design-skill
 git checkout ff4ebddf0488598723a82bfdce1afb04de0b1c44
 
 # 2. Criar o diretório de destino canônico
-mkdir -p /home/arcanus/Workspace/skills/gemini/apple-design
+mkdir -p <CATALOG_ROOT>/apple-design
 
 # 3. Copiar todos os arquivos preservando referências (excluindo metadados .git e .github)
-cp -a SKILL.md GEMINI.md AGENTS.md README.md .cursorrules references scripts /home/arcanus/Workspace/skills/gemini/apple-design/
+cp -a SKILL.md GEMINI.md AGENTS.md README.md .cursorrules references scripts <CATALOG_ROOT>/apple-design/
 
 # 4. Remover diretório temporário
 rm -rf /tmp/apple-design-skill
@@ -121,7 +121,7 @@ rm -rf /tmp/apple-design-skill
 Disponibilizada via link simbólico no diretório de skills descobertas pelo Antigravity:
 
 ```bash
-ln -s /home/arcanus/Workspace/skills/gemini/apple-design /home/arcanus/Workspace/.agents/skills/apple-design
+ln -s <CATALOG_ROOT>/apple-design <WORKSPACE_ROOT>/.agents/skills/apple-design
 ```
 
 *Importante: Todas as instâncias do agente consom a mesma referência canônica.*

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total_skills": 327,
+  "total_skills": 326,
   "skills": [
     {
       "name": "agency-3d-scene-developer",
@@ -2083,35 +2083,35 @@
     },
     {
       "name": "mantis-meta-agent",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Acts as the persistent supervisor, launching and monitoring the automated review campaign. Use when running a long-running, continuous security review campaign that needs autonomous coordination. Don't use for executing individual review stages directly.",
       "canonical_path": "mantis/mantis-meta-agent/SKILL.md"
     },
     {
       "name": "mantis-patch",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Generates minimal security fixes using transactional isolation (shadow directories or file backups), applies patches, and verifies them. Use when security findings are successfully reproduced and need patches applied and verified. Don't use for initial vulnerability research or reproduction payload generation.",
       "canonical_path": "mantis/mantis-patch/SKILL.md"
     },
     {
       "name": "mantis-pipeline-adapter",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Interactively guides the design and implementation of custom deterministic orchestrator harnesses. Use when a user wants to build their own pipeline to wrap and run Mantis skills reliably. Don't use for executing the default pipeline directly.",
       "canonical_path": "mantis/mantis-pipeline-adapter/SKILL.md"
     },
     {
       "name": "mantis-plan",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Formulates a targeted defensive security reviewing plan based on the active threat model and historical learnings. Use when starting a security review campaign to map the codebase boundaries and generate a roadmap (workspace/plan.json). Don't use for executing code reviews, writing test scripts, or patching code.",
       "canonical_path": "mantis/mantis-plan/SKILL.md"
     },
     {
       "name": "mantis-reflect",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Extracts learnings from execution trajectories at the end of a Mantis loop. Use to parse agent conversations, extract successes, failures, and false assumptions, and append them to workspace/learnings.jsonl. Don't use for analyzing source code or writing patches.",
       "canonical_path": "mantis/mantis-reflect/SKILL.md"
@@ -2125,7 +2125,7 @@
     },
     {
       "name": "mantis-reproduce",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Generates and runs crash reproducers to verify security flaws. Use when viable findings exist and you need to write and execute a script or payload to verify the crash. Don't use for code auditing or patching.",
       "canonical_path": "mantis/mantis-reproduce/SKILL.md"
@@ -2146,21 +2146,21 @@
     },
     {
       "name": "mantis-structural-index",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Builds a content-addressed semantic-unit index from source code for structural context. Use when a pinned or live codebase is available and structural cross-reference data would improve research quality. Don't use for findings analysis, patching, or reporting.",
       "canonical_path": "mantis/mantis-structural-index/SKILL.md"
     },
     {
       "name": "mantis-summarize",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Pre-processes the repository by generating security-focused summaries (mantis-summary.md) for each directory to make planning and research more efficient. Use when starting a review campaign to map the codebase before threat modeling and planning. Don't use for executing code reviews, writing test scripts, or patching code.",
       "canonical_path": "mantis/mantis-summarize/SKILL.md"
     },
     {
       "name": "mantis-threat-model",
-      "tier": "tier-2b-mantis",
+      "tier": "tier-2b-mantis-ref",
       "domain": "security",
       "description": "Synthesizes trust boundaries, attack surfaces, and attacker profiles into a living threat model. Use as Stage B of the Knowledge Base generation process, reading architecture and entity definitions from the KB. Don't use for analyzing source code or extracting raw learnings from JSONL files.",
       "canonical_path": "mantis/mantis-threat-model/SKILL.md"
@@ -2225,7 +2225,7 @@
       "name": "weth-agent-coordination",
       "tier": "tier-1",
       "domain": "orchestration",
-      "description": "Coordena a seleção inteligente e contextual de especialistas, agentes e skills do catálogo WETH, Agency Agents, Google Mantis e do ecossistema WETH / WETH ERP. Use sempre que interpretar uma tarefa de desenvolvimento, engenharia de software, módulos WETH (ORM, Owl 3, ACLs, QWeb, segurança), frontend, backend, infraestrutura, segurança, faturamento WHMCS, QA, produto ou estratégia, identificando os domínios necessários, combinando competências complementares, evitando acionamentos redundantes, resolvendo conflitos conforme a hierarquia WETH e consolidando a entrega de forma unificada e silenciosa.",
+      "description": "Coordenação global de engenharia para o agente principal em sessão única. Interpreta demandas técnicas, lê a identidade local do projeto (AGENTS.md), descobre e consulta skills especializadas sob demanda via skills-index.json (Progressive Disclosure), combina domínios com parcimônia e resolve conflitos pela hierarquia normativa de cinco níveis, mantendo a autonomia de cada repositório.",
       "canonical_path": "weth-agent-coordination/SKILL.md"
     },
     {
@@ -2241,13 +2241,6 @@
       "domain": "weth-erp",
       "description": "House rules for WETH addon code: module structure, manifest, Python/ORM, fields, controllers, XML views and data, QWeb reports, access rights and record rules, performance, tests. Use when writing or reviewing any file in a WETH addon outside static/ (for the JavaScript, Owl templates and SCSS under static/, see weth-web-guidelines).",
       "canonical_path": "weth_sgi_skills/weth-guidelines/SKILL.md"
-    },
-    {
-      "name": "weth-multi-agent-workflow",
-      "tier": "tier-1",
-      "domain": "orchestration",
-      "description": "Fluxo operacional padrão WETH × Superpowers para triagem sob demanda, ledger persistente, paralelismo seguro em Git worktrees, revisão em dois estágios e verificação com evidência.",
-      "canonical_path": "weth-multi-agent-workflow/SKILL.md"
     },
     {
       "name": "weth-project-onboarding",

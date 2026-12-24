@@ -21,8 +21,8 @@ Documentação técnica da skill canônica transversal de governança profission
 ## 2. Repositório de Origem
 
 * **Origem:** Desenvolvida nativamente como competência transversal do ambiente Antigravity.
-* **Repositório Canônico:** `/home/arcanus/Workspace/skills/gemini/professional-technical-operations/`
-* **Exposição Global:** Symlink em `/home/arcanus/.gemini/config/skills/professional-technical-operations`
+* **Repositório Canônico:** `<CATALOG_ROOT>/professional-technical-operations/`
+* **Exposição Global:** Symlink em `~/.gemini/config/skills/professional-technical-operations`
 * **Padrão Normativo:** Alinhada com a arquitetura de governança descrita em [`catalog/synchronization-and-governance.md`](./synchronization-and-governance.md).
 
 ---

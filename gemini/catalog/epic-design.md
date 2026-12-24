@@ -5,7 +5,7 @@ Documentação técnica da skill `epic-design` (Tier 1) para experiências web 2
 ## 1. Nome e Finalidade
 * **Identificador:** `epic-design`
 * **Classificação:** Tier 1 (`domain: design`)
-* **Fonte Canônica:** `/home/arcanus/Workspace/skills/gemini/epic-design/SKILL.md`
+* **Fonte Canônica:** `<CATALOG_ROOT>/epic-design/SKILL.md`
 * **Finalidade:**
   - Construção de landing pages e showcases imersivos com parallax em 6 níveis de profundidade, pinned sections, stacking cards, timelines vinculadas ao scroll e clip-path reveals sem WebGL.
 

@@ -5,7 +5,7 @@ Documentação técnica da skill `opendata-api` (Tier 2 — Sob Demanda) para co
 ## 1. Nome e Finalidade
 * **Identificador:** `opendata-api`
 * **Classificação:** Tier 2 (`domain: data`, sem symlink global em `.agents/skills/`)
-* **Fonte Canônica:** `/home/arcanus/Workspace/skills/gemini/opendata-api/SKILL.md`
+* **Fonte Canônica:** `<CATALOG_ROOT>/opendata-api/SKILL.md`
 * **Finalidade:**
   - Consulta de datasets em Parquet via API REST com suporte a DuckDB (filtros, ordenação, agregação, inspeção de colunas e exportação JSON/CSV/TSV/XLSX).
 

@@ -30,30 +30,34 @@ Documentação técnica da integração seletiva da suíte de segurança Google 
 ## 3. Licença
 
 * **Licença Oficial:** **Apache License 2.0**
-* **Arquivo de Licença Upstream:** Preservado na íntegra em `/home/arcanus/Workspace/skills/gemini/mantis/LICENSE`.
+* **Arquivo de Licença Upstream:** Preservado na íntegra em `<CATALOG_ROOT>/mantis/LICENSE`.
 
 ---
 
 ## 4. Classificação das Competências Mantis Integradas
 
-Todos os **19 diretórios `mantis-*`** presentes no repositório oficial residem em `/home/arcanus/Workspace/skills/gemini/mantis/` (sendo **1** exposto no *Tier 1* e **18** mantidos sob demanda no *Tier 2* / referência metodológica, com o **harness Python autônomo removido**). As especialidades cognitivas principais e ativas são:
+Os diretórios `mantis-*` residem em `<CATALOG_ROOT>/mantis/` e são classificados em `catalog/skills-index.json` em três níveis distintos para evitar acionamento acidental de fluxos de harness:
+
+* **`tier-1`:** `mantis-advise` (consultoria preventiva ativa sob demanda).
+* **`tier-2b-mantis` (acionáveis):** `mantis-review`, `mantis-critic`, `mantis-history`, `mantis-architecture`, `mantis-researcher`, `mantis-dedupe`, `mantis-calibrate`, `mantis-chain`, `mantis-report`.
+* **`tier-2b-mantis-ref` (apenas referência metodológica — não acionar como fluxo executável):** `mantis-reproduce`, `mantis-patch`, `mantis-plan`, `mantis-threat-model`, `mantis-summarize`, `mantis-structural-index`, `mantis-reflect`, `mantis-meta-agent`, `mantis-pipeline-adapter`.
 
 | Skill | Papel no Ciclo de Vida | Classificação WETH |
 | :--- | :--- | :--- |
-| **`mantis-advise`** | **Consultor Proativo e Remediacão:** Orientação de segurança em tempo de edição de código e refatoração segura. | **Tier 1 (Ativa em `.agents/skills/`)** |
-| **`mantis-review`** | **Validador Factual:** Revisa achados brutos contra o código-fonte, eliminando alucinações e ruídos. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-critic`** | **Filtro de Viabilidade em Produção:** Descarta armadilhas de depuração (debug-only code, assertion traps). | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-history`** | **Mineração de Histórico Git:** Analisa commits antigos, PRs de security fixes e linhagens de regressão. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-architecture`** | **Modelagem de Limites de Confiança:** Mapeia a arquitetura da aplicação em Knowledge Base estruturada. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-researcher`** | **Auditoria Estática Orientada:** Pesquisa defensiva guiada em código de produção. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-dedupe`** | **Desduplicação:** Consolida múltiplos achados com a mesma causa-raiz. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-calibrate`** | **Cálculo de Risco Contextual:** Avalia a severidade empírica real em vez de CVSS teórico. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-chain`** | **Análise de Encadeamento:** Verifica se falhas menores combinam em um vetor crítico. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-report`** | **Relatório Estruturado:** Gera documentação técnica defensiva de auditoria. | **Tier 2 (Canônica sob demanda)** |
-| **`mantis-reproduce`** | **Metodologia de Teste de Regressão:** Orienta a formulação de testes reproduzíveis (execução automatizada bloqueada). | **Referência Metodológica** |
-| **`mantis-patch`** | **Princípio do Menor Patch:** Orienta a síntese de correções atômicas e mínimas (subordinada à revisão humana). | **Referência Metodológica** |
+| **`mantis-advise`** | **Consultor Proativo e Remediação:** Orientação de segurança em tempo de edição de código e refatoração segura. | **Tier 1 (`tier-1`, sob demanda)** |
+| **`mantis-review`** | **Validador Factual:** Revisa achados brutos contra o código-fonte, eliminando alucinações e ruídos. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-critic`** | **Filtro de Viabilidade em Produção:** Descarta armadilhas de depuração (debug-only code, assertion traps). | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-history`** | **Mineração de Histórico Git:** Analisa commits antigos, PRs de security fixes e linhagens de regressão. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-architecture`** | **Modelagem de Limites de Confiança:** Mapeia a arquitetura da aplicação em Knowledge Base estruturada. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-researcher`** | **Auditoria Estática Orientada:** Pesquisa defensiva guiada em código de produção. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-dedupe`** | **Desduplicação:** Consolida múltiplos achados com a mesma causa-raiz. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-calibrate`** | **Cálculo de Risco Contextual:** Avalia a severidade empírica real em vez de CVSS teórico. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-chain`** | **Análise de Encadeamento:** Verifica se falhas menores combinam em um vetor crítico. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-report`** | **Relatório Estruturado:** Gera documentação técnica defensiva de auditoria. | **Tier 2 (`tier-2b-mantis`)** |
+| **`mantis-reproduce`** | **Metodologia de Teste de Regressão:** Orienta a formulação de testes reproduzíveis (execução automatizada bloqueada). | **Referência (`tier-2b-mantis-ref`)** |
+| **`mantis-patch`** | **Princípio do Menor Patch:** Orienta a síntese de correções atômicas e mínimas (subordinada à revisão humana). | **Referência (`tier-2b-mantis-ref`)** |
 
-Os outros **7 diretórios** presentes no disco (`mantis-plan`, `mantis-threat-model`, `mantis-summarize`, `mantis-structural-index`, `mantis-reflect`, `mantis-meta-agent` e `mantis-pipeline-adapter`) compõem o conjunto completo de 19 diretórios `mantis-*`, atuando exclusivamente como documentação de apoio analítico e referência metodológica (sem execução do orquestrador Python).
+Os outros 7 diretórios (`mantis-plan`, `mantis-threat-model`, `mantis-summarize`, `mantis-structural-index`, `mantis-reflect`, `mantis-meta-agent` e `mantis-pipeline-adapter`) também recebem `tier-2b-mantis-ref` em `skills-index.json`, atuando exclusivamente como documentação de apoio analítico (sem execução do orquestrador Python).
 
 ---
 
@@ -72,7 +76,7 @@ Os outros **7 diretórios** presentes no disco (`mantis-plan`, `mantis-threat-mo
 
 ## 6. Estrutura de Arquivos
 
-A suíte reside canonicamente em `/home/arcanus/Workspace/skills/gemini/mantis/` (19 diretórios `mantis-*` no disco; sem `reference/`):
+A suíte reside canonicamente em `<CATALOG_ROOT>/mantis/` (19 diretórios `mantis-*` no disco; sem `reference/`):
 
 ```text
 skills/gemini/mantis/

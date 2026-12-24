@@ -5,7 +5,7 @@ Documentação técnica da skill `svg-design` (Tier 1) para criação e otimiza�
 ## 1. Nome e Finalidade
 * **Identificador:** `svg-design`
 * **Classificação:** Tier 1 (`domain: design`)
-* **Fonte Canônica:** `/home/arcanus/Workspace/skills/gemini/svg-design/SKILL.md`
+* **Fonte Canônica:** `<CATALOG_ROOT>/svg-design/SKILL.md`
 * **Finalidade:**
   - Criação e edição manual de logos, ícones e gráficos SVG limpos (`xmlns`, `viewBox`, `currentColor`, paths otimizados e aceleração GPU), evitando exportações pesadas de ferramentas externas.
 

@@ -1,6 +1,6 @@
 # Catálogo de Departamentos e Especialistas — Agency Agents WETH
 
-Este catálogo reúne todos os **18 departamentos oficiais** e os **283 especialistas** integrados ao ecossistema Google Gemini / Antigravity da WETH a partir do projeto [Agency Agents](https://github.com/msitarzewski/agency-agents).
+Este catálogo reúne os departamentos e especialistas integrados ao ecossistema Google Gemini / Antigravity da WETH a partir do projeto [Agency Agents](https://github.com/msitarzewski/agency-agents) e indexados em `catalog/skills-index.json` (`tier: "tier-2a-agency"`).
 
 Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coordination`](./weth-agent-coordination.md).
 
@@ -10,7 +10,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 6
 - **Tema:** GraduationCap | Cor de Identificação: `#8B5CF6`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/academic/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/academic/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -27,7 +27,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 10
 - **Tema:** PenTool | Cor de Identificação: `#EC4899`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/design/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/design/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -48,7 +48,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 66
 - **Tema:** Code | Cor de Identificação: `#3B82F6`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/engineering/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/engineering/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -125,7 +125,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 5
 - **Tema:** DollarSign | Cor de Identificação: `#22C55E`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/finance/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/finance/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -141,7 +141,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 21
 - **Tema:** Gamepad2 | Cor de Identificação: `#A855F7`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/game-development/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/game-development/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -173,7 +173,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 13
 - **Tema:** Map | Cor de Identificação: `#14B8A6`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/gis/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/gis/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -197,7 +197,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 3
 - **Tema:** Stethoscope | Cor de Identificação: `#0D9488`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/healthcare/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/healthcare/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -211,7 +211,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 37
 - **Tema:** Megaphone | Cor de Identificação: `#F97316`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/marketing/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/marketing/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -259,7 +259,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 7
 - **Tema:** Target | Cor de Identificação: `#EAB308`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/paid-media/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/paid-media/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -277,7 +277,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 6
 - **Tema:** Box | Cor de Identificação: `#D946EF`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/product/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/product/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -294,7 +294,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 7
 - **Tema:** ClipboardList | Cor de Identificação: `#0EA5E9`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/project-management/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/project-management/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -312,7 +312,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 1
 - **Tema:** Search | Cor de Identificação: `#7C3AED`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/research/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/research/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -324,7 +324,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 9
 - **Tema:** TrendingUp | Cor de Identificação: `#10B981`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/sales/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/sales/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -344,7 +344,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 12
 - **Tema:** ShieldCheck | Cor de Identificação: `#EF4444`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/security/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/security/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -367,7 +367,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 6
 - **Tema:** Boxes | Cor de Identificação: `#06B6D4`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/spatial-computing/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/spatial-computing/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -384,7 +384,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 59
 - **Tema:** Sparkles | Cor de Identificação: `#6366F1`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/specialized/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/specialized/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -454,7 +454,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 6
 - **Tema:** LifeBuoy | Cor de Identificação: `#84CC16`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/support/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/support/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |
@@ -471,7 +471,7 @@ Cada especialista opera sob a camada de coordenação canônica [`weth-agent-coo
 
 - **Total de Especialistas:** 9
 - **Tema:** FlaskConical | Cor de Identificação: `#F59E0B`
-- **Localização Canônica:** `/home/arcanus/Workspace/skills/gemini/agency-agents/testing/`
+- **Localização Canônica:** `<CATALOG_ROOT>/agency-agents/testing/`
 
 | Identificador da Skill | Nome Original | Responsabilidade Principal |
 | :--- | :--- | :--- |

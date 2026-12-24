@@ -60,7 +60,7 @@ Documentação técnica da skill de auditoria de segurança e análise defensiva
 
 ## 6. Estrutura de Arquivos
 
-A skill reside canonicamente em `/home/arcanus/Workspace/skills/gemini/security-audit/`:
+A skill reside canonicamente em `<CATALOG_ROOT>/security-audit/`:
 
 ```text
 skills/gemini/security-audit/
@@ -106,12 +106,12 @@ cd /tmp/security-audit-skill
 git checkout c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
 
 # 2. Criar diretório canônico da skill
-mkdir -p /home/arcanus/Workspace/skills/gemini/security-audit
+mkdir -p <CATALOG_ROOT>/security-audit
 
 # 3. Copiar a pasta da skill e licenças preservando arquivos auxiliares
-cp -a skills/security-audit/* /home/arcanus/Workspace/skills/gemini/security-audit/
-cp -a LICENSE /home/arcanus/Workspace/skills/gemini/security-audit/
-cp -a README.md /home/arcanus/Workspace/skills/gemini/security-audit/README.upstream.md
+cp -a skills/security-audit/* <CATALOG_ROOT>/security-audit/
+cp -a LICENSE <CATALOG_ROOT>/security-audit/
+cp -a README.md <CATALOG_ROOT>/security-audit/README.upstream.md
 
 # 4. Limpar temporário
 rm -rf /tmp/security-audit-skill
@@ -124,7 +124,7 @@ rm -rf /tmp/security-audit-skill
 Disponibilizada via link simbólico no diretório descoberto pelo Antigravity:
 
 ```bash
-ln -s /home/arcanus/Workspace/skills/gemini/security-audit /home/arcanus/Workspace/.agents/skills/security-audit
+ln -s <CATALOG_ROOT>/security-audit <WORKSPACE_ROOT>/.agents/skills/security-audit
 ```
 
 ---

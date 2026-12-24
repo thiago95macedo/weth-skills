@@ -20,7 +20,7 @@ Documentação técnica da skill canônica de desenvolvimento, extensão e segur
 ## 2. Repositório de Origem
 
 * **Origem:** Desenvolvida nativamente pela equipe WETH durante a arquitetura da plataforma HostWETH e servidores MCP.
-* **Repositório Canônico:** `/home/arcanus/Workspace/skills/gemini/whmcs-development/`
+* **Repositório Canônico:** `<CATALOG_ROOT>/whmcs-development/`
 * **Versão de Produção Alvo:** WHMCS **9.0.4** sobre **PHP 8.3** com ionCube Loader.
 
 ---
@@ -36,7 +36,7 @@ Documentação técnica da skill canônica de desenvolvimento, extensão e segur
 
 * **Versão:** `1.0.0`
 * **Data de Criação:** `08 de Novembro de 2026`
-* **Rastreabilidade:** Promovida a partir de `/home/arcanus/Workspace/clientes/hostweth/whmcs/.agents/skills/whmcs-development/`.
+* **Rastreabilidade:** Promovida a partir de `<WORKSPACE_ROOT>/clientes/hostweth/whmcs/.agents/skills/whmcs-development/`.
 
 ---
 
@@ -55,7 +55,7 @@ Documentação técnica da skill canônica de desenvolvimento, extensão e segur
 
 ## 6. Estrutura de Arquivos
 
-A skill canônica reside em `/home/arcanus/Workspace/skills/gemini/whmcs-development/`:
+A skill canônica reside em `<CATALOG_ROOT>/whmcs-development/`:
 
 ```text
 skills/gemini/whmcs-development/
@@ -74,7 +74,7 @@ skills/gemini/whmcs-development/
 ## 7. Dependências
 
 * **Ambiente de Execução:** Container PHP 8.3 com extensão `ionCube Loader` e extensão PDO MySQL ativa.
-* **Servidores MCP Complementares:** `whmcs`, `whm` e `cpanel` (em `/home/arcanus/Workspace/mcp-server/`).
+* **Servidores MCP Complementares:** `whmcs`, `whm` e `cpanel` (em `<WORKSPACE_ROOT>/mcp-server/`).
 
 ---
 
@@ -83,7 +83,7 @@ skills/gemini/whmcs-development/
 Sendo uma skill nativa WETH, sua fonte canônica é mantida centralmente no Workspace. Para reproduzir em nova estação:
 
 ```bash
-mkdir -p /home/arcanus/Workspace/skills/gemini/whmcs-development/references
+mkdir -p <CATALOG_ROOT>/whmcs-development/references
 # Copiar arquivos SKILL.md e references/*.md a partir do backup canônico
 ```
 
@@ -95,13 +95,13 @@ A skill é disponibilizada via link simbólico no diretório central de skills d
 
 ```bash
 # Na raiz do Workspace:
-ln -s /home/arcanus/Workspace/skills/gemini/whmcs-development /home/arcanus/Workspace/.agents/skills/whmcs-development
+ln -s <CATALOG_ROOT>/whmcs-development <WORKSPACE_ROOT>/.agents/skills/whmcs-development
 
 # No subprojeto WHMCS:
-ln -s /home/arcanus/Workspace/skills/gemini/whmcs-development /home/arcanus/Workspace/clientes/hostweth/whmcs/.agents/skills/whmcs-development
+ln -s <CATALOG_ROOT>/whmcs-development <WORKSPACE_ROOT>/clientes/hostweth/whmcs/.agents/skills/whmcs-development
 
 # No subprojeto MCP Server:
-ln -s /home/arcanus/Workspace/skills/gemini/whmcs-development /home/arcanus/Workspace/mcp-server/.agents/skills/whmcs-development
+ln -s <CATALOG_ROOT>/whmcs-development <WORKSPACE_ROOT>/mcp-server/.agents/skills/whmcs-development
 ```
 
 ---

@@ -9,14 +9,14 @@ Este documento estabelece a política operacional de governança, autoridade can
 O diretório central abaixo é a **única fonte oficial e de verdade** para o catálogo compartilhado de skills WETH:
 
 ```text
-/home/arcanus/Workspace/skills/gemini/
+<CATALOG_ROOT>/   (resolvido dinamicamente via path-resolution.md)
 ```
 
 ### O catálogo central é responsável por manter:
-1. **Tier 1 (Core Skills):** Diretrizes de infraestrutura, coordenação inteligente, engenharia frontend, design Apple, auditoria de segurança e desenvolvimento WHMCS.
-2. **Tier 2 (Agency Agents):** O catálogo completo com 18 departamentos e 283 especialistas sob demanda (`skills/gemini/agency-agents/`).
-3. **Tier 2 (Google Mantis Cognitivo):** A suíte de raciocínio de segurança proativa e defensiva sob demanda (`skills/gemini/mantis/`).
-4. **Metadados e Catálogos:** Documentações formais de cada especialidade em `skills/gemini/catalog/`.
+1. **Tier 1 (Core Skills):** Diretrizes de infraestrutura, coordenação inteligente, engenharia frontend, design, auditoria de segurança e desenvolvimento WHMCS.
+2. **Tier 2 (Agency Agents):** O catálogo de especialistas sob demanda (`<CATALOG_ROOT>/agency-agents/`).
+3. **Tier 2 (Google Mantis Cognitivo):** A suíte de raciocínio de segurança proativa e defensiva sob demanda (`<CATALOG_ROOT>/mantis/`, distinguindo acionáveis de `tier-2b-mantis-ref`).
+4. **Metadados e Catálogos:** Documentações formais de cada especialidade em `<CATALOG_ROOT>/catalog/`.
 
 ---
 
@@ -26,7 +26,7 @@ Diferentes repositórios do Workspace consomem skills de acordo com suas respons
 
 | Repositório Consumidor | Ponto de Descoberta | Skills Locais Mantidas | Relação com a Fonte Canônica |
 | :--- | :--- | :--- | :--- |
-| **Workspace Raiz** | `/home/arcanus/Workspace/.agents/skills/` | Links simbólicos para 1 skill Tier 0 (`professional-technical-operations`) + 15 skills Tier 1 (16 symlinks no total); `ui-ux-pro-max` permanece sem symlink global | Aponta diretamente para a fonte canônica central. |
+| **Workspace Raiz** | `~/.gemini/config/skills/` (globais) e `skills-index.json` (sob demanda) | 4 skills transversais globais em `~/.gemini/config/skills/` (`weth-agent-coordination`, `weth-project-onboarding`, `workspace-infrastructure`, `professional-technical-operations`); `<WORKSPACE_ROOT>/.agents/skills/` mantido limpo sem symlinks redundantes | Descoberta sob demanda diretamente na fonte canônica central (`<CATALOG_ROOT>`). |
 | **HostWETH / WHMCS** (`clientes/hostweth/whmcs`) | `.agents/skills/` | `whmcs-development`, `frontend-ui-engineering`, `gsap-*`, `ui-ux-pro-max`, `weth-agent-coordination` (link) | Mantém cópia física versionada de `whmcs-development`. O link simbólico para `weth-agent-coordination` acessa a coordenação central. |
 | **WETH MCP Server** (`mcp-server`) | `.agents/skills/` | `weth-mcp-architecture`, `weth-cpanel-whm`, `weth-infrastructure-operations`, `weth-security-governance`, `weth-testing-quality`, `weth-documentation`, `whmcs-development`, `weth-agent-coordination` (link) | Mantém 6 skills especializadas exclusivas do domínio MCP e cópia física versionada de `whmcs-development`. Link para coordenação central. |
 
@@ -36,7 +36,7 @@ Diferentes repositórios do Workspace consomem skills de acordo com suas respons
 
 > [!IMPORTANT]
 > **Dependência Local dos Links Simbólicos:**
-> Os links simbólicos `.agents/skills/weth-agent-coordination` apontam para caminhos absolutos no host (`/home/arcanus/Workspace/...`).
+> Os links simbólicos `.agents/skills/weth-agent-coordination` apontam para caminhos locais do host (`<CATALOG_ROOT>/...`).
 > - **No ambiente local atual:** Funcionam perfeitamente para descoberta nativa em sessões iniciadas diretamente nos subprojetos.
 > - **Em outras máquinas ou clones externos:** Links simbólicos que referenciam o Workspace local quebram caso o projeto seja clonado isoladamente fora desta estação de trabalho.
 > - **Estratégia para Distribuição Externa:** Caso qualquer subprojeto venha a ser distribuído de forma autônoma fora deste Workspace, a coordenação deve ser empacotada localmente (*vendoring* dos arquivos físicos) ou gerenciada via submódulo/plugin.
@@ -46,7 +46,7 @@ Diferentes repositórios do Workspace consomem skills de acordo com suas respons
 ## 4. Autoridade Canônica vs. Customizações Locais
 
 1. **Skills Compartilhadas (ex.: `whmcs-development`):**
-   - A fonte central `/home/arcanus/Workspace/skills/gemini/whmcs-development/` é a referência oficial para padrões de arquitetura, Capsule DBAL, ciclo de hooks e segurança.
+   - A fonte central `<CATALOG_ROOT>/whmcs-development/` é a referência oficial para padrões de arquitetura, Capsule DBAL, ciclo de hooks e segurança.
    - Atualizações centrais de diretrizes compartilhadas devem ser propagadas periodicamente para as cópias locais.
 2. **Skills Especializadas Locais (ex.: `mcp-server/.agents/skills/weth-*` e temas WHMCS):**
    - As skills especializadas locais pertencem ao ciclo de vida e às responsabilidades técnicas exclusivas de seus respectivos subprojetos.
@@ -61,14 +61,14 @@ Para verificar se uma cópia local de skill diverge da referência canônica cen
 
 ### Exemplo 1: Comparar `whmcs-development` no WHMCS com a fonte canônica
 ```bash
-diff -ru /home/arcanus/Workspace/clientes/hostweth/whmcs/.agents/skills/whmcs-development \
-         /home/arcanus/Workspace/skills/gemini/whmcs-development
+diff -ru <WORKSPACE_ROOT>/clientes/hostweth/whmcs/.agents/skills/whmcs-development \
+         <CATALOG_ROOT>/whmcs-development
 ```
 
 ### Exemplo 2: Comparar `whmcs-development` no MCP Server com a fonte canônica
 ```bash
-diff -ru /home/arcanus/Workspace/mcp-server/.agents/skills/whmcs-development \
-         /home/arcanus/Workspace/skills/gemini/whmcs-development
+diff -ru <WORKSPACE_ROOT>/mcp-server/.agents/skills/whmcs-development \
+         <CATALOG_ROOT>/whmcs-development
 ```
 
 Se a saída for vazia ou indicar apenas diferenças insignificantes (ex.: quebras de linha no final do arquivo), as árvores estão sincronizadas. Se houver blocos `+` e `-`, analise cada alteração antes de mesclar.
@@ -99,18 +99,18 @@ Ao disponibilizar uma nova competência a um subprojeto (ex.: adicionar `fronten
 2. **Escolher o Método de Disponibilização:**
    - **Link Simbólico:** Recomendado para ambientes de desenvolvimento no Workspace host onde o repositório permanece no monorepo local:
      ```bash
-     ln -s /home/arcanus/Workspace/skills/gemini/<nome-da-skill> \
-           /home/arcanus/Workspace/<projeto>/.agents/skills/<nome-da-skill>
+     ln -s <CATALOG_ROOT>/<nome-da-skill> \
+           <WORKSPACE_ROOT>/<projeto>/.agents/skills/<nome-da-skill>
      ```
-   - **Cópia Física Versionada:** Obrigatório se o subprojeto for versionado e clonado externamente em outros hosts sem acesso a `/home/arcanus/Workspace/`.
-3. **Atualizar o [AGENTS.md](file:///home/arcanus/Workspace/AGENTS.md) do Subprojeto:**
+   - **Cópia Física Versionada:** Obrigatório se o subprojeto for versionado e clonado externamente em outros hosts sem acesso a `<WORKSPACE_ROOT>/`.
+3. **Atualizar o [AGENTS.md](file://<WORKSPACE_ROOT>/AGENTS.md) do Subprojeto:**
    - Adicionar o roteamento e a descrição da nova especialidade nas regras operacionais locais.
 
 ---
 
-## 8. Precedência dos 4 Gates em Fluxo Multiagente (`weth_ai_engineering`)
+## 8. Precedência dos 4 Gates na Governança WETH
 
-Quando uma sessão opera sob o fluxo multiagente padrão definido em `weth_ai_engineering` (`weth-multi-agent-workflow` / `docs/GOVERNANCE.md`), a precedência dos **4 Gates de Aprovação Humana Obrigatória** sobrepõe-se a qualquer recomendação de skill ou decisão operacional autônoma (`Ruling`):
+Em qualquer sessão operando sob governança WETH, a precedência dos **4 Gates de Aprovação Humana Obrigatória** sobrepõe-se a qualquer recomendação de skill ou decisão operacional autônoma:
 
 1. **Gate 1 — Arquitetura e Escopo:** aprovação inicial do plano/spec, mudanças arquiteturais relevantes, alterações em contratos públicos, mudanças em regras de negócio críticas ou plano inviável.
 2. **Gate 2 — Segurança e Permissões:** alteração de controles de segurança, acesso/exposição/manipulação de credenciais, mudanças de ACLs e permissões, ou execução fora do ambiente autorizado/sandbox (`--dangerously-skip-permissions` é proibido).

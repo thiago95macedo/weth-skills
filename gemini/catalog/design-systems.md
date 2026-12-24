@@ -5,7 +5,7 @@ Documentação técnica da skill `design-systems` (Tier 1) para seleção, adapt
 ## 1. Nome e Finalidade
 * **Identificador:** `design-systems`
 * **Classificação:** Tier 1 (`domain: design`)
-* **Fonte Canônica:** `/home/arcanus/Workspace/skills/gemini/design-systems/SKILL.md`
+* **Fonte Canônica:** `<CATALOG_ROOT>/design-systems/SKILL.md`
 * **Finalidade:**
   - Biblioteca curada com 59 sistemas `DESIGN.md` reais (Linear, Vercel, Apple, Stripe, Supabase, etc.).
   - Auto-detecção de categoria de projeto, inspeção de assets e validação via quality gates.

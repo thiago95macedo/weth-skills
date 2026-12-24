@@ -1,27 +1,27 @@
 # Catálogo de Skills Gemini — weth-agent-coordination
 
-Documentação técnica da skill canônica de coordenação inteligente e seleção contextual de especialistas para o ecossistema Google Gemini / Antigravity no ambiente de desenvolvimento WETH.
+Documentação técnica da skill canônica de **coordenação global de engenharia** para o agente principal (Google Gemini / Antigravity, em sessão única), operando em um ambiente único com projetos autônomos.
 
 ---
 
 ## 1. Nome e Finalidade
 
 * **Identificador da Skill:** `weth-agent-coordination`
-* **Nome de Exibição:** WETH Intelligent Agent & Skill Coordinator
+* **Nome de Exibição:** WETH Global Engineering Coordinator
 * **Finalidade:**
-  - Atuar como a camada central de inteligência e roteamento contextual do Gemini/Antigravity nos projetos WETH.
-  - Interpretar as solicitações técnicas e funcionais do usuário, identificando o domínio principal, tecnologias, complexidade e riscos.
-  - Selecionar e combinar dinamicamente os especialistas mais qualificados do catálogo integrado (tanto as skills canônicas WETH quanto os 283 agentes do Agency Agents).
-  - Evitar acionamentos desnecessários ou reuniões artificiais de agentes, aplicando parcimônia e proporcionalidade ao escopo da demanda.
-  - Resolver conflitos técnicos aplicando a hierarquia normativa inegociável WETH.
-  - Consolidar as orientações multidisciplinares em uma entrega coesa, unificada e sem declarações enganosas sobre execuções paralelas inexistentes.
+  - Orientar o agente principal (sessão única) a interpretar demandas técnicas, ler a identidade local do projeto (`AGENTS.md`) e consultar skills especializadas sob demanda.
+  - Estruturar o conhecimento em três níveis (**Global**, **Compartilhado** e **Local**), evitando carregamento desnecessário de contexto (*Progressive Disclosure* via `skills-index.json`).
+  - Selecionar e combinar competências pertinentes com parcimônia, tratando Agency Agents e Google Mantis como fontes opcionais de conhecimento.
+  - Aplicar regras de domínio específico (WHMCS, WETH/SGI, infraestrutura compartilhada) **somente quando o contexto do projeto justificar**.
+  - Resolver conflitos aplicando a hierarquia normativa de cinco níveis por escopo (Usuário → Governança Global → Projeto → Skills → Externas).
+  - Consolidar as orientações em uma entrega técnica única, sem pressupostos de orquestração multiagente ou declarações enganosas sobre execuções paralelas inexistentes.
 
 ---
 
 ## 2. Repositório de Origem
 
 * **Origem:** Desenvolvida nativamente pela equipe de engenharia e governança WETH para o ambiente local Ubuntu Dev.
-* **Repositório Canônico:** `/home/arcanus/Workspace/skills/gemini/weth-agent-coordination/`
+* **Repositório Canônico:** `<CATALOG_ROOT>/weth-agent-coordination/`
 * **Padrão de Roteamento:** Inspirado nos princípios de coordenação contextual e desacoplamento do Antigravity 2.0 e nos playbooks de operação do Agency Agents.
 
 ---
@@ -49,7 +49,7 @@ Documentação técnica da skill canônica de coordenação inteligente e seleç
     ```yaml
     ---
     name: weth-agent-coordination
-    description: "Coordena a seleção inteligente e contextual de especialistas, agentes e skills do catálogo WETH e Agency Agents. Use sempre que interpretar uma tarefa de desenvolvimento, engenharia de software, frontend, backend, infraestrutura, segurança, QA, produto ou estratégia, identificando os domínios necessários, combinando competências complementares, evitando acionamentos redundantes, resolvendo conflitos conforme a hierarquia WETH e consolidando a entrega de forma unificada e silenciosa."
+    description: "Coordenação global de engenharia para o agente principal em sessão única. Interpreta demandas técnicas, lê a identidade local do projeto (AGENTS.md), descobre e consulta skills especializadas sob demanda via skills-index.json (Progressive Disclosure), combina domínios com parcimônia e resolve conflitos pela hierarquia normativa de cinco níveis, mantendo a autonomia de cada repositório."
     ---
     ```
   - Opera de forma **preferencialmente silenciosa**, eliminando a necessidade de o usuário digitar `/weth-agent-coordination` ou nomear agentes manualmente.
@@ -58,15 +58,15 @@ Documentação técnica da skill canônica de coordenação inteligente e seleç
 
 ## 6. Estrutura de Arquivos
 
-A skill reside canonicamente em `/home/arcanus/Workspace/skills/gemini/weth-agent-coordination/`:
+A skill reside canonicamente em `<CATALOG_ROOT>/weth-agent-coordination/`:
 
 ```text
 skills/gemini/weth-agent-coordination/
 ├── SKILL.md                           # Ponto de entrada com o fluxo de coordenação e regras
 └── references/
-    ├── conflict-resolution.md         # Escala formal de hierarquia normativa de 1 a 6
+    ├── conflict-resolution.md         # Escala normativa de cinco níveis por escopo
     ├── domain-mappings.md             # Matriz de roteamento técnico por domínio e stack
-    └── roster-quickref.md             # Relação rápida dos 18 departamentos e seus especialistas
+    └── roster-quickref.md             # Relação rápida dos departamentos e descoberta via skills-index.json
 ```
 
 ---
@@ -83,7 +83,7 @@ skills/gemini/weth-agent-coordination/
 Sendo uma skill nativa WETH, sua fonte canônica é mantida no repositório de skills do Workspace. Para recriar sua estrutura a partir de backup:
 
 ```bash
-mkdir -p /home/arcanus/Workspace/skills/gemini/weth-agent-coordination/references
+mkdir -p <CATALOG_ROOT>/weth-agent-coordination/references
 # Copiar SKILL.md e arquivos da pasta references/
 ```
 
@@ -94,7 +94,7 @@ mkdir -p /home/arcanus/Workspace/skills/gemini/weth-agent-coordination/reference
 Disponibilizada através de link simbólico em `.agents/skills/`:
 
 ```bash
-ln -s /home/arcanus/Workspace/skills/gemini/weth-agent-coordination /home/arcanus/Workspace/.agents/skills/weth-agent-coordination
+ln -s <CATALOG_ROOT>/weth-agent-coordination <WORKSPACE_ROOT>/.agents/skills/weth-agent-coordination
 ```
 
 ---
@@ -105,18 +105,17 @@ O usuário não precisa citar a skill; o Antigravity aplica as diretrizes de coo
 
 ### Exemplo 1: Demanda Multicamada (Dashboard Web)
 > *"Precisamos construir a tela de listagem de faturas atrasadas no Dashboard Web, com gráficos de tendência e tabela paginada com ordenação."*
-* **Ação do Coordenador:**
-  - Domínio: Frontend Operacional / UI.
-  - Especialista Principal: `agency-frontend-developer`.
+* **Ação do Agente Principal:**
+  - Domínio: Frontend Operacional / UI (respeitando a stack definida no `AGENTS.md` do projeto).
+  - Conhecimento Principal: `frontend-ui-engineering` / `agency-frontend-developer` (consultado sob demanda).
   - Complementares: `impeccable` (Modo Operate), `agency-data-visualization-engineer`.
-  - Skill Normativa: `frontend-ui-engineering`.
   - Entrega: Código do componente pronto, limpo e acessível, com visual contido e foco em dados.
 
 ### Exemplo 2: Correção de Segurança em API
 > *"Investigue a vulnerabilidade de bypass de autorização relatada no endpoint de alteração de senha de clientes."*
-* **Ação do Coordenador:**
+* **Ação do Agente Principal:**
   - Domínio: Segurança / Backend.
-  - Especialista Principal: `security-audit` (Modo Guidance).
+  - Conhecimento Principal: `security-audit` (Modo Guidance).
   - Complementares: `agency-application-security-engineer`, `agency-backend-architect`.
   - Entrega: Diagnóstico com evidência baseada no código e proposta do menor patch efetivo para correção do trust boundary.
 
@@ -133,13 +132,13 @@ O usuário não precisa citar a skill; o Antigravity aplica as diretrizes de coo
 ## 12. Limitações e Cuidados de Segurança
 
 * **Inexistência de Paralelismo Mágico:** A coordenação opera dentro do fluxo sequencial de raciocínio do modelo Gemini. Nunca afirme ao usuário que múltiplos agentes rodaram concorrentemente em máquinas separadas.
-* **Soberania Inegociável:** Recomendações genéricas de agentes externos que violem o isolamento de portas (Zero Bind Público) ou criem arquivos fora de `/home/arcanus/Workspace/dados/` devem ser sumariamente descartadas.
+* **Soberania Inegociável:** Recomendações genéricas de agentes externos que violem o isolamento de portas (Zero Bind Público) ou criem arquivos fora de `<WORKSPACE_ROOT>/dados/` devem ser sumariamente descartadas.
 
 ---
 
 ## 13. Roteamento para WETH SGI Skills (`weth_sgi_skills/`)
 
-Para projetos e addons WETH / SGI, o catálogo central mantém em `/home/arcanus/Workspace/skills/gemini/weth_sgi_skills/` um conjunto coeso de **5 skills** (instaladas em conjunto no projeto consumidor ou consultadas sob demanda, sem symlink global em `.agents/skills/`):
+Para projetos e addons WETH / SGI, o catálogo central mantém em `<CATALOG_ROOT>/weth_sgi_skills/` um conjunto coeso de **5 skills** (instaladas em conjunto no projeto consumidor ou consultadas sob demanda, sem symlink global em `.agents/skills/`):
 
 | Skill | Escopo / Quando Acionar |
 | :--- | :--- |
@@ -149,6 +148,6 @@ Para projetos e addons WETH / SGI, o catálogo central mantém em `/home/arcanus
 | **`weth-security`** | Auditoria de segurança de addons (`ir.access`, grupos, `sudo`, SQL/domain/eval/XSS injection, RPC público, CSRF/auth em controllers, acesso a arquivos, desserialização e timing attacks). |
 | **`weth-web-guidelines`** | Regras de frontend web em `static/src/` e `static/tests/` de addons WETH (JavaScript, templates Owl e SCSS). |
 
-* **Classificação e Precedência:** São **skills especializadas do projeto consumidor WETH SGI** (ativas como Tier 1 no contexto do projeto consumidor WETH SGI e catalogadas sob demanda/Tier 2 no catálogo global, sem symlink global em `.agents/skills/`). Operam subordinadas à governança do `weth_ai_engineering` (4 Gates) e ao `AGENTS.md` local do projeto, **sem criar uma nova camada de governança concorrente**.
+* **Classificação e Precedência (Condicional ao Projeto):** São **skills especializadas do projeto consumidor WETH SGI** (ativas no contexto de projetos WETH/SGI e catalogadas sob demanda no catálogo compartilhado, sem symlink global). Operam subordinadas à identidade e aos **4 Gates** definidos no `AGENTS.md` local do projeto, **sem criar uma nova camada de governança concorrente** e sem se aplicar a projetos não-WETH.
 * **Instalação Conjunta:** Conforme `weth_sgi_skills/README.md`, as 5 skills referenciam-se mutuamente e devem ser disponibilizadas juntas quando adotadas em um repositório.
 * **Idioma:** Mensagens voltadas ao usuário, docstrings e comentários devem priorizar **Português Brasileiro (pt-BR)** mantendo contratos técnicos de API e ORM.

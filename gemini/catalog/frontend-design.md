@@ -35,7 +35,7 @@ Documentação técnica da skill de direção visual intencional e eliminação 
 ## 4. Estrutura de Arquivos
 
 ```text
-/home/arcanus/Workspace/skills/gemini/frontend-design/
+<CATALOG_ROOT>/frontend-design/
 ├── SKILL.md                                        # Diretrizes centrais, contrato de tokens e checklist
 └── references/
     └── anti-patterns-and-heuristics.md             # Análise comparativa (anti-padrões vs soluções)

@@ -17,7 +17,7 @@ Os servidores MCP fornecem ferramentas acionáveis (*tool calling*) diretamente 
   - `agency-performance-benchmarker`: Análise de Core Web Vitals e Largest Contentful Paint (LCP).
 
 ### B. `whm`, `whmcs` e `cpanel` (Infraestrutura de Hospedagem WETH)
-* **Natureza:** Servidores MCP locais em `/home/arcanus/Workspace/mcp-server/` dedicados à gestão da plataforma HostWETH.
+* **Natureza:** Servidores MCP locais em `<WORKSPACE_ROOT>/mcp-server/` dedicados à gestão da plataforma HostWETH.
 * **Ferramentas Exportadas:**
   - `whm_*`: Listagem e modificação de contas, pacotes, status de serviços, zonas DNS e recursos de servidor.
   - `whmcs_*`: Gestão e consulta de clientes, faturas, produtos, serviços, transações e tickets.

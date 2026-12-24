@@ -72,7 +72,7 @@ archify/
 └── LICENSE
 ```
 
-*Nenhum destes arquivos foi inserido em `/home/arcanus/Workspace/skills/gemini/archify/` para não poluir o repositório canônico com ferramentas incompatíveis.*
+*Nenhum destes arquivos foi inserido em `<CATALOG_ROOT>/archify/` para não poluir o repositório canônico com ferramentas incompatíveis.*
 
 ---
 

@@ -16,6 +16,18 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parent / "skills-index.json"
 
 TIER_2_DATA_UI = frozenset({"openchart", "opendata-api", "shadcn"})
 
+MANTIS_REFERENCE_ONLY = frozenset({
+    "mantis-meta-agent",
+    "mantis-patch",
+    "mantis-pipeline-adapter",
+    "mantis-plan",
+    "mantis-reflect",
+    "mantis-reproduce",
+    "mantis-structural-index",
+    "mantis-summarize",
+    "mantis-threat-model",
+})
+
 DOMAIN_BY_SKILL: dict[str, str] = {
     "apple-design": "design",
     "design-systems": "design",
@@ -33,7 +45,6 @@ DOMAIN_BY_SKILL: dict[str, str] = {
     "ui-ux-pro-max": "design",
     "web-design-guidelines": "frontend",
     "weth-agent-coordination": "orchestration",
-    "weth-multi-agent-workflow": "orchestration",
     "weth-project-onboarding": "governance",
     "whmcs-development": "whmcs",
     "workspace-infrastructure": "infrastructure",
@@ -75,7 +86,12 @@ def classify_skill(rel_path: Path, name: str) -> tuple[str, str]:
         domain = parts[1] if len(parts) > 2 else "agency"
         return "tier-2a-agency", domain
     if top_dir == "mantis":
-        tier = "tier-1" if name == "mantis-advise" else "tier-2b-mantis"
+        if name == "mantis-advise":
+            tier = "tier-1"
+        elif name in MANTIS_REFERENCE_ONLY:
+            tier = "tier-2b-mantis-ref"
+        else:
+            tier = "tier-2b-mantis"
         return tier, "security"
     if top_dir == "weth_sgi_skills":
         return "weth-sgi", "weth-erp"

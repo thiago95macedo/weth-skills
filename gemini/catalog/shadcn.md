@@ -5,7 +5,7 @@ Documentação técnica da skill `shadcn` (Tier 2 — Sob Demanda) para projetos
 ## 1. Nome e Finalidade
 * **Identificador:** `shadcn`
 * **Classificação:** Tier 2 (`domain: frontend`, sem symlink global em `.agents/skills/`)
-* **Fonte Canônica:** `/home/arcanus/Workspace/skills/gemini/shadcn/SKILL.md`
+* **Fonte Canônica:** `<CATALOG_ROOT>/shadcn/SKILL.md`
 * **Finalidade:**
   - Gestão de componentes `shadcn/ui`, registries, presets (`--preset`), composição, styling com tokens OKLCH, formulários e acessibilidade integrada ao servidor MCP `shadcn`.
 

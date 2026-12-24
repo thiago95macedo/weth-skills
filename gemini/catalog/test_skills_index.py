@@ -44,6 +44,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
             _write_skill(tmp_root, "agency-agents/engineering/agency-backend-architect", "agency-backend-architect", "Backend specialist")
             _write_skill(tmp_root, "mantis/mantis-advise", "mantis-advise", "Proactive mantis")
             _write_skill(tmp_root, "mantis/mantis-review", "mantis-review", "Review mantis")
+            _write_skill(tmp_root, "mantis/mantis-pipeline-adapter", "mantis-pipeline-adapter", "Reference only mantis")
             _write_skill(tmp_root, "weth_sgi_skills/weth-guidelines", "weth-guidelines", "WETH SGI guidelines")
 
             rc_gen = build_skills_index.main(["--root", str(tmp_root), "--output", str(tmp_out)])
@@ -54,7 +55,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
             self.assertEqual(rc_check, 0)
 
             data = json.loads(tmp_out.read_text(encoding="utf-8"))
-            self.assertEqual(data["total_skills"], 7)
+            self.assertEqual(data["total_skills"], 8)
             by_name = {item["name"]: item for item in data["skills"]}
 
             self.assertEqual(by_name["professional-technical-operations"]["tier"], "tier-0")
@@ -65,6 +66,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
             self.assertEqual(by_name["agency-backend-architect"]["domain"], "engineering")
             self.assertEqual(by_name["mantis-advise"]["tier"], "tier-1")
             self.assertEqual(by_name["mantis-review"]["tier"], "tier-2b-mantis")
+            self.assertEqual(by_name["mantis-pipeline-adapter"]["tier"], "tier-2b-mantis-ref")
             self.assertEqual(by_name["weth-guidelines"]["tier"], "weth-sgi")
             self.assertEqual(by_name["weth-guidelines"]["canonical_path"], "weth_sgi_skills/weth-guidelines/SKILL.md")
 
@@ -114,7 +116,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
             p.relative_to(GEMINI_DIR).as_posix()
             for p in GEMINI_DIR.rglob("SKILL.md")
         )
-        self.assertEqual(len(skill_files), 327)
+        self.assertEqual(len(skill_files), 326)
 
         proc = subprocess.run(
             [sys.executable, str(SCRIPT_PATH), "--check"],
@@ -126,8 +128,8 @@ class TestBuildSkillsIndex(unittest.TestCase):
         self.assertTrue(INDEX_PATH.is_file())
 
         data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(data["total_skills"], 327)
-        self.assertEqual(len(data["skills"]), 327)
+        self.assertEqual(data["total_skills"], 326)
+        self.assertEqual(len(data["skills"]), 326)
 
         indexed_paths = [item["canonical_path"] for item in data["skills"]]
         self.assertEqual(sorted(indexed_paths), skill_files)
