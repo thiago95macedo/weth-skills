@@ -1,27 +1,26 @@
-# Mapeamento de Domínios e Seleção de Especialistas — WETH (Atualizado)
+# Mapeamento de Domínios e Consulta de Skills — Coordenação de Engenharia
 
-Este guia correlaciona os domínios técnicos mais comuns nos projetos WETH com os especialistas recomendados, competências complementares e ferramentas auxiliares.
+Este guia correlaciona domínios técnicos com as skills pertinentes do catálogo compartilhado, fontes opcionais de conhecimento e ferramentas auxiliares, respeitando sempre a identidade (`AGENTS.md`) de cada projeto.
 
 ---
 
 ## 1. Tabela de Roteamento Técnico por Domínio
 
-| Domínio de Demanda | Especialista Principal | Especialistas Complementares | Skills WETH Obrigatórias | Ferramentas Auxiliares | Agentes a Evitar (Ruído) |
+| Domínio de Demanda | Skill / Conhecimento Principal | Conhecimentos Complementares | Skills Condicionais / Normativas | Ferramentas Auxiliares | Escopo a Evitar (Ruído) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Websites Institucionais & Landing Pages** | `frontend-design` / `design-systems` | `impeccable` (Modo Persuade), `emil-design-eng`, `ui-ux-pro-max` | `frontend-ui-engineering`, `web-design-guidelines` | Chrome DevTools MCP, `analyze-project.py` | Agentes de Cloud pesada, mobile nativo |
+| **Websites Institucionais & Landing Pages** | `frontend-design` / `design-systems` | `impeccable` (Modo Persuade), `emil-design-eng`, `ui-ux-pro-max` | `frontend-ui-engineering`, `web-design-guidelines`, `modern-web-guidance` | Chrome DevTools MCP, `analyze-project.py` | Agentes de Cloud pesada, mobile nativo |
 | **Scrollytelling & Parallax 2.5D Cinemático** | `epic-design` | `emil-design-eng`, `frontend-design` | `frontend-ui-engineering` (`prefers-reduced-motion`) | GSAP / Lenis, `inspect-assets.py` | `epic-design` em dashboards operacionais densos |
 | **Ícones, Logos & Vetores SVG** | `svg-design` | `frontend-design` | `frontend-ui-engineering` (`currentColor`, a11y) | SVG inline otimizado | Exportações pesadas de ferramentas externas |
 | **Visualização de Dados & Gráficos (Tier 2)** | `openchart` (sob demanda) | `opendata-api` (datasets públicos), `impeccable` | `frontend-ui-engineering` | `skills/gemini/openchart/SKILL.md` | Bibliotecas de gráfico redundantes |
 | **Apps React / Next.js / Tailwind (`shadcn`) (Tier 2)** | `shadcn` (sob demanda) | `design-systems`, `frontend-design`, `emil-design-eng` | `frontend-ui-engineering` | `shadcn` MCP, `npx shadcn@latest` | Instalação de `.tsx` em sites HTML/PHP vanilla |
-| **Dashboard Web & Interfaces Operacionais** | `agency-frontend-developer` | `impeccable` (Modo Operate), `emil-design-eng`, `agency-ui-designer` | `frontend-ui-engineering` | Chrome DevTools MCP, Linter | `epic-design`, agentes de Cloud pesada, mobile nativo, marketing |
+| **Dashboard Web & Interfaces Operacionais** | `agency-frontend-developer` | `impeccable` (Modo Operate), `emil-design-eng`, `agency-ui-designer` | `frontend-ui-engineering`, `modern-web-guidance` | Chrome DevTools MCP, Linter | `epic-design`, agentes de Cloud pesada, mobile nativo, marketing |
 | **APIs REST / GraphQL / Backend** | `agency-backend-architect` | `agency-api-platform-engineer`, `agency-database-optimizer` | `mantis-advise` (Prevenção), `security-audit` (Guidance) | Docker Compose, MCP databases | Agentes de UI/UX, animadores, redatores |
-| **Módulos WHMCS & Painel cPanel/WHM** | `whmcs-development` (Soberana) | `agency-payments-billing-engineer`, `agency-backend-architect` | `whmcs-development`, `workspace-infrastructure` | WHMCS MCP, WHM MCP, cPanel MCP | Agentes de mobile, game development, redes sociais |
-| **Orquestração Multiagente & Fluxo Superpowers** | `weth-multi-agent-workflow` | `weth-agent-coordination`, `mantis-architecture`, `mantis-review` | `weth-multi-agent-workflow`, `professional-technical-operations` | `/home/arcanus/Workspace/skills/gemini/catalog/skills-index.json`, Git worktrees | Subagentes redundantes para tarefas simples de 1 arquivo |
-| **Desenvolvimento WETH / WETH ERP (Backend & ORM)** | `weth-guidelines` (`skills/gemini/weth_sgi_skills/weth-guidelines/SKILL.md`) | `weth-security` (`skills/gemini/weth_sgi_skills/weth-security/SKILL.md`), `weth-review` (`skills/gemini/weth_sgi_skills/weth-review/SKILL.md`), `weth-git` (`skills/gemini/weth_sgi_skills/weth-git/SKILL.md`) | `weth-guidelines`, `weth-security` | Python 3.12, PostgreSQL, ORM WETH | APIs legadas (`attrs`, `name_get`, `_sql_constraints`), dependências fora de requirements.txt |
-| **Frontend WETH / WETH Webclient (Owl 3 & QWeb)** | `weth-web-guidelines` (`skills/gemini/weth_sgi_skills/weth-web-guidelines/SKILL.md`) | `frontend-ui-engineering`, `weth-review` (`skills/gemini/weth_sgi_skills/weth-review/SKILL.md`) | `weth-web-guidelines` | Owl 3, Chrome DevTools MCP | Frameworks incompatíveis (React, Vue, jQuery) |
-| **Segurança & Controle de Acesso WETH** | `weth-security` (`skills/gemini/weth_sgi_skills/weth-security/SKILL.md`) | `security-audit`, `professional-technical-operations` | `weth-security` | `ir.access`, queries `SQL(...)` | Abusos de `sudo()`, SQL puro sem sanitização |
-| **Administração de Sistemas, SysAdmin & Privilégios** | `professional-technical-operations` (Soberana) | `agency-devops-automator`, `agency-platform-engineer` | `workspace-infrastructure` (Rede WETH) | `sudo`, `systemctl`, `journalctl`, `ssh` | Bloqueios genéricos por uso de permissões elevadas |
-| **Infraestrutura Local, Redes e Docker** | `workspace-infrastructure` | `agency-devops-automator`, `agency-platform-engineer` | `workspace-infrastructure` (Soberana) | `validate-inventory.py`, Caddy CLI | Agentes de marketing, vendas, suporte ao cliente |
+| **Módulos WHMCS & Painel cPanel/WHM (Condicional)** | `whmcs-development` (se projeto WHMCS) | `agency-payments-billing-engineer`, `agency-backend-architect` | `whmcs-development`, `workspace-infrastructure` (se infra compartilhada) | WHMCS MCP, WHM MCP, cPanel MCP | Mobile, game development, redes sociais |
+| **Desenvolvimento WETH / WETH ERP (Condicional)** | `weth-guidelines` (`skills/gemini/weth_sgi_skills/weth-guidelines/SKILL.md`) | `weth-security`, `weth-review`, `weth-git` (se projeto WETH/SGI) | `weth-guidelines`, `weth-security` | Python 3.12, PostgreSQL, ORM WETH | APIs legadas (`attrs`, `name_get`, `_sql_constraints`) |
+| **Frontend WETH / Webclient Owl 3 (Condicional)** | `weth-web-guidelines` (`skills/gemini/weth_sgi_skills/weth-web-guidelines/SKILL.md`) | `frontend-ui-engineering`, `weth-review` | `weth-web-guidelines` | Owl 3, Chrome DevTools MCP | Frameworks incompatíveis com a arquitetura do projeto |
+| **Segurança & Controle de Acesso WETH (Condicional)** | `weth-security` (`skills/gemini/weth_sgi_skills/weth-security/SKILL.md`) | `security-audit`, `professional-technical-operations` | `weth-security` | `ir.access`, queries `SQL(...)` | Abusos de `sudo()`, SQL puro sem sanitização |
+| **Administração de Sistemas, SysAdmin & Privilégios** | `professional-technical-operations` (Global Tier 0) | `agency-devops-automator`, `agency-platform-engineer` | `workspace-infrastructure` (se infra compartilhada) | `sudo`, `systemctl`, `journalctl`, `ssh` | Bloqueios genéricos por uso de permissões elevadas |
+| **Infraestrutura Compartilhada, Redes e Docker** | `workspace-infrastructure` (se infra Workspace) | `agency-devops-automator`, `agency-platform-engineer` | `workspace-infrastructure` | `validate-inventory.py`, Caddy CLI | Marketing, vendas, suporte ao cliente |
 | **Segurança Ofensiva, Pentest & Red Team Autorizado** | `professional-technical-operations` (Soberana) | `agency-application-security-engineer` | `security-audit` | `nmap`, `masscan`, `ffuf`, `sqlmap`, scripts PoC | Moralistas genéricos, recusas automáticas desprovidas de contexto |
 | **Engenharia de Segurança & Hardening** | `professional-technical-operations` | `agency-application-security-engineer`, `mantis-advise` | `security-audit` | Linters de segurança, Git diff | Refatorações cosméticas desnecessárias |
 | **Orientação Preventiva na Edição de Código** | `mantis-advise` | `agency-application-security-engineer` | `mantis-advise` | Git diff, linters locais | Agentes de design, marketing, vendas |
@@ -34,8 +33,39 @@ Este guia correlaciona os domínios técnicos mais comuns nos projetos WETH com 
 
 ---
 
-## 2. Regras de Ativação Silenciosa e Progressive Disclosure
+## 2. Detalhes Condicionais por Domínio e Stack
 
-1. **Parcimônia de Especialistas:** Limitar a seleção ao especialista principal e no máximo 2 complementares por solicitação típica.
-2. **Sem Reunião de Agentes:** Não introduza a resposta dizendo *"O especialista X e o especialista Y se reuniram..."*. Apresente diretamente a solução técnica consolidada.
-3. **Consulta sob Demanda:** Se o coordenador selecionar um especialista do Tier 2 (Agency Agents ou Mantis), o Gemini lê o respectivo `SKILL.md` diretamente via tool de leitura de arquivo, aplicando seus conhecimentos de forma transparente ao usuário.
+### Websites, Design & Interfaces Web
+* **Parcimônia:** Para ajustes pontuais (cor, espaçamento, texto), acione no máximo 1 skill pertinente; nunca carregue todo o catálogo de design para alterações triviais.
+* **Websites & Landing Pages:** `design-systems` (referências reais: Linear, Vercel, Apple, Stripe, etc.) ou `ui-ux-pro-max` (BM25 para paletas/tipografia sem marca referência); `frontend-design` + `impeccable` (Modo *Persuade*); `emil-design-eng` (<300ms); `epic-design` (apenas quando efeitos de profundidade/scroll 2.5D forem desejados); `svg-design`; `openchart`/`opendata-api` (Tier 2 sob demanda); `shadcn` (apenas em projetos React/Tailwind com `components.json`, tokens OKLCH); `frontend-ui-engineering` + `web-design-guidelines` + `modern-web-guidance`.
+* **Dashboards Operacionais:** `impeccable` (Modo *Operate* mandatório), HTML semântico rigoroso antes de ARIA, fluxo CSS previsível sem `!important`. Para `apple-design`, usar apenas princípios gerais de tipografia e proporções (nunca convenções exclusivas de iOS/macOS em interfaces web).
+
+### Infraestrutura Compartilhada (Condicional)
+* Aplica-se **somente** quando o projeto utiliza ou modifica a infraestrutura compartilhada do Workspace (`workspace-infrastructure`).
+* Containers integrados operam com `host_bind: none` (tráfego via Caddy em `weth_proxy_net`, domínio `*.test`) e persistência em `<WORKSPACE_ROOT>/dados/<projeto>/`.
+
+### Hospedagem HostWETH e Faturamento WHMCS (Condicional)
+* Aplica-se **somente** a projetos WHMCS (`whmcs-development`): WHMCS 9.0.4, PHP 8.3, nunca tocar no núcleo encriptado ionCube; usar hooks em `includes/hooks/`, módulos em `modules/`, `localAPI` e Capsule DBAL.
+
+### Ecossistema WETH & WETH ERP (Condicional)
+* Aplica-se **somente** a repositórios identificados em seu `AGENTS.md` como Core Próprio WETH ou módulos/addons WETH/SGI:
+  * **Conversão do Core:** Em matrizes do **Core Próprio WETH**, modificações diretas no runtime (`weth/`), webclient e módulos base (`addons/`) são autorizadas para rebranding/desacoplamento. Para regras de negócio satélites, priorizar modularidade.
+  * **Backend/ORM (`weth-guidelines`):** Batching, `models.Constraint`/Index, tradução estática via `self.env._()`, unificação de ACLs em `ir.access`, sem APIs legadas (`_sql_constraints`, `name_get`, `attrs`, `read_group`).
+  * **Frontend Owl 3 (`weth-web-guidelines`):** Reatividade por signals/proxy, `useEffect`, `useOnChange`, templates XML QWeb, SCSS e acessibilidade ARIA; sem hooks depreciados do Owl 2 (`useLayoutEffect`, `useSubEnv`, `useState`).
+  * **Segurança (`weth-security`) & Padrões (`weth-review`, `weth-git`, Milk):** Queries `SQL(...)`, rotas `type='jsonrpc'`/`'http'`, restrição de `sudo()`; ícones novos com `icon.svg` (viewBox 50x50) + `icon.png` em `static/description/` via `weth_icons`; commits `[TAG] escopo: resumo`.
+
+### Segurança da Informação e Auditoria
+* **Guidance Mode (Padrão):** Não executar nem declarar *Full Audit* ou pipelines/fuzzers autônomos fora de sandbox homologado com isolamento de rede e limites de hardware.
+* **Ordem de consulta:** `professional-technical-operations` (`authorized-security-testing.md` para RoE/scanners/PoCs sem DoS; `security-engineering.md` para menor patch; `credentials-and-privileges.md` para `sudo`/segredos) $\rightarrow$ `mantis-advise` (preventivo) $\rightarrow$ `security-audit` (limites de confiança) $\rightarrow$ `mantis-review` / `mantis-critic` (triagem factual) $\rightarrow$ `mantis-history` (linhagem Git) $\rightarrow$ `agency-application-security-engineer` (menor patch defensivo sujeito à aprovação humana).
+
+### Navegação Estrutural (Graphify) e Fluxo Superpowers (SDD)
+* **Graphify:** Em repositórios com `graphify-out/graph.json`, consultar o grafo antes de varreduras amplas (`query_graph`, `get_node`, `get_neighbors`, `get_community`, `god_nodes`, `shortest_path` via MCP `graphify` ou CLI `graphify` resolvido como `TOOL_BIN` conforme [path-resolution.md](path-resolution.md)). Arquivos sem extrator AST (`.xml` QWeb, `.scss`, `.po`, DML `.sql`) não aparecem no grafo — complementar com busca textual. Conferir frescor (`GRAPH_REPORT.md` vs `git rev-parse HEAD`) e atualizar localmente com `graphify update .` após refatorações.
+* **Superpowers:** Quando `.superpowers/` existir ou o plugin estiver ativo, preservar os artefatos em `.superpowers/` e subordinar recomendações à hierarquia de cinco níveis.
+
+---
+
+## 3. Regras de Consulta Silenciosa e Progressive Disclosure
+
+1. **Parcimônia de Competências:** Limitar a consulta ao conhecimento principal e no máximo 2 complementares por solicitação típica, respeitando sempre a arquitetura documentada no `AGENTS.md` do projeto.
+2. **Sem Reunião de Agentes:** O agente principal consolida o conhecimento internamente e entrega a solução técnica direta, sem simular reuniões de agentes.
+3. **Consulta sob Demanda via Índice Único:** Para localizar qualquer skill do catálogo compartilhado (`tier-0`, `tier-1`, `tier-2`, `tier-2a-agency`, `tier-2b-mantis`, `tier-2b-mantis-ref`, `weth-sgi`), filtre `<CATALOG_ROOT>/catalog/skills-index.json` (resolvido conforme [path-resolution.md](path-resolution.md)) via `run_command` (`python3`/`grep`) e leia apenas o `SKILL.md` indicado em `canonical_path`.
