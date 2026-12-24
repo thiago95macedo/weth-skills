@@ -8,7 +8,7 @@ Este documento estabelece as diretrizes operacionais para manuseio de permissõe
 
 1. **Princípio do Menor Privilégio:**
    * Nunca execute comandos genéricos ou scripts de build inteiros como `root` a menos que seja estritamente necessário para interação com o kernel, interfaces de rede de baixo nível ou pacotes de sistema.
-   * Prefira sempre privilégios locais de usuário comum (`arcanus`) para manipulação de arquivos no Workspace e execução de containers Docker (quando o usuário pertencer ao grupo `docker`).
+   * Prefira sempre privilégios locais do usuário comum operacional para manipulação de arquivos no projeto/Workspace e execução de containers Docker (quando o usuário pertencer ao grupo `docker`).
 
 2. **Categorização de Comandos Administrativos:**
    * **Rotina / Baixo Risco (Sugestão Direta):** Comandos de inspeção (`systemctl status`, `journalctl -u <servico> -n 50`, `ip addr`, `ss -tulpn`, `df -h`). O agente pode sugerir ou executar em diagnósticos.
@@ -69,17 +69,29 @@ Em ambientes de automação e agentes de IA como o Antigravity, os comandos do s
 Quando uma operação legítima de sistema exigir elevação de privilégios (`sudo`):
 
 1. **Repositório Local Autorizado:**
-   * Utilizar exclusivamente o arquivo de credenciais local disponibilizado expressamente pelo usuário:
-     ```text
-     /home/arcanus/Workspace/.secrets/sudo_pass.txt
+   * Utilizar exclusivamente o arquivo de credenciais local disponibilizado expressamente pelo usuário.
+   * Resolução do caminho (`SUDO_PASS_FILE`):
+     - Se `WETH_SUDO_PASS_FILE` estiver definido, usar exatamente esse caminho e validá-lo; se for ilegível ou inexistente, **falhar e reportar explicitamente** (sem fallback silencioso).
+     - Caso `WETH_SUDO_PASS_FILE` não esteja definido, resolver primeiro `WORKSPACE_ROOT` conforme `weth-agent-coordination/references/path-resolution.md` e então definir `SUDO_PASS_FILE="$WORKSPACE_ROOT/.secrets/sudo_pass.txt"`:
+     ```bash
+     if [ -n "${WETH_SUDO_PASS_FILE:-}" ]; then
+       SUDO_PASS_FILE="$WETH_SUDO_PASS_FILE"
+     else
+       # WORKSPACE_ROOT previamente resolvido conforme path-resolution.md
+       test -n "${WORKSPACE_ROOT:-}" && test -d "$WORKSPACE_ROOT"
+       SUDO_PASS_FILE="$WORKSPACE_ROOT/.secrets/sudo_pass.txt"
+     fi
      ```
    * O arquivo deve possuir permissão estrita `600` (`-rw-------`) e pertencer ao usuário local.
 
 2. **Fluxo de Execução:**
-   * **Passo 1 — Validação Silenciosa:** Verificar a existência e acessibilidade do arquivo sem ler seu conteúdo (ex.: `test -r /home/arcanus/Workspace/.secrets/sudo_pass.txt`).
+   * **Passo 1 — Validação Silenciosa:** Verificar a existência e legibilidade do arquivo sem ler seu conteúdo:
+     ```bash
+     test -n "$SUDO_PASS_FILE" && test -r "$SUDO_PASS_FILE"
+     ```
    * **Passo 2 — Execução via Stdin:** Executar a operação administrativa redirecionando o arquivo diretamente para o `sudo`:
      ```bash
-     sudo -S -p '' comando_administrativo < /home/arcanus/Workspace/.secrets/sudo_pass.txt
+     sudo -S -p '' comando_administrativo < "$SUDO_PASS_FILE"
      ```
    * **Passo 3 — Verificação do Código de Retorno:** Avaliar o status de saída (`$?`) e os logs de conclusão da tarefa para confirmar o sucesso real.
 
@@ -91,7 +103,7 @@ Se a execução falhar, o agente deve diagnosticar a causa técnica exata antes 
 
 | Mensagem / Sintoma de Erro | Causa Técnica | Ação Corretiva do Agente |
 | :--- | :--- | :--- |
-| `No such file or directory` | Arquivo `/home/arcanus/Workspace/.secrets/sudo_pass.txt` ausente | Confirmar caminho do repositório de segredos local. |
+| `No such file or directory` | Arquivo `<WORKSPACE_ROOT>/.secrets/sudo_pass.txt` (ou `$WETH_SUDO_PASS_FILE`) ausente | Confirmar caminho resolvido do repositório de segredos local. |
 | `Permission denied` ao redirecionar | Permissões do arquivo ou diretório incorretas | Inspecionar metadados (`ls -la`) sem exibir dados. |
 | `sudo: 1 incorrect password attempt` | Senha desatualizada ou incorreta no arquivo | Reportar falha de credencial sem revelar o segredo. |
 | `sudo: a terminal is required` | Faltou a flag `-S` no comando | Adicionar a flag `-S` e redirecionar pelo stdin. |

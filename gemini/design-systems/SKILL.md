@@ -7,17 +7,16 @@ description: "Curated library of 59 real-world brand DESIGN.md systems (Linear, 
 
 Automatically detect project type, analyze intent, and apply the optimal design system from 60+ reference patterns.
 
-## Auto-Detection Triggers
+## Activation Triggers (Sob Demanda)
 
-This skill activates when:
-- User creates/modifies any web project file (HTML, CSS, JS, JSX, Vue, Svelte)
-- User says "design this", "make it look good", "improve UI", "apply design system"
-- User mentions specific categories: "landing page", "dashboard", "portfolio", "e-commerce"
-- No explicit design system is specified in project
+Activate this skill **only** when the task requires selecting, adapting, or validating a brand-inspired design system (`DESIGN.md`):
+- User explicitly asks to "apply design system", "choose brand aesthetic", or "validate design tokens"
+- Starting a new website/web app surface that needs a brand reference pattern (e.g., landing page, dashboard, portfolio, e-commerce)
+- Do **not** trigger automatically on trivial edits (copy tweaks, spacing, bug fixes) or when the project already has an established design system or stack-specific rules (e.g., Owl 3 / WETH SGI).
 
-## Phase 1: Project Analysis (Automatic)
+## Phase 1: Project Analysis (When Selecting a Design System)
 
-**ALWAYS run analysis before selecting design system.**
+**Run analysis before selecting a new design system.**
 
 ### Step 1: Detect Project Category
 
@@ -89,8 +88,8 @@ If < 0.50: Ask user for category preference
 2. **Analyze Current Assets**
    ```bash
    # Run project analysis and asset inspection
-   python3 /home/arcanus/Workspace/skills/gemini/design-systems/scripts/analyze-project.py <project_path>
-   python3 /home/arcanus/Workspace/skills/gemini/design-systems/scripts/inspect-assets.py <project_path>
+   python3 "<SKILL_ROOT>/scripts/analyze-project.py" <PROJECT_ROOT>
+   python3 "<SKILL_ROOT>/scripts/inspect-assets.py" <PROJECT_ROOT>
    ```
    
    Checks:
@@ -251,7 +250,7 @@ if touch_targets < 44:
 
 ## Design System Library
 
-59 reference systems organized in `library/` (`/home/arcanus/Workspace/skills/gemini/design-systems/library/`):
+59 reference systems organized in `library/` (`<SKILL_ROOT>/library/`):
 
 ### SaaS / Developer Tools
 - linear.app (dark, Inter, 510 weight)

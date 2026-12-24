@@ -19,23 +19,28 @@ advice.
 A commit message is a header `[TAG] scope: summary`, a blank line, a body that
 says **why** the change is made, and reference trailers last, one per line.
 
+**Language (mandatory):** Write the commit summary, commit body, and pull
+request descriptions in **Brazilian Portuguese (pt-BR)**, keeping `[TAG]`,
+module/subsystem scopes, code identifiers, and technical trailers in their
+canonical technical form.
+
 ```
-[FIX] bookshop: keep open orders visible after a book is archived
+[FIX] bookshop: manter pedidos abertos visiveis apos arquivar livro
 
-Steps to reproduce:
-- Archive a book that still has open orders
-- Open the customer's portal page
+Passos para reproduzir:
+- Arquivar um livro que ainda possui pedidos abertos
+- Abrir a pagina do portal do cliente
 
-The open orders of that book are gone from the page, so the customer
-loses track of what they are still waiting for. They should stay listed
-until they are delivered.
+Os pedidos abertos daquele livro desaparecem da pagina e o cliente perde
+o acompanhamento do que ainda aguarda entrega. Eles devem permanecer
+listados ate serem entregues.
 
-The order list was searched through the book with the default active
-filter, so archiving the book filtered its orders out.
+A lista de pedidos era buscada por meio do livro com o filtro ativo
+padrao, fazendo com que o arquivamento do livro filtrasse seus pedidos.
 
-After this commit, the order list searches orders directly, with
-active_test disabled on the book relation, so an archived book still shows
-its open orders until they are delivered.
+Apos este commit, a lista busca os pedidos diretamente, com active_test
+desabilitado na relacao do livro, garantindo que livros arquivados
+continuem exibindo seus pedidos em aberto ate a entrega.
 
 task-1234
 opw-5678
@@ -58,8 +63,9 @@ for the summary, and says what changed without explaining why.
   `[FIX] bookshop, portal:`. Many modules: the main one then `*`
   (`[REF] bookshop, *:`), or `*` alone for a transversal change; the body
   then lists the modules the `*` stands for.
-- The summary completes the sentence "if applied, this commit will ...": an
-  imperative verb, no trailing period, about 50 characters.
+- The summary must be written in **pt-BR**, using an imperative or
+  infinitive verb (e.g. `manter`, `corrigir`, `adicionar`), no trailing
+  period, about 50 characters.
 - The entire header should fit 70ish characters (closer to 80 when the module
   name is long).
 - "bugfix", "improvements", "changes" are not summaries.
@@ -104,8 +110,8 @@ a question; a missing section is a review round trip.
   happens, what should happen. Lead with the reported case; the test shows
   which cases the fix covers, and the other ones can follow. A fix message
   without the reported steps is not finished.
-- "Before this commit, ... After this commit, ..." is a common shape for the
-  why and the outcome; use it when it fits.
+- Write the body in **pt-BR**. "Antes deste commit, ... Apos este commit, ..."
+  is a common shape for the why and the outcome; use it when it fits.
 - For `[PERF]` commits, include a Benchmark section in the commit message.
   Describe the workload and relevant record counts, and report before/after
   measurements with the speedup or reduction for the metric improved.

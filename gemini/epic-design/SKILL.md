@@ -230,7 +230,7 @@ Animate ONLY these (GPU-accelerated):
 
 ## Scripts
 
-- `/home/arcanus/Workspace/skills/gemini/design-systems/scripts/inspect-assets.py` - Analyze images for 2.5D readiness
+- `<CATALOG_ROOT>/design-systems/scripts/inspect-assets.py` - Analyze images for 2.5D readiness (resolve `<CATALOG_ROOT>` dynamically per `weth-agent-coordination/references/path-resolution.md` and validate script existence)
 
 ---
 

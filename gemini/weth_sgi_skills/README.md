@@ -8,19 +8,11 @@ help agents review code, audit it for security, and write it right in the first 
 
 More about the skill format: https://agentskills.io
 
-## Installation
+## Installation & Discovery
 
-The installation of the skills consists of copying the content of this directory
-into the correct place, which will depend on which harness you use (claude code,
-copilot-cli, codex, opencode, etc.) and where you launch it from.
+In the WETH shared catalog (`<CATALOG_ROOT>/weth_sgi_skills/`), these skills are indexed in `<CATALOG_ROOT>/catalog/skills-index.json` under `tier: "weth-sgi"` and consulted **on demand** by `weth-agent-coordination` without requiring global symlinks.
 
-The usual location is `.agents/skills/` or `.claude/skills/` at the root of
-the directory where you launch your agent for WETH development. It is also
-possible to install those skills globally in your agent harness; for that,
-see your harness's own documentation.
-
-Note that all the skills provided must be installed together as they
-reference each other.
+If you are deploying them to a standalone/external repository outside the shared catalog, copy this directory into `.agents/skills/` or `.claude/skills/` at the project root (keeping all 5 skills together, as they cross-reference each other).
 
 ## Usage
 

@@ -29,10 +29,12 @@ O WHMCS de produção (`hostweth.com.br`) opera na versão **9.0.4** sobre **PHP
 
 ---
 
-## Estrutura do Projeto Local (`~/projetos_weth/whmcs`)
+## Estrutura do Projeto Local (`<PROJECT_ROOT>`)
+
+Resolva `<PROJECT_ROOT>` dinamicamente conforme `weth-agent-coordination/references/path-resolution.md` (sem presumir localização fixa):
 
 ```
-~/projetos_weth/whmcs/
+<PROJECT_ROOT>/
 ├── .agents/
 │   └── skills/
 │       └── whmcs-development/
