@@ -30,9 +30,9 @@ Antes de propor, criar ou alterar qualquer recurso na infraestrutura WETH DEV, o
 ### C. Camada de Persistência e Volumes
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
-| O volume aponta para o diretório canônico? | Caminho obrigatório: `/home/arcanus/Workspace/dados/<projeto>/<subdiretório>`. | **Bloquear.** Corrigir caminho para `/home/arcanus/Workspace/dados/<projeto>/`. |
+| O volume aponta para o diretório canônico? | Caminho obrigatório: `<WORKSPACE_ROOT>/dados/<projeto>/<subdiretório>`. | **Bloquear.** Corrigir caminho para `<WORKSPACE_ROOT>/dados/<projeto>/`. |
 | Existem volumes anônimos ou mapeamentos soltos no host? | Proibido. Todos os volumes devem ser determinísticos e auditáveis. | Definir bind mount explícito ou volume nomeado. |
-| Há risco de sobrescrita ou exclusão de dados? | Proibido executar `docker volume prune` ou exclusões recursivas em `/home/arcanus/Workspace/dados/`. | **Veto absoluto.** |
+| Há risco de sobrescrita ou exclusão de dados? | Proibido executar `docker volume prune` ou exclusões recursivas em `<WORKSPACE_ROOT>/dados/`. | **Veto absoluto.** |
 | As permissões dos diretórios estão adequadas? | `0700` para bancos de dados (`mariadb/`, `mysql/`, `postgres/`) e certificados. | Aplicar `chmod 700` nos diretórios de persistência sensível. |
 
 ---
@@ -69,7 +69,7 @@ Antes de propor, criar ou alterar qualquer recurso na infraestrutura WETH DEV, o
 
 3. **Ações Terminantemente Proibidas (Veto Inegociável):**
    - `docker system prune -a` ou `docker volume prune`.
-   - Exclusão de arquivos ou diretórios sob `/home/arcanus/Workspace/dados/`.
+   - Exclusão de arquivos ou diretórios sob `<WORKSPACE_ROOT>/dados/`.
    - Bind de portas em `0.0.0.0`.
    - Exposição de credenciais ou segredos em logs ou respostas.
    - Alteração ou exclusão de código fonte de clientes sem ordem expressa.
