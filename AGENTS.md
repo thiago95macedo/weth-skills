@@ -1,26 +1,44 @@
-# AGENTS.md — Projeto `skills` (Catálogo Canônico Central WETH)
+# AGENTS.md — `skills` (Catálogo Canônico Central WETH)
 
-> Baseado no template padrão **WETH AI Engineering**. Este repositório/diretório mantém o catálogo canônico central de skills do ecossistema Google Gemini / Antigravity na plataforma WETH.
+Este arquivo define as diretrizes normativas locais do repositório `skills` (`/home/arcanus/Workspace/skills/`), fonte oficial e canônica de skills, especialistas e governança do ecossistema Google Gemini / Antigravity na plataforma WETH.
+
+---
 
 ## 1. Visão Geral e Stack
-- **Objetivo do projeto:** Manter a fonte única e oficial de skills WETH (`gemini/`), incluindo Core Skills (Tier 1), Agency Agents (Tier 2), Google Mantis (Tier 2) e documentação de governança e sincronização em `gemini/catalog/`.
-- **Linguagem / Formato:** Documentação normativa em Markdown com YAML frontmatter, além de eventuais scripts auxiliares e metadados JSON/Python pertencentes às skills.
-- **Comandos de validação:**
-  - Descoberta de agentes: `agy --agent orchestrator -p "Reply only: OK" --output-format json`
-  - Hooks WETH (quando aplicável): `python3 .agents/hooks/test_pre_tool_use.py -v`
-  - Auditoria de divergência com projetos consumidores: `diff -ru <destino>/.agents/skills/<skill> /home/arcanus/Workspace/skills/gemini/<skill>`
 
-## 2. Fronteiras e Restrições Críticas
-- **Áreas protegidas (exigem aprovação humana explícita):**
-  - Alterações destrutivas, remoção ou sobrescrita em massa das skills canônicas em `gemini/` ou do arquivo `planejamento-integracao-skills-web-design.md`.
-  - Sincronização com repositórios consumidores (`clientes/hostweth/whmcs`, `mcp-server`, `clientes/weth/weth`, etc.) — deve seguir estritamente o fluxo manual via `diff -ru` definido em `gemini/catalog/synchronization-and-governance.md`.
-  - Alterações em configurações globais do host (`~/.gemini/config/mcp_config.json` ou `/home/arcanus/Workspace/.agents/`).
-- **Precedência dos 4 Gates:** Nenhuma skill do catálogo (Tier 0, Tier 1 ou Tier 2) sobrepõe os 4 Gates obrigatórios de aprovação humana (Arquitetura/Escopo, Segurança/Permissões, Dados/Integridade, Infraestrutura/Integração Externa).
-- **Credenciais e dados sensíveis:** nunca ler, copiar ou expor `.env`, chaves ou segredos.
+- **Propósito:** Manter a fonte única de verdade do catálogo de skills WETH em `gemini/`:
+  - **Tier 1 (Core Skills):** Infraestrutura, coordenação (`weth-agent-coordination`), onboarding (`weth-project-onboarding`), operações técnicas (`professional-technical-operations`), engenharia frontend, design e desenvolvimento WHMCS.
+  - **Tier 2 (Sob Demanda):** Especialistas `agency-agents/` e suíte cognitiva de segurança `mantis/`.
+  - **Catálogo e Metadados:** Índice e scripts de validação em `gemini/catalog/` (`skills-index.json`, `build_skills_index.py`, `test_skills_index.py`, `synchronization-and-governance.md`).
+- **Stack / Formato:** Documentação normativa em Markdown com YAML frontmatter (`SKILL.md`), metadados JSON e utilitários/testes em Python 3.
+- **Comandos de Validação:**
+  - Verificar integridade do índice de skills: `python3 gemini/catalog/build_skills_index.py --check`
+  - Executar suíte de testes do catálogo: `python3 -m unittest gemini/catalog/test_skills_index.py -v`
+  - Auditar divergência com repositórios consumidores: `diff -ru <destino>/.agents/skills/<skill> /home/arcanus/Workspace/skills/gemini/<skill>`
 
-## 3. Equipe WETH AI Engineering neste Projeto
-- Os perfis em `.agents/agents/` seguem o padrão WETH sob demanda:
-  - Use `orchestrator` para triar e coordenar.
-  - Tarefas simples não exigem acionar os 5 papéis; tarefas estruturais ou críticas devem passar por `architect`, `qa-security` e `reviewer`.
-- **Coordenação de domínio:** `.agents/skills/weth-agent-coordination` aponta para a fonte canônica `gemini/weth-agent-coordination`.
-- **Estado temporário e worktrees:** mantenha `.worktrees/`, `.agents/state/`, `progress.md` e `.superpowers/` no `.gitignore` do projeto; preserve entregáveis e documentação canônica.
+---
+
+## 2. Coordenação Inteligente e Descoberta
+
+- **Sessão Única e Progressive Disclosure:** A coordenação técnica deste repositório é conduzida diretamente pelo agente principal via `.agents/skills/weth-agent-coordination` (link para `gemini/weth-agent-coordination`), consultando `gemini/catalog/skills-index.json` e lendo `SKILL.md` específicos apenas sob demanda.
+- **Graphify Local:** Quando `graphify-out/` estiver presente e atualizado, utilize as regras locais em `.agents/rules/graphify.md` para consultas estruturais do repositório.
+- **Sem Orquestrador Multiagente Legado:** Este repositório não utiliza `weth_ai_engineering`, perfis em `.agents/agents/` nem hooks em `.agents/hooks/`.
+
+---
+
+## 3. Fronteiras, Restrições Críticas e Precedência dos 4 Gates
+
+Nenhuma skill do catálogo (Tier 0, Tier 1 ou Tier 2) sobrepõe a hierarquia normativa WETH nem os **4 Gates obrigatórios de aprovação humana prévia**:
+
+1. **Gate 1 — Arquitetura e Escopo:** Alterações estruturais na organização de `gemini/`, taxonomia de Tiers, ou contratos de `gemini/catalog/skills-index.json` e `build_skills_index.py`.
+2. **Gate 2 — Segurança e Permissões:** Modificações em skills de segurança (`professional-technical-operations`, `mantis/`, `security-audit`), permissões ou qualquer exposição/manipulação de segredos (`.env`, `.key`, `.pem` devem permanecer estritamente fora do versionamento via `.gitignore`).
+3. **Gate 3 — Dados e Integridade:** Remoção ou sobrescrita em massa de skills canônicas em `gemini/`, operações Git destrutivas (`reset --hard`, `rm -rf`), ou sincronização com repositórios consumidores (`clientes/hostweth/whmcs`, `mcp-server`, etc.) sem auditoria manual prévia via `diff -ru` conforme `gemini/catalog/synchronization-and-governance.md`.
+4. **Gate 4 — Infraestrutura e Integração Externa:** Alterações em configurações globais do host (`~/.gemini/config/mcp_config.json`, `~/.gemini/config/skills/`), instalação de dependências externas ou `git push` para repositórios remotos.
+
+---
+
+## 4. Política de Versionamento Local
+
+- **`.gitignore`:** Mantém excluídos `.env`, `.env.*`, `*.key`, `*.pem`, `.superpowers/`, `graphify-out/`, `__pycache__/` e `*.py[cod]`.
+- **Preservação de Customizações em Consumidores:** Atualizações centrais em `gemini/` nunca devem ser propagadas por sobrescrita automática sobre cópias locais de outros projetos.
+
