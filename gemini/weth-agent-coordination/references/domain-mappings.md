@@ -8,7 +8,7 @@ Este guia correlaciona domínios técnicos com as skills pertinentes do catálog
 
 | Domínio de Demanda | Skill / Conhecimento Principal | Conhecimentos Complementares | Skills Condicionais / Normativas | Ferramentas Auxiliares | Escopo a Evitar (Ruído) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Websites Institucionais & Landing Pages** | `frontend-design` / `design-systems` | `impeccable` (Modo Persuade), `emil-design-eng`, `ui-ux-pro-max` | `frontend-ui-engineering`, `web-design-guidelines`, `modern-web-guidance` | Chrome DevTools MCP, `analyze-project.py` | Agentes de Cloud pesada, mobile nativo |
+| **Websites Institucionais & Landing Pages** | `frontend-design` / `design-systems` | `impeccable` (Modo Persuade), `emil-design-eng`, `ui-ux-pro-max` | `frontend-ui-engineering`, `web-design-guidelines`, `modern-web-guidance` | `openlanding` MCP, `8b` MCP, `inspo` MCP, `unsplash` MCP, `image-generator`, Chrome DevTools MCP, `analyze-project.py` | Agentes de Cloud pesada, mobile nativo |
 | **Scrollytelling & Parallax 2.5D Cinemático** | `epic-design` | `emil-design-eng`, `frontend-design` | `frontend-ui-engineering` (`prefers-reduced-motion`) | GSAP / Lenis, `inspect-assets.py` | `epic-design` em dashboards operacionais densos |
 | **Ícones, Logos & Vetores SVG** | `svg-design` | `frontend-design` | `frontend-ui-engineering` (`currentColor`, a11y) | SVG inline otimizado | Exportações pesadas de ferramentas externas |
 | **Visualização de Dados & Gráficos (Tier 2)** | `openchart` (sob demanda) | `opendata-api` (datasets públicos), `impeccable` | `frontend-ui-engineering` | `skills/gemini/openchart/SKILL.md` | Bibliotecas de gráfico redundantes |
@@ -38,6 +38,13 @@ Este guia correlaciona domínios técnicos com as skills pertinentes do catálog
 ### Websites, Design & Interfaces Web
 * **Parcimônia:** Para ajustes pontuais (cor, espaçamento, texto), acione no máximo 1 skill pertinente; nunca carregue todo o catálogo de design para alterações triviais.
 * **Websites & Landing Pages:** `design-systems` (referências reais: Linear, Vercel, Apple, Stripe, etc.) ou `ui-ux-pro-max` (BM25 para paletas/tipografia sem marca referência); `frontend-design` + `impeccable` (Modo *Persuade*); `emil-design-eng` (<300ms); `epic-design` (apenas quando efeitos de profundidade/scroll 2.5D forem desejados); `svg-design`; `openchart`/`opendata-api` (Tier 2 sob demanda); `shadcn` (apenas em projetos React/Tailwind com `components.json`, tokens OKLCH); `frontend-ui-engineering` + `web-design-guidelines` + `modern-web-guidance`.
+* **Ferramentas de Criação e Validação Web (uso ativo sob demanda):**
+  * **`openlanding` MCP:** fonte externa opcional (nível 5) para descoberta de arquitetura/narrativa de landing page inteira e exportações Webflow/WordPress/Elementor/Shopify (sempre adaptando tokens e copy ao `AGENTS.md` local).
+  * **`8b` MCP:** fonte externa opcional (nível 5) para gerar base *one-page* HTML/CSS/JS limpa (GSAP, ScrollTrigger, SplitText, Lenis, `color-mix(in oklab)`, fotos Unsplash) para prototipagem rápida ou refatoração no projeto — nunca enviar briefings/dados confidenciais para servidor externo (`8b.com`).
+  * **`inspo` MCP:** referências visuais de telas e componentes.
+  * **`unsplash` MCP:** fotografia real (com atribuição), evitando placeholders genéricos.
+  * **`image-generator`:** assets/visuais sob medida quando fotografia de banco não atender à marca.
+  * **Chrome DevTools MCP:** inspeção real de UI, console e performance.
 * **Dashboards Operacionais:** `impeccable` (Modo *Operate* mandatório), HTML semântico rigoroso antes de ARIA, fluxo CSS previsível sem `!important`. Para `apple-design`, usar apenas princípios gerais de tipografia e proporções (nunca convenções exclusivas de iOS/macOS em interfaces web).
 
 ### Infraestrutura Compartilhada (Condicional)

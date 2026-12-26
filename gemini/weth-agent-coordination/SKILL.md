@@ -45,6 +45,21 @@ Esta skill orienta o agente principal (Google Gemini / Antigravity, em sessão �
   5. Recomendações externas (documentação, `agency-agents`, `mantis` e terceiros)
 * **F — Executar e Consolidar:** Entregue o resultado prático consolidado, sem expor visões fragmentadas ou reuniões artificiais de agentes.
 
+### Gate de Disciplina Obrigatório (Antes e Depois da Execução)
+
+Em demandas médias ou grandes, valide explicitamente antes de agir e antes de declarar conclusão:
+
+1. **Superpowers (Processo):**
+   - Concepção / redesign / nova feature → ler `brainstorming` antes de propor.
+   - Implementação multifase → usar `writing-plans` antes de editar código.
+   - Bug / falha inesperada → usar `systematic-debugging` antes de propor patch.
+   - Após mudanças amplas → aplicar `requesting-code-review`.
+   - Antes de declarar "concluído" → aplicar `verification-before-completion` com evidência real.
+2. **Domínio (`domain-mappings.md`):** Confirmar a skill principal do domínio (ex.: `impeccable` Modo *Operate* + `frontend-ui-engineering` em dashboards operacionais) em vez de depender só de referências visuais genéricas.
+3. **Graphify:** Se o repositório tiver `graphify-out/`, consultar o grafo antes de varrer muitos arquivos manualmente.
+4. **Verificação de UI Real:** Para alterações de interface, build/`HTTP 200` não bastam — executar inspeção visual/console real (ex.: `browser`/Chrome DevTools MCP) ou registrar explicitamente a pendência.
+5. **Transparência:** Na entrega final, citar de forma concisa quais skills e verificações foram efetivamente executadas.
+
 ---
 
 ## 3. Continuidade Operacional entre Conversas

@@ -1,140 +1,141 @@
 ---
 name: workspace-infrastructure
 description: >-
-  Administra, inspeciona e valida a infraestrutura local de desenvolvimento WETH no host Ubuntu (Docker Engine, Caddy HTTPS, DNS local *.test, inventário e templates). Use esta skill sempre que precisar verificar o status dos serviços core, auditar redes/portas, validar o inventário de projetos, instanciar templates oficiais ou avaliar impactos antes de propor qualquer alteração na infraestrutura.
+  Administra, inspeciona e valida a infraestrutura WETH no host Ubuntu: Dokploy v0.32+, Traefik v3.8+ HTTPS com CA local confiável, DNS local (*.test, *.infra, *.dev, *.prod via dnsmasq + weth0), bancos PostgreSQL compartilhados (dev-postgres e prod-postgres), organizações Dokploy (INFRA, WETH, Clientes) e política DEV/PROD sem HML. Use sempre que verificar serviços core, auditar redes/portas, criar bancos para novos projetos, configurar rotas Traefik/DNS ou avaliar impactos antes de alterar a infraestrutura.
 ---
 
 # WETH Workspace Infrastructure — Guia Operacional do Agente
 
-Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada de desenvolvimento WETH, respeitar suas convenções de isolamento e governança, e avaliar impactos antes de propor ou executar qualquer alteração.
+Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada WETH no host Ubuntu, respeitando sua arquitetura atual (**Dokploy + Traefik + PostgreSQL compartilhado por camada + DEV/PROD sem HML**) e preservando serviços críticos em produção (como `weth-stone-bridge`).
 
-**Escopo de ativação e resolução de caminhos:** Aplica-se **exclusivamente** quando `<WORKSPACE_ROOT>/infraestrutura/` existe e a demanda envolve a infraestrutura compartilhada (Docker, Caddy, DNS `*.test`, `dados/` ou inventário). Projetos isolados sem vínculo com essa infraestrutura **não** dependem dela. Resolva `<WORKSPACE_ROOT>` dinamicamente conforme `weth-agent-coordination/references/path-resolution.md` (não assuma caminho fixo de usuário/máquina).
+**Resolução de caminhos:** Resolva `<WORKSPACE_ROOT>` dinamicamente conforme `weth-agent-coordination/references/path-resolution.md`. A estrutura canônica de projetos e infraestrutura reside em `<WORKSPACE_ROOT>/projetos/`.
 
 ---
 
 ## 1. Princípios Inegociáveis de Arquitetura
 
-O agente deve operar sempre sob as seguintes diretrizes fundamentais:
-
-1. **Separação Estrita de Escopo:** A infraestrutura geral (`<WORKSPACE_ROOT>/infraestrutura/`) é estável e independente dos projetos (`<WORKSPACE_ROOT>/clientes/`). Projetos individuais só são manipulados sob ordem expressa do usuário.
-2. **Publicação de Portas (Loopback vs Zero Binds em Aplicações):** Publicações de portas no host são exclusivas dos serviços centrais compartilhados (`weth_proxy` em `127.0.0.1:80/443` e `weth_dns` em `127.0.0.1:5300`). Containers de aplicações, bancos de dados e caches operam com `host_bind: none`. Binds em interfaces públicas (`0.0.0.0`) são terminantemente proibidos.
-3. **Rede de Borda vs Redes Privadas de Projeto:**
-   - A rede bridge `weth_proxy_net` é compartilhada entre o Caddy e os containers web das aplicações como uma **exceção arquitetural intencional de borda** para viabilizar o encaminhamento de tráfego HTTP.
-   - Bancos de dados relacionais (MariaDB, MySQL, PostgreSQL) e instâncias de cache (Redis) **NUNCA** são conectados à `weth_proxy_net`. Eles operam exclusivamente na rede privada de seu respectivo projeto (`<projeto>_backend_net`).
-4. **Política de Egress Liberado (Conectividade Externa, Não Bloqueio):** As redes Docker bridge mantêm acesso de saída aberto para a internet para downloads de pacotes (`composer`, `npm`) e chamadas de APIs externas. Essa saída liberada **não é uma barreira de segurança nem impede operações externas**, exigindo que chamadas acidentais a provedores reais sejam prevenidas na configuração de ambiente do projeto.
-5. **Zero Poluição de `/etc/hosts`:** O domínio wildcard `*.test` é resolvido exclusivamente via interface virtual `weth0` e `systemd-resolved`.
-6. **Persistência Determinística:** Todo volume de dados persistente deve residir estritamente em `<WORKSPACE_ROOT>/dados/<projeto>/`, com permissões `0700` para diretórios de bancos de dados e chaves criptográficas.
-7. **Imutabilidade de Imagens:** Todas as imagens Docker devem especificar tags completas e digests criptográficos imutáveis (`sha256`). Tags flutuantes (`latest`, `alpine`, `:8`) são proibidas.
+1. **Orquestração & Proxy Principal — Dokploy + Traefik:**
+   - **Dokploy (`v0.32.0`)** em modo Docker Swarm (`dokploy-network` overlay, *attachable*) e **Traefik (`v3.8.3`)** são o proxy reverso oficial nas portas `80/tcp`, `443/tcp` e `443/udp`.
+   - O container legado **`weth_proxy` (Caddy `2.9.1-alpine`)** permanece **parado e preservado** — **não** o reative enquanto o Traefik ocupar as portas `80/443`, e **não** remova seus volumes/arquivos sem ordem expressa.
+2. **Organização Hierárquica no Dokploy (`Organization → Project → Environment → Service`):**
+   - **`INFRA`:** serviços compartilhados com ciclo de vida próprio (ex.: projeto `database` com `dev` → `dev-postgres` e `production` → `prod-postgres`; projeto `rede` com `production` → `weth-dns`).
+   - **`WETH`:** aplicações internas da WETH (ex.: projeto `weth-connect` com `dev` e `production`).
+   - **`<Cliente>`:** uma Organization separada por cliente ou grupo para isolamento visual e de permissões.
+   - **API Keys por Organização:** As chaves do Dokploy têm escopo por **Organização** (não por projeto). São mantidas em `<WORKSPACE_ROOT>/.secrets/dokploy.txt` (permissão `600`, nunca exibidas ou versionadas) no formato:
+     ```env
+     DOKPLOY_API_KEY_WETH=<chave>
+     DOKPLOY_API_KEY_INFRA=<chave>
+     ```
+   - **Núcleo do Dokploy intocado:** `dokploy-postgres` e `dokploy-traefik` são gerenciados pelo próprio Dokploy; nunca os cadastre/reimplante como serviços comuns na UI nem insira linhas via SQL direto no `dokploy-postgres`.
+3. **Dois Ambientes Ativos (`DEV` e `PROD` — sem `HML`):**
+   - O ambiente **`HML` foi removido do escopo**. A homologação é realizada na prática em **`DEV`**, reduzindo containers, RAM e complexidade operacional.
+   - Para projetos novos, criar apenas os ambientes **`dev`** e **`production`** (nome padrão imutável do Dokploy para PROD).
+4. **Diretriz Padrão de Bancos PostgreSQL Compartilhados (*Shared-DB First*):**
+   - **Padrão obrigatório daqui para frente:** sempre que possível, **reutilize o gerenciador de banco de dados compartilhado da infraestrutura** (`dev-postgres` / `prod-postgres`) para economizar RAM, CPU, disco e manutenção. **NÃO** crie um container PostgreSQL dentro de cada projeto por padrão.
+   - **Projetos de referência:** **`weth-connect`** (primeiro projeto a adotar a arquitetura) e **`weth-stone-bridge`** (em `prod-postgres` com database `weth_stone_bridge`).
+   - **DEV compartilhado:** `dev-postgres` (`postgres:16-alpine`) em `projetos/infraestrutura/postgres-dev/`, rede externa `dev_postgres_net`, volume `dev_postgres_data`.
+   - **PROD compartilhado:** `prod-postgres` (`postgres:16-alpine`) em `Producao/infraestrutura/postgres/` (referenciado em `projetos/infraestrutura/postgres-prod/README.md`), rede externa `prod_postgres_net` (atende `weth_connect` e `weth_stone_bridge`).
+   - **Isolamento obrigatório:** Cada projeto/serviço recebe seu próprio **database + role (usuário)** com `REVOKE CONNECT FROM PUBLIC`. Nunca misture `DEV` com `PROD`, nem aplicativos com `dokploy-postgres`.
+   - **Exceção única (container próprio no projeto):** permitido **apenas** quando for estritamente necessário que o banco faça parte do container/stack do projeto — por exemplo: exigência regulatória/conformidade/LGPD, versão incompatível de PostgreSQL ou outro SGBD não disponível na infra compartilhada, ou isolamento/alta carga comprovada. A exceção deve ser justificada e registrada no `AGENTS.md` local do projeto.
+5. **Isolamento Total entre `DEV` e `PROD` (Clones Git Independentes):**
+   - Cada projeto com `dev/` e `prod/` mantém **dois clones Git independentes** (`projetos/<org>/<projeto>/dev/` e `projetos/<org>/<projeto>/prod/`), com `.env`, `compose.yaml` e builds Docker totalmente separados.
+   - Containers de `PROD` devem **sempre** ser construídos e executados a partir de `prod/` — **nunca** reaproveitar build context, `.env` ou arquivos de `dev/`.
+   - Atualizações em produção ocorrem diretamente em `prod/` (`git pull && docker compose up -d --build`).
+6. **DNS Local Reutilizável & HTTPS Confiável (Sem Let's Encrypt para TLDs internos):**
+   - **`dnsmasq` (`weth_dns`) + `systemd-resolved` (`weth0`):** resolve automaticamente para `127.0.0.1` os escopos `~test`, `~infra`, `~dev` e `~prod` (`weth-dns-route.service`). **Nunca** edite `/etc/hosts`.
+   - **Padrão de domínios:**
+     | Tipo | Padrão | Exemplo |
+     | :--- | :--- | :--- |
+     | Infraestrutura | `<servico>.infra` | `dokploy.infra` |
+     | Desenvolvimento / Homologação | `<projeto>.dev` | `weth-connect.dev` |
+     | Produção | `<projeto>.prod` | `weth-connect.prod` |
+   - **Certificados locais confiáveis:** `.dev` exige HTTPS nos navegadores modernos e TLDs internos não emitem Let's Encrypt público. O Traefik serve certificado SAN assinado pela **`WETH Infra Local Root CA`** (`/etc/dokploy/traefik/dynamic/certificates/weth-ca/weth-infra-ca.crt`), instalada no trust store do SO (`/usr/local/share/ca-certificates/weth-infra-ca.crt`) e no NSS DB do Chrome/Chromium (`~/.pki/nssdb`).
+7. **Segurança Operacional de Produção & Economia de Recursos:**
+   - **Stone Bridge PROD** (`prod-weth-stone-bridge-*`) e **`prod-postgres`** não devem ser interrompidos ou alterados sem autorização explícita (Gate 4).
+   - **Desligar `DEV` preservando dados:** use sempre `docker compose stop` / `start` (**nunca** `down -v`).
 
 ---
 
-## 2. Mapa Rápido da Infraestrutura
+## 2. Mapa da Infraestrutura Atual
 
-Todos os caminhos abaixo são relativos a `<WORKSPACE_ROOT>` (validado com `test -d "$WORKSPACE_ROOT/infraestrutura"`):
-
-| Componente | Localização Relativa | Detalhes Técnicos |
+| Componente | Localização / Recurso | Detalhes |
 | :--- | :--- | :--- |
-| **Compose Core** | `infraestrutura/docker-compose.yml` | Containers `weth_dns` e `weth_proxy`. |
-| **Rede de Borda** | `weth_proxy_net` (Docker Bridge) | Rede de ingresso compartilhada para containers web. |
-| **DNS Local** | `infraestrutura/dns/` | `dnsmasq` escutando em `127.0.0.1:5300:53`. |
-| **Rota DNS Host** | `/etc/systemd/system/weth-dns-route.service` | Interface `weth0` (`10.254.254.1/24`), escopo `~test`. |
-| **Proxy & TLS** | `infraestrutura/proxy/` | Caddy v2.9.1 (`127.0.0.1:80/443`), `admin off`. |
-| **Vhosts Caddy** | `infraestrutura/proxy/sites/*.caddy` | Roteamento HTTPS para `<projeto>.test`. |
-| **Certificados PKI**| `dados/caddy` | Permissões restritas (`0700`/`0600`). |
-| **Templates** | `infraestrutura/templates/` | `php-apache`, `nextjs`, `node-api`. |
-| **Inventário** | `infraestrutura/inventory/projects.yaml` | Registro canônico validado por `schema.json`. |
-| **Auditor** | `infraestrutura/scripts/validate-inventory.py` | Script de validação contínua da governança. |
+| **Painel Dokploy** | `https://dokploy.infra` (`:3000`) | `dokploy` (`v0.32.0`), Swarm manager, `dokploy-postgres` isolado. |
+| **Proxy & TLS** | `dokploy-traefik` (`traefik:v3.8.3`) | Portas `80/443`, dynamic dir `/etc/dokploy/traefik/dynamic/`. |
+| **Config Traefik** | `/etc/dokploy/traefik/dynamic/` | `dokploy.yml`, `weth-tls.yml`, `weth-connect.yml`, `middlewares.yml`. |
+| **CA Local Raiz** | `/etc/dokploy/traefik/dynamic/certificates/weth-ca/` | `weth-infra-ca.{crt,key}` + leaf `weth-local.{crt,key}` (SAN `*.infra`, `*.dev`, `*.prod`). |
+| **DNS Local** | `projetos/infraestrutura/dns/` | `weth_dns` (`127.0.0.1:5300`), wildcards `.test`, `.infra`, `.dev`, `.prod`; gerenciado pelo Dokploy (`INFRA → rede → production → weth-dns`). |
+| **Rota DNS Host** | `/etc/systemd/system/weth-dns-route.service` | Interface `weth0` (`10.254.254.1/24`), escopos `~test ~infra ~dev ~prod`; `ExecStartPre` aponta para `projetos/infraestrutura/dns/scripts/wait-dns.sh`. |
+| **Postgres DEV** | `projetos/infraestrutura/postgres-dev/` | `dev-postgres`, rede `dev_postgres_net`, volume `dev_postgres_data`, script `scripts/create-project-db.sh`. |
+| **Postgres PROD** | `Producao/infraestrutura/postgres/` | `prod-postgres`, rede `prod_postgres_net` (ref. em `projetos/infraestrutura/postgres-prod/README.md`). |
+| **WETH Connect** | `projetos/weth/apps/weth-connect/{dev,prod}/` | Clones Git independentes; `dev` em `dev-postgres` (`https://weth-connect.dev`); `prod` em `prod-postgres` (`https://weth-connect.prod`). |
+| **WETH Stone Bridge** | `projetos/weth/apps/weth-stone-bridge/{dev,prod}/` | Clones Git independentes; `dev` em `dev-postgres`; `prod` em `prod-postgres` + `cloudflared`. |
+| **Caddy Legado** | `weth_proxy` (`caddy:2.9.1-alpine`) | **Parado** (`Exited`), volumes e configs preservados. |
+| **Chaves Dokploy** | `.secrets/dokploy.txt` (`0600`) | `DOKPLOY_API_KEY_WETH`, `DOKPLOY_API_KEY_INFRA` (nunca exibir/logar). |
 
 ---
 
-## 3. Procedimentos Operacionais de Inspeção (Read-Only)
+## 3. Procedimentos de Inspeção (Read-Only)
 
-O agente pode executar estes comandos autonomamente para diagnosticar o estado da infraestrutura sem necessidade de consulta prévia:
-
-### 3.1 Verificar Status dos Serviços Centrais
 ```bash
-# 1. Checar containers core em execução
-docker ps --filter "name=weth_"
+# Status de Dokploy, Traefik, bancos compartilhados e apps principais
+docker ps --format 'table {{.Names}}\t{{.Status}}' | grep -E 'NAMES|dokploy|postgres|weth-connect|stone-bridge|weth_dns'
 
-# 2. Checar integridade da unidade systemd de rota DNS
-systemctl is-active weth-dns-route.service
+# Consumo real de RAM/CPU
+docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}'
 
-# 3. Checar link virtual weth0 e escopo do resolvedor
-resolvectl status weth0
-```
+# Resolução DNS local
+for d in dokploy.infra weth-connect.dev weth-connect.prod; do resolvectl query "$d"; done
 
-### 3.2 Testar Resolução DNS e Conectividade HTTPS
-```bash
-# Testar resolução DNS do domínio core (deve responder 127.0.0.1 em < 5ms)
-resolvectl query weth.test
-
-# Testar handshake TLS e resposta HTTP do Caddy
-curl -Iv https://weth.test
-```
-
-### 3.3 Auditar o Inventário Canônico
-```bash
-# Executar o validador autônomo de consistência (com WORKSPACE_ROOT resolvido)
-python3 "$WORKSPACE_ROOT/infraestrutura/scripts/validate-inventory.py"
-```
-
-### 3.4 Inspecionar Logs da Infraestrutura
-```bash
-# Logs do Proxy Caddy (emissão de certificados, tráfego e eventuais 502)
-docker logs weth_proxy --tail 50
-
-# Logs do Resolvedor DNS
-docker logs weth_dns --tail 50
+# Validação HTTPS estrita (sem -k)
+for u in https://dokploy.infra/ https://weth-connect.dev/readyz https://weth-connect.prod/readyz; do
+  curl -sS -o /dev/null -w "$u -> HTTP %{http_code}\n" "$u"
+done
 ```
 
 ---
 
-## 4. Avaliação de Impacto e Regras de Autorização
+## 4. Receita Padrão para Novos Projetos (Sem Postgres Próprio)
 
-Antes de propor ou executar qualquer alteração na infraestrutura ou registrar um novo serviço, preencha o checklist completo em [references/impact-matrix.md](references/impact-matrix.md) (categorias: Borda/Caddy, Redes/Portas, Persistência/Volumes, DNS/Host e Runtimes/Imagens).
+### Passo 1: Criar database e usuário isolados no `dev-postgres`
+```bash
+/home/arcanus/Workspace/projetos/infraestrutura/postgres-dev/scripts/create-project-db.sh <nome_projeto>
+```
+*(Para PROD, criar database + role com acesso restrito no `prod-postgres` via Gate 4.)*
 
-* **Permitido autonomamente:** Diagnóstico, leitura de logs, testes `curl` locais, execução de `validate-inventory.py`, inspeções de DOM/screenshot com Chrome DevTools MCP.
-* **Exige aprovação formal prévia:** Subir containers permanentes, adicionar vhosts no Caddy, criar redes Docker globais, alterar arquivos em `infraestrutura/inventory/` ou `infraestrutura/proxy/`.
-* **Veto inegociável:** `docker system prune -a`, `docker volume prune`, deletar `<WORKSPACE_ROOT>/dados/`, bind em `0.0.0.0`, expor segredos/senhas em logs ou commit.
+### Passo 2: Configurar `compose.yaml` do projeto
+- Conectar a API/app às redes externas **`dev_postgres_net`** (DEV) ou **`prod_postgres_net`** (PROD) e **`dokploy-network`** com **alias único** (ex.: `<projeto>-dev-api`).
+- Apontar `DATABASE_URL` para `@dev-postgres:5432/<nome_projeto>` (DEV) ou `@prod-postgres:5432/<nome_projeto>` (PROD).
+- Não incluir serviço `postgres` no compose do projeto.
 
----
+### Passo 3: Rotear no Traefik (`https://<projeto>.dev` / `.prod`)
+- Adicionar arquivo em `/etc/dokploy/traefik/dynamic/<projeto>.yml` (com `redirect-to-https` no entrypoint `web` e `tls: {}` no `websecure`), apontando para `http://<alias>:<porta>`.
+- **Importante (OpenSSL 3 / RFC 6125):** wildcards de TLD único (`*.dev`, `*.prod`) são rejeitados pelo `curl`/OpenSSL; ao adicionar um novo projeto, inclua o hostname explícito (`DNS:<projeto>.dev,DNS:<projeto>.prod`) em `weth-local.ext` e re-assine `weth-local.crt` com a `WETH Infra Local Root CA` (mantendo a mesma chave e a mesma CA).
 
-## 5. Procedimento Padrão para Instanciar Novos Projetos
+### Passo 4: Cadastrar no Dokploy
+- Usar a organização correspondente (`WETH`, `INFRA` ou `<Cliente>`), ambientes `dev` e `production`.
+- **Atenção:** Não clicar em **Deploy** sobre serviços já rodando externamente antes de migrar suas variáveis `.env`, redes e volumes para o serviço do Dokploy.
 
-Quando o usuário solicitar a instanciação de um novo projeto a partir dos templates oficiais (com `<WORKSPACE_ROOT>` validado):
-
-### Passo 1: Reserva no Inventário e Validação
-1. Abrir `<WORKSPACE_ROOT>/infraestrutura/inventory/projects.yaml`.
-2. Adicionar o novo bloco com identificador único, domínio `<projeto>.test`, rede privada `<projeto>_backend_net`, upstream Caddy e `host_bind: none`.
-3. Executar `python3 "$WORKSPACE_ROOT/infraestrutura/scripts/validate-inventory.py"` e certificar-se de que a validação retorna **100% APROVADO**.
-
-### Passo 2: Copiar o Template Homologado
-1. Copiar `<WORKSPACE_ROOT>/infraestrutura/templates/<stack>/` para `<WORKSPACE_ROOT>/clientes/<cliente>/<projeto>/`.
-2. Criar o arquivo `.env` local a partir de `.env.example`, preenchendo as variáveis (`PROJECT_ID`, credenciais locais geradas).
-
-### Passo 3: Configurar o Vhost do Caddy
-1. Criar o arquivo de rota em `<WORKSPACE_ROOT>/infraestrutura/proxy/sites/<projeto>.caddy`:
-   ```caddy
-   <projeto>.test {
-       import local_tls
-       reverse_proxy <projeto>-app:<porta>
-   }
-   ```
-2. Aplicar a nova rota com reinício controlado do Caddy:
-   ```bash
-   docker restart weth_proxy
-   ```
-   *(Nota: Como o Caddy opera com `admin off`, não utilize `caddy reload`; o reinício seguro do container leva < 0.5s e preserva a integridade de todos os certificados).*
-
-### Passo 4: Subida e Homologação
-1. Subir os containers do projeto em seu próprio diretório via `docker compose up -d`.
-2. Validar o acesso com `curl -Iv https://<projeto>.test`.
-3. Validar a renderização com o Chrome DevTools MCP (`navigate_page` / `take_screenshot`).
+### Passo 5: Desligar / Religar `DEV` (Economia de Recursos)
+```bash
+docker compose -f <projeto>/dev/compose.yaml stop   # preserva dados e volumes
+docker compose -f <projeto>/dev/compose.yaml start  # religa em segundos
+```
 
 ---
 
-## 6. Documentação de Apoio e Referências
+## 5. Avaliação de Impacto e Regras de Autorização
 
-* 📄 [Matriz Detalhada de Avaliação de Impacto](references/impact-matrix.md)
-* 🧭 [Protocolo Dinâmico de Resolução de Caminhos](../weth-agent-coordination/references/path-resolution.md)
-* 📘 Documentação da infraestrutura em `<WORKSPACE_ROOT>/infraestrutura/`: `docs/consolidated-infrastructure.md`, `AGENTS.md`, `docs/networking.md`, `docs/conventions.md`, `docs/templates-guide.md`
+Consulte o checklist completo em [references/impact-matrix.md](references/impact-matrix.md) antes de propor ou executar alterações de infraestrutura:
+
+- **Autônomo:** leituras, diagnósticos, `docker ps/stats/logs`, `resolvectl`, `curl` de validação.
+- **Exige aprovação prévia (Gate 4):** alterações em `PROD`, `prod-postgres`, `weth-stone-bridge`, rotas Traefik/DNS, redes Docker globais ou configurações globais do host (`~/.gemini/config/`).
+- **Veto inegociável:** `docker system prune -a`, `docker volume prune`, `docker compose down -v` em bancos com dados, manipular `dokploy-postgres` via SQL direto, expor segredos de `.env` ou `.secrets/`.
+
+---
+
+## 6. Documentação de Apoio
+
+- 📄 [Matriz Detalhada de Avaliação de Impacto](references/impact-matrix.md)
+- 🧭 [Protocolo Dinâmico de Resolução de Caminhos](../weth-agent-coordination/references/path-resolution.md)
+- 🗄️ `<WORKSPACE_ROOT>/projetos/infraestrutura/postgres-dev/README.md` e `postgres-prod/README.md`

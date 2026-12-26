@@ -1,75 +1,60 @@
 # Matriz de Avaliação de Impacto — WETH Infrastructure
 
-Antes de propor, criar ou alterar qualquer recurso na infraestrutura WETH DEV, o agente deve consultar e preencher mentalmente ou textualmente este checklist de verificação de impacto.
+Antes de propor, criar ou alterar qualquer recurso na infraestrutura WETH (Dokploy, Traefik, DNS, PostgreSQL compartilhado), preencha este checklist de verificação de impacto.
 
 ---
 
 ## 1. Categorias de Avaliação de Risco
 
-### A. Camada de Borda e Proxy Reverso (Caddy)
+### A. Camada de Borda e Proxy Reverso (Traefik / Dokploy)
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
-| O novo site/vhost entra em conflito com domínios existentes? | O domínio deve ser único em `inventory/projects.yaml` e nos arquivos `proxy/sites/*.caddy`. | **Bloquear.** Ajustar nome do domínio. |
-| A porta interna upstream está correta? | Portas padronizadas: 80 (Apache/PHP), 3000 (Next.js), 4000 (Node API). | Corrigir para a porta interna do container. |
-| O alias do container está declarado no Compose? | O Caddy deve apontar para o network alias estável (`<projeto>-app:<porta>`), não para um nome volátil. | Ajustar `aliases` na rede `weth_proxy_net` do projeto. |
-| A sintaxe do vhost foi validada? | Sintaxe válida do Caddyfile sem blocos malformados. | Corrigir antes de reiniciar o container `weth_proxy`. |
+| O domínio segue o padrão oficial? | `.infra` (serviços compartilhados), `.dev` (desenvolvimento/homologação), `.prod` (produção). Sem `.hml`. | **Bloquear.** Ajustar para o padrão oficial. |
+| O domínio entra em conflito com rotas existentes? | Único em `/etc/dokploy/traefik/dynamic/*.yml` e nas labels Traefik. | **Bloquear.** Ajustar nome do domínio. |
+| O alias do container está declarado na `dokploy-network`? | Traefik deve apontar para alias único e estável (ex.: `<projeto>-dev-api:<porta>`), nunca para nome genérico (`connect-api`). | Ajustar `aliases` na rede `dokploy-network`. |
+| Há tentativa de reativar o Caddy legado (`weth_proxy`)? | `weth_proxy` permanece parado enquanto o Traefik ocupar `80/443`. | **Bloquear.** Não disputar portas `80/443`. |
 
 ---
 
 ### B. Camada de Redes e Portas (Docker)
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
-| Há alguma tentativa de bind em `0.0.0.0`? | **TERMINANTEMENTE PROIBIDO.** Nenhuma porta pode ser aberta em interfaces públicas do host. | **Veto absoluto.** Remover qualquer bloco `ports:` não aprovado. |
-| As portas no host são exclusivas dos serviços centrais? | Apenas `weth_proxy` (`127.0.0.1:80/443`) e `weth_dns` (`127.0.0.1:5300`) publicam portas no host em loopback. Aplicações usam `host_bind: none`. | Remover publicação de porta no host para containers de aplicações/bancos. |
-| O container de banco ou cache está na rede de borda? | **TERMINANTEMENTE PROIBIDO.** Bancos de dados e Redis **nunca** entram em `weth_proxy_net`. | **Veto absoluto.** Manter banco estritamente em `<projeto>_backend_net`. |
-| A distinção entre rede de borda e rede privada foi respeitada? | `weth_proxy_net` é compartilhada exclusivamente para tráfego web de ingresso. `<projeto>_backend_net` é privada para recursos internos. | Isolar recursos de backend na rede privada. |
-| O container de aplicação possui acesso egress à internet? | As redes bridge Docker mantêm egress padrão ativo para downloads de dependências (`npm`, `composer`) e APIs. | **Atenção:** O egress liberado não bloqueia chamadas externas. Cuidados com credenciais de produção devem ser previstos no projeto. |
+| Bancos de dados entram na `dokploy-network`? | **TERMINANTEMENTE PROIBIDO.** `dev-postgres` e `prod-postgres` operam exclusivamente em `dev_postgres_net` e `prod_postgres_net`. | **Veto absoluto.** Remover da rede de borda. |
+| Há publicação desnecessária de portas no host? | Apenas `dokploy-traefik` (`80/443`), `dokploy` (`3000`) e `weth_dns` (`127.0.0.1:5300`) precisam expor portas. Novos apps/bancos devem usar `dokploy-network` / `*_postgres_net`. | Remover `ports:` desnecessários. |
+| A separação entre `DEV` e `PROD` foi respeitada? | Apps `DEV` nunca conectam em `prod_postgres_net`; apps `PROD` nunca conectam em `dev_postgres_net`. | **Veto absoluto.** Corrigir rede. |
 
 ---
 
-### C. Camada de Persistência e Volumes
+### C. Camada de Bancos Compartilhados e Persistência
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
-| O volume aponta para o diretório canônico? | Caminho obrigatório: `<WORKSPACE_ROOT>/dados/<projeto>/<subdiretório>`. | **Bloquear.** Corrigir caminho para `<WORKSPACE_ROOT>/dados/<projeto>/`. |
-| Existem volumes anônimos ou mapeamentos soltos no host? | Proibido. Todos os volumes devem ser determinísticos e auditáveis. | Definir bind mount explícito ou volume nomeado. |
-| Há risco de sobrescrita ou exclusão de dados? | Proibido executar `docker volume prune` ou exclusões recursivas em `<WORKSPACE_ROOT>/dados/`. | **Veto absoluto.** |
-| As permissões dos diretórios estão adequadas? | `0700` para bancos de dados (`mariadb/`, `mysql/`, `postgres/`) e certificados. | Aplicar `chmod 700` nos diretórios de persistência sensível. |
+| O projeto está tentando criar um Postgres próprio sem justificativa? | Deve reutilizar `dev-postgres` (DEV) e `prod-postgres` (PROD) com database + role isolados. Exceção exige justificativa técnica (LGPD, versão, alta carga). | Usar `create-project-db.sh` no Postgres compartilhado. |
+| Há risco de tocar em `dokploy-postgres`? | Exclusivo do núcleo do Dokploy. Nunca compartilhar com apps nem editar via SQL direto. | **Veto absoluto.** |
+| Há risco de perda de dados? | Proibido `docker volume prune`, `docker system prune -a`, ou `docker compose down -v` em ambientes com dados. Para desligar `DEV`, usar `docker compose stop`. | **Veto absoluto.** |
+| Os segredos e `.env` estão protegidos? | Permissão `0600`, fora do Git, nunca exibidos em logs/respostas. | Aplicar `chmod 600` e mascarar saídas. |
 
 ---
 
-### D. Camada de DNS Local e Sistema Host
+### D. Camada de DNS Local, TLS e Host
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
-| Há tentativa de alterar `/etc/hosts`? | **TERMINANTEMENTE PROIBIDO.** Todo roteamento deve ocorrer via `systemd-resolved` e `weth0`. | **Veto absoluto.** O domínio `.test` resolve automaticamente via wildcard. |
-| Há risco de degradar a resolução DNS externa? | Apenas o escopo `~test` pode ser apontado para o resolvedor local (`weth0`). | Jamais alterar a interface física `enp4s0` ou adicionar default-route em `weth0`. |
-| A rota foi checada antes de testes? | `resolvectl query <projeto>.test` deve retornar `127.0.0.1`. | Verificar se `weth-dns-route.service` está ativo. |
+| Há tentativa de editar `/etc/hosts`? | **TERMINANTEMENTE PROIBIDO.** Todo roteamento usa `weth_dns` (`dnsmasq`) + `weth0` (`systemd-resolved`). | **Veto absoluto.** |
+| O escopo do `weth0` preserva a resolução externa? | Apenas `~test ~infra ~dev ~prod` apontam para `127.0.0.1:5300` em `weth0`, com `default-route no`. | Jamais alterar interface física ou default-route. |
+| Os certificados usam a CA local correta? | Certificado SAN emitido pela `WETH Infra Local Root CA` cobrindo `*.infra`, `*.dev` e `*.prod`. Não assumir Let's Encrypt público para TLDs internos. | Usar `/etc/dokploy/traefik/dynamic/weth-tls.yml`. |
 
 ---
 
-### E. Imagens e Dependências de Runtimes
+### E. Dokploy (Organizações e API Keys)
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
-| A imagem utiliza tag flutuante (`latest`, `alpine`, `:8`)? | Proibido. Deve conter tag de versão completa e digest imutável `sha256`. | Fixar o digest inspecionado no Docker Hub oficial. |
-| O Dockerfile introduz dependências desnecessárias no host? | Nenhum pacote deve ser instalado no SO do host; tudo deve residir em containers. | Manter runtimes encapsulados em containers. |
+| O recurso está na Organização correta? | `INFRA` (compartilhados), `WETH` (apps internos), `<Cliente>` (clientes). | Mover/recriar na org correta usando a chave de escopo certo. |
+| A API Key tem o escopo correto? | Chaves em `.secrets/dokploy.txt` (`DOKPLOY_API_KEY_WETH`, `DOKPLOY_API_KEY_INFRA`) são por Organização. Validar sempre o `organizationId` retornado pela API. | Gerar/selecionar a chave da organização alvo. |
+| Há risco de `Deploy` acidental sobre PROD rodando externamente? | Não disparar `compose.deploy` em serviços legados/externos antes de migrar `.env`, redes e volumes para o Dokploy. | Manter apenas registrado até migração controlada. |
 
 ---
 
-## 2. Níveis de Autorização Conforme o AGENTS.md
+## 2. Níveis de Autorização
 
-1. **Ações Autônomas (Sem Consulta Prévia):**
-   - Comandos de leitura: `docker ps`, `docker logs`, `resolvectl status`, `curl` de teste em loopback.
-   - Execução do validador `validate-inventory.py`.
-   - Inspeções e screenshots via Chrome DevTools MCP.
-
-2. **Ações que Exigem Apresentação de Plano e Autorização Explícita:**
-   - Criação ou alteração de redes Docker globais.
-   - Adição ou modificação de arquivos de vhost em `proxy/sites/`.
-   - Inicialização de novos containers permanentes.
-   - Modificação de arquivos em `inventory/projects.yaml`.
-
-3. **Ações Terminantemente Proibidas (Veto Inegociável):**
-   - `docker system prune -a` ou `docker volume prune`.
-   - Exclusão de arquivos ou diretórios sob `<WORKSPACE_ROOT>/dados/`.
-   - Bind de portas em `0.0.0.0`.
-   - Exposição de credenciais ou segredos em logs ou respostas.
-   - Alteração ou exclusão de código fonte de clientes sem ordem expressa.
+1. **Autônomo (sem consulta prévia):** `docker ps`, `docker stats`, `docker logs`, `resolvectl`, `curl` de validação, consultas `GET` na API do Dokploy.
+2. **Exige aprovação explícita (Gate 4):** alterações em `PROD`, `prod-postgres`, `weth-stone-bridge`, rotas Traefik/DNS, redes Docker globais, instalação/remoção de serviços permanentes, alterações em `~/.gemini/config/`.
+3. **Veto inegociável:** `docker system prune -a`, `docker volume prune`, `down -v` em bancos com dados, SQL direto em `dokploy-postgres`, exposição de segredos em logs/respostas.

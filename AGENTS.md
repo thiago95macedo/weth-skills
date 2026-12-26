@@ -1,20 +1,22 @@
-# AGENTS.md — `skills` (Catálogo Canônico Central WETH)
+# AGENTS.md — `weth-skills` (Catálogo Canônico Central WETH)
 
-Este arquivo define as diretrizes normativas locais do repositório `skills` (`/home/arcanus/Workspace/skills/`), fonte oficial e canônica de skills, especialistas e governança do ecossistema Google Gemini / Antigravity na plataforma WETH.
+Este arquivo define as diretrizes normativas locais do repositório `weth-skills` (`/home/arcanus/Workspace/projetos/weth/tools/weth-skills/`), fonte oficial e canônica de skills, especialistas e governança do ecossistema Google Gemini / Antigravity na plataforma WETH.
+
+*(Nota: a estrutura anterior em `/home/arcanus/Workspace/Desenvolvimento/skills/` é considerada legada; não propagar alterações para ela sem solicitação expressa.)*
 
 ---
 
 ## 1. Visão Geral e Stack
 
 - **Propósito:** Manter a fonte única de verdade do catálogo de skills WETH em `gemini/`:
-  - **Tier 1 (Core Skills):** Infraestrutura, coordenação (`weth-agent-coordination`), onboarding (`weth-project-onboarding`), operações técnicas (`professional-technical-operations`), engenharia frontend, design e desenvolvimento WHMCS.
+  - **Tier 1 (Core Skills):** Infraestrutura Dokploy/Traefik/Postgres compartilhado (`workspace-infrastructure`), coordenação (`weth-agent-coordination`), onboarding (`weth-project-onboarding`), operações técnicas (`professional-technical-operations`), engenharia frontend, design e desenvolvimento WHMCS.
   - **Tier 2 (Sob Demanda):** Especialistas `agency-agents/` e suíte cognitiva de segurança `mantis/`.
   - **Catálogo e Metadados:** Índice e scripts de validação em `gemini/catalog/` (`skills-index.json`, `build_skills_index.py`, `test_skills_index.py`, `synchronization-and-governance.md`).
 - **Stack / Formato:** Documentação normativa em Markdown com YAML frontmatter (`SKILL.md`), metadados JSON e utilitários/testes em Python 3.
 - **Comandos de Validação:**
   - Verificar integridade do índice de skills: `python3 gemini/catalog/build_skills_index.py --check`
   - Executar suíte de testes do catálogo: `python3 -m unittest gemini/catalog/test_skills_index.py -v`
-  - Auditar divergência com repositórios consumidores: `diff -ru <destino>/.agents/skills/<skill> /home/arcanus/Workspace/skills/gemini/<skill>`
+  - Auditar divergência com repositórios consumidores: `diff -ru <destino>/.agents/skills/<skill> /home/arcanus/Workspace/projetos/weth/tools/weth-skills/gemini/<skill>`
 
 ---
 

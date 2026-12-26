@@ -2281,7 +2281,7 @@
       "name": "workspace-infrastructure",
       "tier": "tier-1",
       "domain": "infrastructure",
-      "description": "Administra, inspeciona e valida a infraestrutura local de desenvolvimento WETH no host Ubuntu (Docker Engine, Caddy HTTPS, DNS local *.test, inventário e templates). Use esta skill sempre que precisar verificar o status dos serviços core, auditar redes/portas, validar o inventário de projetos, instanciar templates oficiais ou avaliar impactos antes de propor qualquer alteração na infraestrutura.",
+      "description": "Administra, inspeciona e valida a infraestrutura WETH no host Ubuntu: Dokploy v0.32+, Traefik v3.8+ HTTPS com CA local confiável, DNS local (*.test, *.infra, *.dev, *.prod via dnsmasq + weth0), bancos PostgreSQL compartilhados (dev-postgres e prod-postgres), organizações Dokploy (INFRA, WETH, Clientes) e política DEV/PROD sem HML. Use sempre que verificar serviços core, auditar redes/portas, criar bancos para novos projetos, configurar rotas Traefik/DNS ou avaliar impactos antes de alterar a infraestrutura.",
       "canonical_path": "workspace-infrastructure/SKILL.md"
     }
   ]
