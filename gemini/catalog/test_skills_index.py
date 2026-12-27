@@ -41,7 +41,6 @@ class TestBuildSkillsIndex(unittest.TestCase):
             )
             _write_skill(tmp_root, "weth-agent-coordination", "weth-agent-coordination", "Coordination tier 1")
             _write_skill(tmp_root, "shadcn", "shadcn", "UI components tier 2")
-            _write_skill(tmp_root, "agency-agents/engineering/agency-backend-architect", "agency-backend-architect", "Backend specialist")
             _write_skill(tmp_root, "mantis/mantis-advise", "mantis-advise", "Proactive mantis")
             _write_skill(tmp_root, "mantis/mantis-review", "mantis-review", "Review mantis")
             _write_skill(tmp_root, "mantis/mantis-pipeline-adapter", "mantis-pipeline-adapter", "Reference only mantis")
@@ -55,15 +54,13 @@ class TestBuildSkillsIndex(unittest.TestCase):
             self.assertEqual(rc_check, 0)
 
             data = json.loads(tmp_out.read_text(encoding="utf-8"))
-            self.assertEqual(data["total_skills"], 8)
+            self.assertEqual(data["total_skills"], 7)
             by_name = {item["name"]: item for item in data["skills"]}
 
             self.assertEqual(by_name["professional-technical-operations"]["tier"], "tier-0")
             self.assertEqual(by_name["professional-technical-operations"]["description"], "Governance tier 0 multiline desc")
             self.assertEqual(by_name["weth-agent-coordination"]["tier"], "tier-1")
             self.assertEqual(by_name["shadcn"]["tier"], "tier-2")
-            self.assertEqual(by_name["agency-backend-architect"]["tier"], "tier-2a-agency")
-            self.assertEqual(by_name["agency-backend-architect"]["domain"], "engineering")
             self.assertEqual(by_name["mantis-advise"]["tier"], "tier-1")
             self.assertEqual(by_name["mantis-review"]["tier"], "tier-2b-mantis")
             self.assertEqual(by_name["mantis-pipeline-adapter"]["tier"], "tier-2b-mantis-ref")
@@ -107,7 +104,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
             tmp_root = Path(tmp) / "gemini"
             tmp_out = Path(tmp) / "skills-index.json"
             _write_skill(tmp_root, "dup-skill", "dup-skill", "First")
-            _write_skill(tmp_root, "agency-agents/design/dup-skill", "dup-skill", "Second")
+            _write_skill(tmp_root, "weth_sgi_skills/dup-skill", "dup-skill", "Second")
             rc = build_skills_index.main(["--root", str(tmp_root), "--output", str(tmp_out)])
             self.assertNotEqual(rc, 0)
 

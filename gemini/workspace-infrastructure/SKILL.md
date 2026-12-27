@@ -1,7 +1,9 @@
 ---
 name: workspace-infrastructure
 description: >-
-  Administra, inspeciona e valida a infraestrutura WETH no host Ubuntu: Dokploy v0.32+, Traefik v3.8+ HTTPS com CA local confiável, DNS local (*.infra, *.dev, *.prod via dnsmasq + weth0), bancos PostgreSQL compartilhados (dev-postgres e prod-postgres), organizações Dokploy (INFRA, WETH, Clientes) e política operacional atual DEV/PROD. Use sempre que verificar serviços core, auditar redes/portas, criar bancos para novos projetos, configurar rotas Traefik/DNS ou avaliar impactos antes de alterar a infraestrutura.
+  Administra e valida a infraestrutura compartilhada WETH (Ubuntu, Dokploy v0.32+, Traefik v3.8+ HTTPS/CA local, DNS *.infra/*.dev/*.prod, dev-postgres/prod-postgres).
+  Use ao verificar serviços core, redes/portas, criar bancos ou configurar rotas Traefik/DNS.
+  Não use para projetos sem vínculo com a infra compartilhada ou tarefas puras de UI/frontend.
 ---
 
 # WETH Workspace Infrastructure — Guia Operacional do Agente

@@ -1,10 +1,9 @@
 ---
 name: professional-technical-operations
 description: >-
-  Diretrizes permanentes de governança profissional, políticas operacionais e metodologia de segurança para o usuário.
-  Use sempre ao planejar ou executar operações de administração de sistemas (sysadmin, infraestrutura, sudo, permissões, credenciais),
-  atividades de segurança ofensiva e defensiva (auditorias, pentests, Red Team, testes de intrusão autorizados, PoCs, ferramentas de análise)
-  e engenharia de software em projetos próprios ou de clientes sob escopo autorizado.
+  Diretrizes permanentes de governança profissional, sysadmin, privilégios (sudo/credenciais) e metodologia de segurança autorizada (pentest, Red Team, PoCs, hardening).
+  Use ao executar operações administrativas, manipulação de credenciais ou testes de segurança sob escopo autorizado.
+  Não use para tarefas comuns de frontend, design ou código sem requisito de privilégio ou segurança.
 ---
 
 # Professional Technical Operations — Governança e Metodologia Operacional

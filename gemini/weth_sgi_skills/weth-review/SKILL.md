@@ -1,9 +1,10 @@
 ---
 name: weth-review
 description: >-
-  Review WETH addon code against the house rules, dispatching each changed
-  file to the matching weth-guidelines, weth-web-guidelines, and
-  weth-security material. Use when reviewing a diff, commit, PR, or module.
+  Review WETH addon code against house rules, routing changed files to
+  weth-guidelines, weth-web-guidelines, and weth-security. Use when reviewing
+  a WETH diff, commit, PR, or module. Don't use for non-WETH repositories
+  or commit formatting (use weth-git).
 ---
 
 # Reviewing WETH code

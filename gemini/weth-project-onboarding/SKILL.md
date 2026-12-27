@@ -1,8 +1,9 @@
 ---
 name: weth-project-onboarding
 description: >-
-  Orienta e executa o onboarding e a integração de projetos novos ou legados ao ambiente WETH.
-  Use ao iniciar projeto novo, integrar projeto existente, preparar projeto legado, configurar governança WETH ou preparar projeto para desenvolvimento no ecossistema Antigravity.
+  Orienta e executa o onboarding e a integração de projetos novos ou legados à governança WETH/Antigravity.
+  Use ao iniciar projeto novo, integrar repositório existente ou estruturar AGENTS.md e governança local.
+  Não use para manutenção cotidiana de features, bugs pontuais ou auditoria de segurança.
 ---
 
 # WETH Project Onboarding — Integração Adaptativa de Projetos

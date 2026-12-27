@@ -1,6 +1,6 @@
 ---
 name: svg-design
-description: Generates and edits SVG logos, icons, and graphics. Use for writing path data, combining shapes, applying transforms, optimizing SVGs, and managing GPU acceleration techniques. Always uses hand-written SVG code like clean markup, never exports from design tools.
+description: Generates and edits hand-written SVG logos, icons, and vector graphics (paths, shapes, transforms, optimization). Use when creating or modifying SVG markup. Don't use for full page UI design, CSS layout, raster images, or animation choreography unrelated to SVG."
 ---
 
 # SVG Design Skill

@@ -1,89 +1,83 @@
 ---
 name: weth-agent-coordination
-description: "Coordenação global de engenharia para o agente principal em sessão única. Interpreta demandas técnicas, lê a identidade local do projeto (AGENTS.md), descobre e consulta skills especializadas sob demanda via skills-index.json (Progressive Disclosure), combina domínios com parcimônia e resolve conflitos pela hierarquia normativa de cinco níveis, mantendo a autonomia de cada repositório."
+description: "Coordenação global de engenharia WETH em sessão única via AGENTS.md e skills-index.json (Progressive Disclosure). Use em demandas multidomínio, classificação de risco, resolução de conflitos (hierarquia de 5 níveis) ou revisão independente proporcional. Não use para perguntas triviais, edições pontuais de 1 arquivo ou para substituir skills especializadas de domínio."
 ---
 
 # WETH Agent Coordination — Coordenação Global de Engenharia
 
-Esta skill orienta o agente principal (Google Gemini / Antigravity, em sessão única) a coordenar tarefas de engenharia em um ambiente único com projetos autônomos. Ela estrutura a leitura do contexto local do projeto, a descoberta sob demanda de skills especializadas, a continuidade operacional entre conversas e a resolução de conflitos por escopo.
+Esta skill orienta o agente principal (Google Gemini / Antigravity) a atuar como **Tech Lead / Orquestrador Técnico** em um modelo de engenharia de software assistida por IA com **três níveis**: Direção Humana, Orquestração Técnica e Frentes Especializadas sob demanda.
 
-**Princípio central:** *Skills são fontes de conhecimento especializado, não agentes concorrentes.*
+**Princípio central:** *Skills são fontes de conhecimento especializado, não agentes concorrentes. As quatro frentes (Engenharia, Qualidade, Segurança e Operações) representam competências acionadas conforme escopo, complexidade e risco — nunca uma reunião automática de especialistas.*
 
 ---
 
-## 1. Princípios Operacionais
+## 1. Modelo em Três Níveis e Governança Humana
 
-1. **Coordenação Contextual e Silenciosa:** O usuário não precisa invocar nomes de skills manualmente. O agente principal avalia a demanda, consulta o conhecimento pertinente e entrega a solução consolidada.
-2. **Proporcionalidade e Parcimônia:** Tarefas simples demandam execução imediata ou no máximo 1 skill pertinente. Evite carregamento desnecessário de contexto e fluxos burocráticos em demandas rotineiras.
+- **Nível 1 — Direção Humana (Thiago Macedo):** origina a demanda, decide conflitos fora da autonomia delegada e controla os **dois gates independentes**: **Aceitação do Produto** e **Autorização de Produção** (*conclusão técnica ≠ aceitação do produto ≠ autorização de produção*).
+- **Nível 2 — Orquestração Técnica (Tech Lead):** interpreta a demanda, lê `AGENTS.md`, classifica risco, planeja, coordena recursos sob demanda e entrega evidências reais. *Não aceita o produto em nome do demandante.*
+- **Nível 3 — Frentes Especializadas (sob demanda):** Engenharia, Qualidade, Segurança e Operações. Matriz completa de 12 funções, fluxo de 13 etapas e faixas de risco em [engineering-org-and-governance.md](references/engineering-org-and-governance.md).
+
+---
+
+## 2. Princípios Operacionais
+
+1. **Coordenação Contextual e Silenciosa:** O usuário não precisa invocar nomes de skills manualmente. O agente avalia a demanda, consulta apenas o conhecimento pertinente e entrega a solução consolidada.
+2. **Proporcionalidade e Parcimônia:** Tarefas simples permanecem simples (execução direta, no máximo 1 skill pertinente). Tarefas complexas ou de alto risco recebem contratos, testes e revisão independente compatíveis com seu risco.
 3. **Três Níveis de Conhecimento:**
-   - **Global:** ferramentas, MCPs e governança transversal (`~/.gemini/` ou equivalente do runtime).
+   - **Global:** ferramentas, MCPs, plugins e governança transversal (`~/.gemini/` ou equivalente do runtime).
    - **Compartilhado:** catálogo central (`<CATALOG_ROOT>`, descoberto dinamicamente).
    - **Local:** identidade, `AGENTS.md`, documentação, **4 Gates** calibrados e testes do repositório ativo (`<PROJECT_ROOT>`).
-4. **Progressive Disclosure (Índice Único + 3 Camadas):** Para descobrir skills do catálogo compartilhado (`tier-0`, `tier-1`, `tier-2`, `tier-2b-mantis`, `weth-sgi`), resolva `<CATALOG_ROOT>` conforme [path-resolution.md](references/path-resolution.md) e filtre `<CATALOG_ROOT>/catalog/skills-index.json` via `run_command` (`python3` ou `grep` por `domain`, `tier`, `name` ou palavra-chave — **nunca** leia o JSON inteiro com `read_file`), lendo apenas o `SKILL.md` indicado em `canonical_path`. Considere também as outras duas camadas registradas em `<CATALOG_ROOT>/catalog/sources.json`: **plugins do Marketplace** (`~/.gemini/config/plugins/`) e **skills globais independentes** (`~/.gemini/config/skills/`).
-5. **Agente Principal Único & Quatro Gates:** O agente analisa, decide e executa na mesma sessão, respeitando os **4 Gates** calibrados pelo projeto (Arquitetura/Escopo, Segurança/Permissões, Dados/Integridade, Infraestrutura/Integração Externa). Nunca declare execuções paralelas inexistentes.
-6. **Autonomia de Projetos:** Regras específicas de um ecossistema (ex.: WHMCS, WETH ERP, infraestrutura compartilhada) **não** são impostas a outros repositórios; o `AGENTS.md` local é autossuficiente.
+4. **Progressive Disclosure (Índice Único + 3 Camadas):** Para descobrir skills do catálogo compartilhado (`tier-0`, `tier-1`, `tier-2`, `tier-2b-mantis`, `tier-2b-mantis-ref`, `weth-sgi`), resolva `<CATALOG_ROOT>` conforme [path-resolution.md](references/path-resolution.md) e filtre `<CATALOG_ROOT>/catalog/skills-index.json` via `run_command` (`python3` ou `grep` por `domain`, `tier`, `name` ou palavra-chave — **nunca** leia o JSON inteiro com `read_file`), lendo apenas o `SKILL.md` indicado em `canonical_path`. Para plugins do Marketplace (`~/.gemini/config/plugins/`) e skills globais independentes (`~/.gemini/config/skills/`), consulte `<CATALOG_ROOT>/catalog/sources.json`.
+5. **Delegação Real, Não-Delegação e Contrato Mínimo:** **Não delegar** tarefas localizadas de 1–2 arquivos (executar direto no agente principal). Delegue apenas para varredura extensa (`research`), revisão independente real em risco **Alto/Crítico** (`research`/`self` *read-only*) ou UI real (`browser`). Ao delegar, aplique o **contrato mínimo** sem repassar `SKILL.md`, `AGENTS.md` ou logs brutos completos (detalhes em [engineering-org-and-governance.md](references/engineering-org-and-governance.md)).
+6. **Quatro Gates & Autonomia de Projetos:** Respeite sempre os **4 Gates** do projeto (Arquitetura/Escopo, Segurança/Permissões, Dados/Integridade, Infraestrutura/Integração Externa). Regras específicas de um ecossistema **não** são impostas a outros repositórios; o `AGENTS.md` local é autossuficiente.
 
 ---
 
-## 2. Fluxo de Coordenação (Seis Etapas)
+## 3. Fluxo de Coordenação (Seis Macroetapas)
 
 ```
 [A: Interpretar] ──> [B: Mapear Contexto] ──> [C: Consultar Sob Demanda]
                                                         │
-[F: Executar e Consolidar] <── [E: Resolver Conflitos] <── [D: Combinar Domínios]
+[F: Consolidar & Gate Humano] <── [E: Revisar & Resolver Conflitos] <── [D: Combinar Domínios]
 ```
 
-* **A — Interpretar:** Identifique objetivo, tipo de entrega, domínio, risco e restrições do usuário.
-* **B — Mapear Contexto:** Leia o `AGENTS.md` local do projeto ativo (e estado mínimo de retomada, se aplicável). **Descobrir contexto não significa auditar o projeto inteiro:** inspecione somente o necessário para decidir e executar a tarefa. Considere `professional-technical-operations` (Tier 0) para privilégios/`sudo` e segurança, e ative skills condicionais (`workspace-infrastructure`, `whmcs-development`, `weth-guidelines`, etc.) **somente** quando o escopo justificar.
-* **C — Consultar Sob Demanda:** Selecione apenas as competências realmente necessárias (em geral 1 skill principal; em tarefas multidomínio, no máximo 2 complementares) via `skills-index.json`, `sources.json` ou [domain-mappings.md](references/domain-mappings.md). Detalhes de stacks específicas residem sob demanda em [domain-mappings.md](references/domain-mappings.md) e nos respectivos `SKILL.md`.
-* **D — Combinar Domínios:** Em entregas multidomínio, siga a ordem `Arquitetura → Segurança/Dados → Backend → Frontend/UX → Validação`, extraindo apenas o essencial. O teto de 3–4 competências é limite máximo, nunca meta.
-* **E — Resolver Conflitos (Hierarquia de Cinco Níveis):**
-  1. Instruções explícitas do usuário
+* **A — Interpretar:** Identifique objetivo, tipo de entrega, domínio, faixa de risco (**Baixo**, **Médio**, **Alto** ou **Crítico**) e restrições explícitas do usuário.
+* **B — Mapear Contexto:** Leia o `AGENTS.md` local do projeto ativo (e estado mínimo de retomada, se aplicável). Inspecione somente o necessário para decidir e executar. Considere `professional-technical-operations` (`tier-0`) para privilégios/`sudo` e segurança; ative skills condicionais (`workspace-infrastructure`, `whmcs-development`, `weth-guidelines`, etc.) **somente** quando o escopo justificar.
+* **C — Consultar Sob Demanda:** Selecione apenas as competências necessárias (em geral 1 principal; em tarefas multidomínio, no máximo 2 complementares) via `skills-index.json`, `sources.json`, [domain-mappings.md](references/domain-mappings.md) e [engineering-org-and-governance.md](references/engineering-org-and-governance.md).
+* **D — Combinar Domínios:** Defina contratos/interfaces antes de execuções paralelas. Em entregas multidomínio, siga `Arquitetura → Segurança/Dados → Backend → Frontend/UX → Validação`. O teto de 3–4 competências é limite máximo, nunca meta.
+* **E — Revisar & Resolver Conflitos (Hierarquia de Cinco Níveis):**
+  1. Instruções explícitas do usuário (Direção Humana)
   2. Governança global do ambiente (`professional-technical-operations`, `workspace-infrastructure` quando aplicável)
   3. Identidade e governança do projeto (`AGENTS.md` local, arquitetura, regras e 4 Gates)
   4. Skills especializadas selecionadas sob demanda
-  5. Recomendações externas (documentação, `agency-agents`, `mantis` e terceiros)
-* **F — Executar e Consolidar:** Entregue o resultado prático consolidado, sem expor visões fragmentadas ou reuniões artificiais de agentes.
+  5. Recomendações externas (documentação, plugins de referência e práticas de terceiros)
+* **F — Consolidar & Dois Gates Humanos:** Entregue o resultado consolidado com evidências reais, limitações/pendências explícitas e skills efetivamente aplicadas. Submeta ao **Gate 1 — Aceitação do Produto** (em caso de reprovação, retorna ao Tech Lead para correção e nova avaliação). Mesmo após aceito, commits (quando exigido), ações irreversíveis e **toda liberação em produção** exigem **Gate 2 — Autorização de Produção** explícita.
 
-### Gate de Disciplina Proporcional (Antes e Depois da Execução)
+### Gate de Disciplina Proporcional
 
-Aplique de forma proporcional à natureza, ao risco e à complexidade da tarefa:
+Aplique de forma proporcional à faixa de risco (detalhes em [engineering-org-and-governance.md](references/engineering-org-and-governance.md)):
 
-1. **Superpowers (Processo sob medida):** Acione somente quando a tarefa realmente se beneficiar de metodologia formal (não como ritual automático):
-   - Concepção / redesign aberto → `brainstorming` antes de propor.
-   - Implementação multifase ou de alto risco → `writing-plans` antes de editar código.
-   - Bug / falha inesperada → `systematic-debugging` antes de propor patch.
-   - Mudanças amplas → `requesting-code-review`.
-   - Antes de declarar "concluído" → `verification-before-completion` com evidência real.
-2. **Domínio (`domain-mappings.md`):** Confirmar a skill principal do domínio (ex.: `impeccable` Modo *Operate* em dashboards operacionais) em vez de depender só de referências visuais genéricas.
+1. **Superpowers (Processo sob medida):** `brainstorming` (concepção aberta), `writing-plans` (multifase/alto risco), `systematic-debugging` (bugs), `requesting-code-review` (mudanças amplas) e `verification-before-completion` (evidência real antes de concluir).
+2. **Domínio (`domain-mappings.md`):** Ativar a skill principal correta (ex.: `impeccable` Modo *Operate* em dashboards operacionais).
 3. **Graphify:** Se o repositório tiver `graphify-out/`, consultar o grafo antes de varrer muitos arquivos manualmente.
-4. **Verificação de UI Real:** Para alterações de interface, build/`HTTP 200` não bastam — executar inspeção visual/console real (ex.: `browser`/Chrome DevTools MCP) ou registrar explicitamente a pendência.
-5. **Transparência:** Na entrega final, citar de forma concisa quais skills e verificações foram efetivamente executadas.
+4. **Evidência Real & UI:** Nenhum teste é aprovado sem execução real; em alterações de interface, build/`HTTP 200` não bastam — executar inspeção visual/console real (ex.: `browser`/Chrome DevTools MCP) ou registrar explicitamente a pendência.
+5. **Independência & Produção:** Revisões de entregas de risco **Alto/Crítico** ocorrem após a implementação via recurso independente (*read-only*). Nenhum agente pode aprovar autonomamente a própria entrega ou autorizar sua liberação em produção; preservar diffs preexistentes e escopo estrito.
+6. **Transparência:** Na entrega final, citar de forma concisa quais competências/skills e verificações foram efetivamente executadas.
 
 ---
 
-## 3. Continuidade Operacional entre Conversas
+## 4. Continuidade Operacional entre Conversas
 
-A continuidade preserva contexto entre sessões sem criar burocracia por comando nem impor um formato único aos repositórios:
-
-1. **Retomada com Contexto Mínimo:** Ao retomar trabalho em um repositório existente, leia apenas:
-   - `<projeto>/AGENTS.md` (identidade, regras e 4 Gates);
-   - o mecanismo documental de estado já adotado pelo projeto (ex.: `.superpowers/`, `docs/tasks.md` ou equivalente local), quando existir;
-   - `git status --short` (e últimos commits apenas se necessário para situar alterações pendentes).
-2. **Registro Incremental e Checkpoints por Marcos:**
-   - Registre decisões arquiteturais relevantes, restrições descobertas e progresso **apenas em marcos significativos** (conclusão de etapa, mudança de direção ou antes de pausa) — nunca a cada comando trivial.
-   - Utilize o mecanismo já existente no repositório (`.superpowers/`, `docs/tasks.md`, etc.). **Não** crie nem imponha `docs/tasks.md` quando o projeto já possuir outro controle de estado ou em tarefas pontuais de sessão única.
-3. **Handoff Conciso para Nova Conversa:** Ao encerrar uma etapa incompleta ou preparar continuação em nova sessão, sintetize (na resposta ou no registro ativo do projeto) um bloco curto de 4 pontos:
-   - **Marco atual / Objetivo:** o que foi concluído e o que falta.
-   - **Decisões e restrições ativas:** escolhas técnicas e Gates aplicáveis.
-   - **Arquivos e validações:** paths alterados e último estado de testes/checks.
-   - **Próximo passo imediato:** ação exata para retomar sem reexploração ampla.
+1. **Retomada com Contexto Mínimo:** Leia apenas `<projeto>/AGENTS.md`, o controle de estado já adotado pelo projeto (ex.: `.superpowers/`, `docs/tasks.md`), e `git status --short` (últimos commits só se necessário).
+2. **Registro Incremental por Marcos:** Registre decisões relevantes e progresso apenas em marcos significativos, usando o mecanismo já existente no repositório (sem criar estruturas paralelas em tarefas pontuais).
+3. **Handoff Conciso (4 pontos):** Ao encerrar etapa incompleta, sintetize: **Marco atual / Objetivo**, **Decisões e restrições ativas**, **Arquivos e validações**, e **Próximo passo imediato**.
 
 ---
 
-## 4. Referências Sob Demanda
+## 5. Referências Sob Demanda
 
+* Organograma real, matriz de 12 funções, fluxo de 13 etapas, faixas de risco, contratos e Gate de produção: [engineering-org-and-governance.md](references/engineering-org-and-governance.md)
 * Resolução dinâmica de caminhos (`SKILL_ROOT`, `CATALOG_ROOT`, `WORKSPACE_ROOT`, `PROJECT_ROOT`, `TOOL_BIN`): [path-resolution.md](references/path-resolution.md)
-* Departamentos e descoberta de `agency-agents`: [roster-quickref.md](references/roster-quickref.md)
-* Mapeamento de domínios, stacks (Web, WHMCS, WETH ERP, Segurança, Graphify, Superpowers): [domain-mappings.md](references/domain-mappings.md)
+* Visão rápida de roteamento para as 4 frentes reais (substitui o antigo índice `agency-agents`): [roster-quickref.md](references/roster-quickref.md)
+* Mapeamento de domínios, stacks, plugins e ferramentas: [domain-mappings.md](references/domain-mappings.md)
 * Casos práticos de resolução de conflitos: [conflict-resolution.md](references/conflict-resolution.md)

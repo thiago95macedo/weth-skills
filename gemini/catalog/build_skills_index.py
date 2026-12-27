@@ -74,9 +74,6 @@ def classify_skill(rel_path: Path, name: str) -> tuple[str, str]:
     parts = rel_path.parts
     top_dir = parts[0]
 
-    if top_dir == "agency-agents":
-        domain = parts[1] if len(parts) > 2 else "agency"
-        return "tier-2a-agency", domain
     if top_dir == "mantis":
         if name == "mantis-advise":
             tier = "tier-1"

@@ -1,61 +1,59 @@
 # Catálogo de Ferramentas e Integrações Auxiliares — WETH Dev Environment
 
-Este documento cataloga as ferramentas técnicas, servidores MCP (Model Context Protocol), utilitários de linha de comando e subsistemas do ambiente WETH que atuam em conjunto com as skills e especialistas do Gemini/Antigravity.
+Este documento cataloga as ferramentas técnicas, servidores MCP (Model Context Protocol), utilitários e subsistemas do ambiente WETH. Ele diferencia **recursos ativos na sessão** de **entradas presentes em disco** e **documentos de referência não instalados**.
 
 ---
 
-## 1. Servidores MCP Ativos e Disponíveis
+## 1. Servidores MCP Ativos na Sessão
 
-Os servidores MCP fornecem ferramentas acionáveis (*tool calling*) diretamente ao Antigravity. Os seguintes servidores estão homologados e operacionais no host:
+Os servidores abaixo expõem ferramentas acionáveis diretamente ao Antigravity:
 
-### A. `chrome-devtools` (Google Chrome DevTools MCP)
-* **Natureza:** Servidor MCP oficial de automação de navegador e inspeção web.
-* **Ferramentas Exportadas:** `navigate_page`, `click`, `type_text`, `take_screenshot`, `evaluate_script`, `list_network_requests`, `get_console_message`, `lighthouse_audit`.
-* **Uso pelos Especialistas:**
-  - `impeccable`: Auditoria de renderização, contraste visual e validação de acessibilidade.
-  - `agency-test-automation-engineer`: Execução de fluxos visuais e captura de telas de validação.
-  - `agency-performance-benchmarker`: Análise de Core Web Vitals e Largest Contentful Paint (LCP).
+### A. Engenharia Web, Inspeção e UI
+* **`chrome-devtools`:** automação de navegador e inspeção real (`navigate_page`, `click`, `take_screenshot`, `evaluate_script`, `list_network_requests`, `get_console_message`, `lighthouse_audit`, `performance_*`). Usado por **Qualidade** (`QA`, `Performance`) e **Frontend** (`impeccable`).
+* **`shadcn`:** consulta de registries, componentes e comandos de instalação para projetos React/Tailwind com `components.json`.
+* **`openlanding`**, **`8b`**, **`inspo`**, **`unsplash`:** fontes externas opcionais (Nível 5) para referências visuais, prototipagem *one-page* (sem enviar dados confidenciais) e fotografia real com atribuição.
 
-### B. `whm`, `whmcs` e `cpanel` (Infraestrutura de Hospedagem WETH)
-* **Natureza:** Servidores MCP locais em `<WORKSPACE_ROOT>/mcp-server/` dedicados à gestão da plataforma HostWETH.
-* **Ferramentas Exportadas:**
-  - `whm_*`: Listagem e modificação de contas, pacotes, status de serviços, zonas DNS e recursos de servidor.
-  - `whmcs_*`: Gestão e consulta de clientes, faturas, produtos, serviços, transações e tickets.
-  - `cpanel_*`: Operações de arquivos, UAPI e automações de hospedagem de clientes.
-* **Uso pelos Especialistas:**
-  - `agency-backend-architect` e `agency-payments-billing-engineer`: Diagnóstico e automação de fluxos de faturamento HostWETH.
-  - `workspace-infrastructure`: Auditoria e correlação de contas e serviços de infraestrutura.
+### B. Navegação Estrutural de Código
+* **`graphify`:** consultas ao grafo persistente `graphify-out/` (`query_graph`, `get_node`, `get_neighbors`, `get_community`, `god_nodes`, `shortest_path`, `affected`, `triage_prs`).
+
+### C. Infraestrutura de Hospedagem e Edge
+* **`cloudflare`:** DNS, Workers, Pages, D1, KV, R2, Tunnels e Turnstile.
+* **`whm`, `whmcs` e `cpanel`:** gestão de contas, planos, DNS, faturamento, tickets e arquivos de hospedagem. **Atenção ao escopo:** o MCP `cpanel` opera sobre a conta configurada no servidor MCP; contas de clientes isoladas podem exigir API/token dedicado fora do MCP padrão.
+
+### D. Outros MCPs Ativos
+* **`codemode`:** execução/descoberta programática de ferramentas.
+* **`gupy-candidates`:** consultas de vagas e empresas (domínio específico).
 
 ---
 
-## 2. Ferramental de Testes e Automação
+## 2. Entradas MCP em Disco (Não Carregadas por Padrão na Sessão)
 
-### A. Playwright (Validação Automatizada de Navegador)
-* **Situação Atual:** Utilitário e biblioteca de automação para testes E2E e headless browsers.
-* **Diferenciação:** Não se trata de uma skill autônoma de Markdown, mas de uma ferramenta de execução técnica utilizada pelos agentes do departamento de **Testing** (`agency-test-automation-engineer` e `agency-api-tester`).
-* **Modo de Operação:** Utilizado via scripts de teste em Node.js dentro dos containers ou comandos de terminal em tarefas pontuais de validação.
-
----
-
-## 3. Ferramentas de Diagramação e Modelagem
-
-### A. Mermaid Diagrams (Nativo Antigravity)
-* **Natureza:** Motor nativo de renderização de diagramas Markdown suportado pelo Antigravity e IDE.
-* **Tipos de Diagramas Suportados:**
-  - `flowchart TD` / `flowchart LR` (Topologias de rede Docker, roteamento Caddy);
-  - `sequenceDiagram` (Fluxos de autenticação, transações WHMCS e chamadas de API);
-  - `erDiagram` (Esquemas de bancos de dados relacionais MariaDB/PostgreSQL);
-  - `stateDiagram-v2` (Ciclos de vida de faturas, contas e estados de containers).
-* **Uso pelos Especialistas:** `agency-software-architect`, `agency-database-optimizer`, `weth-agent-coordination`.
+Diretórios existentes em `~/.gemini/antigravity/mcp/` que **não** devem ser assumidos como ativos sem confirmação na sessão atual:
+* `data-agent-kit-plugin_*` (12 servidores de dados GCP).
+* `gemini-api_gemini-api-docs`, `google-health-developer_HealthDevelopers`, `google-home-developer_HomeDevelopers`.
+* `n8n` (plugin `n8n-skills` desabilitado em `sources.json`), `thunderbird`, `weth`.
+* Duplicatas de diretório em disco: `chrome_devtools`, `cloudflare_cloudflare`.
 
 ---
 
-## 4. Registro de Ferramentas Opcionais / Arquivadas
+## 3. Subagentes Embutidos do Runtime
 
-### A. `archify` (Incompatível / Não Integrada)
-* **Documentação Detalhada:** [`catalog/archify.md`](./archify.md)
-* **Situação:** Incompatível no momento com Google Gemini / Antigravity (suporte exclusivo a DeepSeek e Hermes no upstream). Não instalada para evitar poluição com pacotes binários. Alternativa oficial: diagramas Mermaid nativos.
+Não há agentes persistentes customizados em `~/.gemini/config/agents/`. A delegação real usa apenas os recursos embutidos da sessão:
+* **`research`:** *read-only*, sem rede — indicado para levantamentos amplos e revisão independente estática.
+* **`self`:** contexto isolado com as mesmas ferramentas — indicado para revisão independente (*read-only* por instrução explícita) ou subtarefas com contrato fechado.
+* **`browser`:** automação visual/interativa via Chrome DevTools para validação real de UI.
+* **`image-generator`:** geração/edição de assets visuais.
 
-### B. `mobile-mcp` (Servidor MCP Opcional)
-* **Documentação Detalhada:** [`catalog/mobile-mcp.md`](./mobile-mcp.md)
-* **Situação:** Não instalado nesta etapa. Projetado para automação em dispositivos e emuladores físicos Android/iOS, escopo desnecessário para o Dashboard Web desktop.
+---
+
+## 4. Diagramação e Ferramentas de Validação
+
+* **Mermaid Diagrams (Nativo Antigravity):** `flowchart`, `sequenceDiagram`, `erDiagram`, `stateDiagram-v2`, `classDiagram` para topologias (Dokploy/Traefik), fluxos e schemas.
+* **Playwright / linters / suites locais:** executados via terminal dentro dos projetos ou containers correspondentes quando presentes.
+
+---
+
+## 5. Registro de Ferramentas Opcionais / Não Instaladas
+
+* **`archify`** ([`catalog/archify.md`](./archify.md)): incompatível com Gemini/Antigravity no upstream; alternativa oficial é Mermaid nativo.
+* **`mobile-mcp`** ([`catalog/mobile-mcp.md`](./mobile-mcp.md)): não instalado; avaliar apenas se houver demanda real de projeto mobile.

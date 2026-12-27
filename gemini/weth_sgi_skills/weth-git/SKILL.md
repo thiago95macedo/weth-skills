@@ -1,11 +1,10 @@
 ---
 name: weth-git
 description: >-
-  WETH's git conventions: commit message format ([TAG] scope: header, a
-  why-first body, reference trailers), which branch a change targets, branch
-  naming, and pull request hygiene. Use when writing or amending a commit
-  message, choosing the branch a fix or feature goes to, or opening or
-  updating a pull request on a WETH repository.
+  WETH's git conventions: commit format ([TAG] scope: header, why-first body,
+  reference trailers), target branch, branch naming, and PR hygiene. Use when
+  writing/amending commits or opening/updating PRs on a WETH repository.
+  Don't use for non-WETH repositories or code review itself (use weth-review).
 ---
 
 # WETH git conventions

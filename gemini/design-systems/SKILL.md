@@ -1,6 +1,6 @@
 ---
 name: design-systems
-description: "Curated library of 59 real-world brand DESIGN.md systems (Linear, Vercel, Apple, Stripe, Supabase, etc.) with project category auto-detection, asset inspection, and quality-gate validation. Use when selecting, adapting, or validating a brand-inspired design system for a website or web app."
+description: "Curated library of 59 real-world brand DESIGN.md systems (Linear, Vercel, Apple, Stripe, Supabase, etc.) with category detection and validation. Use when selecting or adapting a brand-inspired DESIGN.md system. Don't use for one-off CSS fixes, SVG icons, motion tuning, or editing existing shadcn components."
 ---
 
 # Design System Intelligence Skill

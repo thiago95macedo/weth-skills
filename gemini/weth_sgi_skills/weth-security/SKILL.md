@@ -2,11 +2,10 @@
 name: weth-security
 description: >-
   Security audit of WETH addon code: access control (ir.access, field groups,
-  sudo), injection (SQL, domain, eval, XSS via Markup/markup()), untrusted
-  public methods/RPC,
-  controller auth/CSRF, file access, deserialization, returning complex
-  objects, getattr/setattr, timing attacks. Use when auditing an addon, or
-  judging whether a specific construct (a sudo, raw SQL, a route, ...) is safe.
+  sudo), injection (SQL, domain, eval, XSS), untrusted RPC, auth/CSRF, file
+  access, deserialization, and timing attacks. Use when auditing a WETH addon
+  or judging if a construct is safe. Don't use for non-WETH codebases
+  (use security-audit).
 ---
 
 # Security audit of WETH code

@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: "Design engineering guidelines for fluid web motion, micro-interactions, physics-based transitions, and high-performance UI feedback. Use when animating components, crafting hover/active/focus states, orchestrating entrances/exits, configuring modal/popover kinematics, or optimizing CSS/JS transitions for 60fps GPU performance and reduced-motion accessibility."
+description: "Design engineering guidelines for web motion, micro-interactions, physics-based transitions, and 60fps reduced-motion UI feedback. Use when animating components, hover/active/focus states, or modal/popover kinematics. Don't use for static layout redesigns, brand DESIGN.md selection, SVG authoring, or backend work."
 ---
 
 # Emil Design Engineering: Fluid Motion & Micro-Interactions

@@ -1,11 +1,10 @@
 ---
 name: weth-guidelines
 description: >-
-  House rules for WETH addon code: module structure, manifest, Python/ORM,
-  fields, controllers, XML views and data, QWeb reports, access rights and
-  record rules, performance, tests. Use when writing or reviewing any file in
-  a WETH addon outside static/ (for the JavaScript, Owl templates and SCSS
-  under static/, see weth-web-guidelines).
+  House rules for WETH addon backend/XML code: manifest, Python/ORM, fields,
+  controllers, views, QWeb reports, access rights, performance, and tests.
+  Use when writing or reviewing WETH addon files outside static/.
+  Don't use for static/ JS/Owl/SCSS (use weth-web-guidelines) or non-WETH projects.
 ---
 
 # WETH addon guidelines

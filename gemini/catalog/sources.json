@@ -75,16 +75,6 @@
         "enabled": true
       },
       {
-        "name": "google-cloud-developer",
-        "layer": "plugin-marketplace",
-        "activation": "global-plugin",
-        "version": "1.1.30-agy.d56e161c",
-        "skills_count": 5,
-        "repository": "https://github.com/google/skills",
-        "managed_by": "Antigravity Plugins Manager (~/.gemini/config/plugins/)",
-        "enabled": true
-      },
-      {
         "name": "gsheets",
         "layer": "plugin-marketplace",
         "activation": "global-plugin",

@@ -1,8 +1,6 @@
 # AGENTS.md — `weth-skills` (Catálogo Canônico Central WETH)
 
-Este arquivo define as diretrizes normativas locais do repositório `weth-skills` (`/home/arcanus/Workspace/projetos/weth/tools/weth-skills/`), fonte oficial e canônica de skills, especialistas e governança do ecossistema Google Gemini / Antigravity na plataforma WETH.
-
-*(Nota: a estrutura anterior em `/home/arcanus/Workspace/Desenvolvimento/skills/` é considerada legada; não propagar alterações para ela sem solicitação expressa.)*
+Este arquivo define as diretrizes normativas locais do repositório `weth-skills` (`/home/arcanus/Workspace/projetos/weth/tools/weth-skills/`), fonte oficial e canônica de skills e governança do ecossistema Google Gemini / Antigravity na plataforma WETH.
 
 ---
 
@@ -10,7 +8,7 @@ Este arquivo define as diretrizes normativas locais do repositório `weth-skills
 
 - **Propósito:** Manter a fonte única de verdade do catálogo de skills WETH em `gemini/`:
   - **Tier 1 (Core Skills):** Infraestrutura Dokploy/Traefik/Postgres compartilhado (`workspace-infrastructure`), coordenação (`weth-agent-coordination`), onboarding (`weth-project-onboarding`), operações técnicas (`professional-technical-operations`), engenharia frontend, design e desenvolvimento WHMCS.
-  - **Tier 2 (Sob Demanda):** Especialistas `agency-agents/` e suíte cognitiva de segurança `mantis/`.
+  - **Tier 2 (Sob Demanda):** Suíte cognitiva de segurança `mantis/` (`tier-2b-mantis` e `tier-2b-mantis-ref`) e `shadcn` (`tier-2`).
   - **Catálogo e Metadados:** Índice e scripts de validação em `gemini/catalog/` (`skills-index.json`, `build_skills_index.py`, `test_skills_index.py`, `synchronization-and-governance.md`).
 - **Stack / Formato:** Documentação normativa em Markdown com YAML frontmatter (`SKILL.md`), metadados JSON e utilitários/testes em Python 3.
 - **Comandos de Validação:**
@@ -23,8 +21,7 @@ Este arquivo define as diretrizes normativas locais do repositório `weth-skills
 ## 2. Coordenação Inteligente e Descoberta
 
 - **Sessão Única e Progressive Disclosure:** A coordenação técnica deste repositório é conduzida diretamente pelo agente principal via `.agents/skills/weth-agent-coordination` (link para `gemini/weth-agent-coordination`), consultando `gemini/catalog/skills-index.json` e lendo `SKILL.md` específicos apenas sob demanda.
-- **Graphify Local:** Quando `graphify-out/` estiver presente e atualizado, utilize as regras locais em `.agents/rules/graphify.md` para consultas estruturais do repositório.
-- **Sem Orquestrador Multiagente Legado:** Este repositório não utiliza `weth_ai_engineering`, perfis em `.agents/agents/` nem hooks em `.agents/hooks/`.
+- **Graphify Local:** Consulte `.agents/rules/graphify.md` (regra ativa deste repositório).
 
 ---
 

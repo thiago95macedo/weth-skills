@@ -21,7 +21,7 @@ Toda decisão técnica tomada durante a execução de uma tarefa deve respeitar 
 [Nível 4] Skills Especializadas (conhecimentos técnicos selecionados conforme a necessidade)
     │
     ▼
-[Nível 5] Recomendações Externas (documentação, Agency Agents, Mantis e práticas de terceiros)
+[Nível 5] Recomendações Externas (documentação, plugins de referência e práticas de terceiros)
 ```
 
 ---
@@ -38,10 +38,10 @@ Toda decisão técnica tomada durante a execução de uma tarefa deve respeitar 
 * **Conflito:** O Nível 2 (Governança Global e Segurança Operacional) proíbe a execução de pipelines autônomos ou testes dinâmicos fora de sandbox estrito com bloqueio de rede.
 * **Resolução:** A execução autônoma é bloqueada. O agente extrai apenas a prova de conceito teórica e formata como teste unitário mockado para validação assistida.
 
-### Caso 3: Sugestão de Exposição de Portas vs Infraestrutura Compartilhada
-* **Cenário:** Uma recomendação externa sugere adicionar `"3000:3000"` no bloco `ports` do Compose em um projeto integrado à infraestrutura compartilhada do Workspace.
-* **Conflito:** O Nível 2 (`workspace-infrastructure`) proíbe `ports:` públicos em containers integrados à rede compartilhada (`host_bind: none`).
-* **Resolução:** Prevalece a regra global de infraestrutura compartilhada: tráfego roteado pelo Caddy via `weth_proxy_net` e domínio `*.test`.
+### Caso 3: Sugestão de Exposição Indevida de Portas vs Infraestrutura Compartilhada
+* **Cenário:** Uma recomendação externa sugere publicar uma porta diretamente no host em um container integrado à infraestrutura compartilhada do Workspace.
+* **Conflito:** O Nível 2 (`workspace-infrastructure`) padroniza o roteamento interno pela rede compartilhada gerenciada por **Dokploy / Traefik** (`*.infra`, `*.dev`, `*.prod`).
+* **Resolução:** Prevalece a governança de infraestrutura compartilhada: consultar `workspace-infrastructure` antes de expor portas ou alterar proxies.
 
 ### Caso 4: Convenções Nativas Apple vs Interfaces Web
 * **Cenário:** A skill `apple-design` sugere cantos squircle contínuos proprietários em um dashboard corporativo web.
@@ -62,3 +62,11 @@ Toda decisão técnica tomada durante a execução de uma tarefa deve respeitar 
 * **Cenário:** Uma recomendação externa propõe usar `_sql_constraints`, `name_get`, `attrs=` em XML ou `type='json'` em controllers dentro de um módulo WETH.
 * **Conflito:** O Nível 3/4 (`AGENTS.md` do projeto WETH + `weth-guidelines` / `weth-web-guidelines`) estabelece que essas APIs foram removidas ou depreciadas.
 * **Resolução:** Prevalecem as regras do projeto e das skills WETH aplicáveis: constraints via `models.Constraint`, atributos visuais diretos no XML sem `attrs=`, controllers com `type='jsonrpc'` e frontend em Owl 3.
+
+### Caso 8: Conclusão Técnica, Aceitação do Produto e Autorização de Produção
+* **Cenário:** Uma entrega (especialmente de risco **Alto** ou **Crítico**) concluiu implementação e validação técnica — ou mesmo já recebeu **aceitação do produto** pelo demandante — e uma automação ou agente sugere publicar imediatamente em produção, ou considerar a entrega aceita sem avaliação humana.
+* **Conflito:** O Nível 1 (Demandante / Direção do Produto) e o Nível 2 ([engineering-org-and-governance.md](engineering-org-and-governance.md)) estabelecem **dois gates humanos independentes**: **conclusão técnica ≠ aceitação do produto ≠ autorização de produção**. O Tech Lead não pode aceitar o produto em nome do demandante e nenhum agente pode aprovar autonomamente a própria entrega ou autorizar deploy.
+* **Resolução:**
+  1. Executar revisão independente (*read-only*) + validação integrada proporcional ao risco e apresentar evidências e pendências ao demandante.
+  2. Aguardar **Gate 1 — Aceitação do Produto**; em caso de **reprovação**, retornar a entrega ao Tech Lead para correção, nova validação e nova avaliação.
+  3. Mesmo após aceita, aguardar **Gate 2 — Autorização de Produção** explícita e independente antes de commitar (quando exigido) ou publicar em produção.

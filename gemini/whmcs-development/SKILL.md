@@ -1,6 +1,6 @@
 ---
 name: whmcs-development
-description: Use when developing, extending, securing, or auditing WHMCS 9.0.4 / PHP 8.3 integrations, HostWETH platforms, cPanel/WHM bridges, addon/provisioning modules, hooks, localAPI calls, or Capsule DBAL queries with ionCube core protection.
+description: Use when developing, extending, securing, or auditing WHMCS 9.0.4 / PHP 8.3 integrations, HostWETH platforms, cPanel/WHM bridges, hooks, localAPI calls, or Capsule DBAL queries with ionCube protection. Don't use for non-WHMCS PHP apps, WETH ERP addons, or standalone frontend design.
 ---
 
 # WHMCS Development, Extension & Security Guidelines

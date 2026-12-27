@@ -6,14 +6,14 @@
       "name": "design-systems",
       "tier": "tier-1",
       "domain": "design",
-      "description": "Curated library of 59 real-world brand DESIGN.md systems (Linear, Vercel, Apple, Stripe, Supabase, etc.) with project category auto-detection, asset inspection, and quality-gate validation. Use when selecting, adapting, or validating a brand-inspired design system for a website or web app.",
+      "description": "Curated library of 59 real-world brand DESIGN.md systems (Linear, Vercel, Apple, Stripe, Supabase, etc.) with category detection and validation. Use when selecting or adapting a brand-inspired DESIGN.md system. Don't use for one-off CSS fixes, SVG icons, motion tuning, or editing existing shadcn components.",
       "canonical_path": "design-systems/SKILL.md"
     },
     {
       "name": "emil-design-eng",
       "tier": "tier-1",
       "domain": "design",
-      "description": "Design engineering guidelines for fluid web motion, micro-interactions, physics-based transitions, and high-performance UI feedback. Use when animating components, crafting hover/active/focus states, orchestrating entrances/exits, configuring modal/popover kinematics, or optimizing CSS/JS transitions for 60fps GPU performance and reduced-motion accessibility.",
+      "description": "Design engineering guidelines for web motion, micro-interactions, physics-based transitions, and 60fps reduced-motion UI feedback. Use when animating components, hover/active/focus states, or modal/popover kinematics. Don't use for static layout redesigns, brand DESIGN.md selection, SVG authoring, or backend work.",
       "canonical_path": "emil-design-eng/SKILL.md"
     },
     {
@@ -160,91 +160,91 @@
       "name": "professional-technical-operations",
       "tier": "tier-0",
       "domain": "governance",
-      "description": "Diretrizes permanentes de governança profissional, políticas operacionais e metodologia de segurança para o usuário. Use sempre ao planejar ou executar operações de administração de sistemas (sysadmin, infraestrutura, sudo, permissões, credenciais), atividades de segurança ofensiva e defensiva (auditorias, pentests, Red Team, testes de intrusão autorizados, PoCs, ferramentas de análise) e engenharia de software em projetos próprios ou de clientes sob escopo autorizado.",
+      "description": "Diretrizes permanentes de governança profissional, sysadmin, privilégios (sudo/credenciais) e metodologia de segurança autorizada (pentest, Red Team, PoCs, hardening). Use ao executar operações administrativas, manipulação de credenciais ou testes de segurança sob escopo autorizado. Não use para tarefas comuns de frontend, design ou código sem requisito de privilégio ou segurança.",
       "canonical_path": "professional-technical-operations/SKILL.md"
     },
     {
       "name": "security-audit",
       "tier": "tier-1",
       "domain": "security",
-      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. Use for security questions, focused reviews, vulnerability research, security audits, or pen tests. Run the complete workflow only for explicit codebase audit or pen-test requests, full/comprehensive/end-to-end reviews, or requested report artifacts.",
+      "description": "Security guidance and vulnerability review for codebases, APIs, services, CLI tools, and libraries. Use for security audits, vulnerability research, or pen-test reviews (full workflow only when explicitly requested). Don't use for WETH addon-specific audits (use weth-security) or non-security refactoring.",
       "canonical_path": "security-audit/SKILL.md"
     },
     {
       "name": "shadcn",
       "tier": "tier-2",
       "domain": "frontend",
-      "description": "Manages shadcn components and projects — adding, searching, fixing, debugging, styling, and composing UI, including chat interfaces. Provides project context, component docs, and usage examples. Applies when working with shadcn/ui, component registries, presets, --preset codes, or any project with a components.json file. Also triggers for \"shadcn init\", \"create an app with --preset\", \"switch to --preset\", and for building a design system or applying a DESIGN.md or brand spec to shadcn/ui.",
+      "description": "Manages shadcn/ui components and projects (adding, searching, fixing, styling, presets, --preset codes). Use when working with shadcn/ui registries or projects containing components.json. Don't use for vanilla HTML/PHP/CSS sites without shadcn or standalone brand DESIGN.md exploration (use design-systems).",
       "canonical_path": "shadcn/SKILL.md"
     },
     {
       "name": "svg-design",
       "tier": "tier-1",
       "domain": "design",
-      "description": "Generates and edits SVG logos, icons, and graphics. Use for writing path data, combining shapes, applying transforms, optimizing SVGs, and managing GPU acceleration techniques. Always uses hand-written SVG code like clean markup, never exports from design tools.",
+      "description": "Generates and edits hand-written SVG logos, icons, and vector graphics (paths, shapes, transforms, optimization). Use when creating or modifying SVG markup. Don't use for full page UI design, CSS layout, raster images, or animation choreography unrelated to SVG.\"",
       "canonical_path": "svg-design/SKILL.md"
     },
     {
       "name": "weth-agent-coordination",
       "tier": "tier-1",
       "domain": "orchestration",
-      "description": "Coordenação global de engenharia para o agente principal em sessão única. Interpreta demandas técnicas, lê a identidade local do projeto (AGENTS.md), descobre e consulta skills especializadas sob demanda via skills-index.json (Progressive Disclosure), combina domínios com parcimônia e resolve conflitos pela hierarquia normativa de cinco níveis, mantendo a autonomia de cada repositório.",
+      "description": "Coordenação global de engenharia WETH em sessão única via AGENTS.md e skills-index.json (Progressive Disclosure). Use em demandas multidomínio, classificação de risco, resolução de conflitos (hierarquia de 5 níveis) ou revisão independente proporcional. Não use para perguntas triviais, edições pontuais de 1 arquivo ou para substituir skills especializadas de domínio.",
       "canonical_path": "weth-agent-coordination/SKILL.md"
     },
     {
       "name": "weth-git",
       "tier": "weth-sgi",
       "domain": "weth-erp",
-      "description": "WETH's git conventions: commit message format ([TAG] scope: header, a why-first body, reference trailers), which branch a change targets, branch naming, and pull request hygiene. Use when writing or amending a commit message, choosing the branch a fix or feature goes to, or opening or updating a pull request on a WETH repository.",
+      "description": "WETH's git conventions: commit format ([TAG] scope: header, why-first body, reference trailers), target branch, branch naming, and PR hygiene. Use when writing/amending commits or opening/updating PRs on a WETH repository. Don't use for non-WETH repositories or code review itself (use weth-review).",
       "canonical_path": "weth_sgi_skills/weth-git/SKILL.md"
     },
     {
       "name": "weth-guidelines",
       "tier": "weth-sgi",
       "domain": "weth-erp",
-      "description": "House rules for WETH addon code: module structure, manifest, Python/ORM, fields, controllers, XML views and data, QWeb reports, access rights and record rules, performance, tests. Use when writing or reviewing any file in a WETH addon outside static/ (for the JavaScript, Owl templates and SCSS under static/, see weth-web-guidelines).",
+      "description": "House rules for WETH addon backend/XML code: manifest, Python/ORM, fields, controllers, views, QWeb reports, access rights, performance, and tests. Use when writing or reviewing WETH addon files outside static/. Don't use for static/ JS/Owl/SCSS (use weth-web-guidelines) or non-WETH projects.",
       "canonical_path": "weth_sgi_skills/weth-guidelines/SKILL.md"
     },
     {
       "name": "weth-project-onboarding",
       "tier": "tier-1",
       "domain": "governance",
-      "description": "Orienta e executa o onboarding e a integração de projetos novos ou legados ao ambiente WETH. Use ao iniciar projeto novo, integrar projeto existente, preparar projeto legado, configurar governança WETH ou preparar projeto para desenvolvimento no ecossistema Antigravity.",
+      "description": "Orienta e executa o onboarding e a integração de projetos novos ou legados à governança WETH/Antigravity. Use ao iniciar projeto novo, integrar repositório existente ou estruturar AGENTS.md e governança local. Não use para manutenção cotidiana de features, bugs pontuais ou auditoria de segurança.",
       "canonical_path": "weth-project-onboarding/SKILL.md"
     },
     {
       "name": "weth-review",
       "tier": "weth-sgi",
       "domain": "weth-erp",
-      "description": "Review WETH addon code against the house rules, dispatching each changed file to the matching weth-guidelines, weth-web-guidelines, and weth-security material. Use when reviewing a diff, commit, PR, or module.",
+      "description": "Review WETH addon code against house rules, routing changed files to weth-guidelines, weth-web-guidelines, and weth-security. Use when reviewing a WETH diff, commit, PR, or module. Don't use for non-WETH repositories or commit formatting (use weth-git).",
       "canonical_path": "weth_sgi_skills/weth-review/SKILL.md"
     },
     {
       "name": "weth-security",
       "tier": "weth-sgi",
       "domain": "weth-erp",
-      "description": "Security audit of WETH addon code: access control (ir.access, field groups, sudo), injection (SQL, domain, eval, XSS via Markup/markup()), untrusted public methods/RPC, controller auth/CSRF, file access, deserialization, returning complex objects, getattr/setattr, timing attacks. Use when auditing an addon, or judging whether a specific construct (a sudo, raw SQL, a route, ...) is safe.",
+      "description": "Security audit of WETH addon code: access control (ir.access, field groups, sudo), injection (SQL, domain, eval, XSS), untrusted RPC, auth/CSRF, file access, deserialization, and timing attacks. Use when auditing a WETH addon or judging if a construct is safe. Don't use for non-WETH codebases (use security-audit).",
       "canonical_path": "weth_sgi_skills/weth-security/SKILL.md"
     },
     {
       "name": "weth-web-guidelines",
       "tier": "weth-sgi",
       "domain": "weth-erp",
-      "description": "House rules for the web framework code of WETH addons: the JavaScript, Owl templates and SCSS in static/src/ and static/tests/ of any addon (community, enterprise, or custom). Use when writing, reviewing, or moving files under static/ in a WETH addon.",
+      "description": "House rules for WETH addon web code: JavaScript, Owl templates, and SCSS under static/src/ and static/tests/. Use when writing, reviewing, or moving files under static/ in a WETH addon. Don't use for Python/XML/ORM code (use weth-guidelines) or non-WETH frontend projects.",
       "canonical_path": "weth_sgi_skills/weth-web-guidelines/SKILL.md"
     },
     {
       "name": "whmcs-development",
       "tier": "tier-1",
       "domain": "whmcs",
-      "description": "Use when developing, extending, securing, or auditing WHMCS 9.0.4 / PHP 8.3 integrations, HostWETH platforms, cPanel/WHM bridges, addon/provisioning modules, hooks, localAPI calls, or Capsule DBAL queries with ionCube core protection.",
+      "description": "Use when developing, extending, securing, or auditing WHMCS 9.0.4 / PHP 8.3 integrations, HostWETH platforms, cPanel/WHM bridges, hooks, localAPI calls, or Capsule DBAL queries with ionCube protection. Don't use for non-WHMCS PHP apps, WETH ERP addons, or standalone frontend design.",
       "canonical_path": "whmcs-development/SKILL.md"
     },
     {
       "name": "workspace-infrastructure",
       "tier": "tier-1",
       "domain": "infrastructure",
-      "description": "Administra, inspeciona e valida a infraestrutura WETH no host Ubuntu: Dokploy v0.32+, Traefik v3.8+ HTTPS com CA local confiável, DNS local (*.infra, *.dev, *.prod via dnsmasq + weth0), bancos PostgreSQL compartilhados (dev-postgres e prod-postgres), organizações Dokploy (INFRA, WETH, Clientes) e política operacional atual DEV/PROD. Use sempre que verificar serviços core, auditar redes/portas, criar bancos para novos projetos, configurar rotas Traefik/DNS ou avaliar impactos antes de alterar a infraestrutura.",
+      "description": "Administra e valida a infraestrutura compartilhada WETH (Ubuntu, Dokploy v0.32+, Traefik v3.8+ HTTPS/CA local, DNS *.infra/*.dev/*.prod, dev-postgres/prod-postgres). Use ao verificar serviços core, redes/portas, criar bancos ou configurar rotas Traefik/DNS. Não use para projetos sem vínculo com a infra compartilhada ou tarefas puras de UI/frontend.",
       "canonical_path": "workspace-infrastructure/SKILL.md"
     }
   ]

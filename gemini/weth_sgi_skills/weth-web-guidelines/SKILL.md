@@ -1,10 +1,10 @@
 ---
 name: weth-web-guidelines
 description: >-
-  House rules for the web framework code of WETH addons: the JavaScript,
-  Owl templates and SCSS in static/src/ and static/tests/ of any addon
-  (community, enterprise, or custom). Use when writing, reviewing, or
-  moving files under static/ in a WETH addon.
+  House rules for WETH addon web code: JavaScript, Owl templates, and SCSS
+  under static/src/ and static/tests/. Use when writing, reviewing, or moving
+  files under static/ in a WETH addon. Don't use for Python/XML/ORM code
+  (use weth-guidelines) or non-WETH frontend projects.
 ---
 
 # WETH web guidelines
