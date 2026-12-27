@@ -12,7 +12,7 @@ Os servidores MCP fornecem ferramentas acionáveis (*tool calling*) diretamente 
 * **Natureza:** Servidor MCP oficial de automação de navegador e inspeção web.
 * **Ferramentas Exportadas:** `navigate_page`, `click`, `type_text`, `take_screenshot`, `evaluate_script`, `list_network_requests`, `get_console_message`, `lighthouse_audit`.
 * **Uso pelos Especialistas:**
-  - `agency-frontend-developer` e `frontend-ui-engineering`: Auditoria de renderização, contraste visual e validação de acessibilidade.
+  - `impeccable`: Auditoria de renderização, contraste visual e validação de acessibilidade.
   - `agency-test-automation-engineer`: Execução de fluxos visuais e captura de telas de validação.
   - `agency-performance-benchmarker`: Análise de Core Web Vitals e Largest Contentful Paint (LCP).
 

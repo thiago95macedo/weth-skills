@@ -1,12 +1,12 @@
 ---
 name: workspace-infrastructure
 description: >-
-  Administra, inspeciona e valida a infraestrutura WETH no host Ubuntu: Dokploy v0.32+, Traefik v3.8+ HTTPS com CA local confiável, DNS local (*.test, *.infra, *.dev, *.prod via dnsmasq + weth0), bancos PostgreSQL compartilhados (dev-postgres e prod-postgres), organizações Dokploy (INFRA, WETH, Clientes) e política DEV/PROD sem HML. Use sempre que verificar serviços core, auditar redes/portas, criar bancos para novos projetos, configurar rotas Traefik/DNS ou avaliar impactos antes de alterar a infraestrutura.
+  Administra, inspeciona e valida a infraestrutura WETH no host Ubuntu: Dokploy v0.32+, Traefik v3.8+ HTTPS com CA local confiável, DNS local (*.infra, *.dev, *.prod via dnsmasq + weth0), bancos PostgreSQL compartilhados (dev-postgres e prod-postgres), organizações Dokploy (INFRA, WETH, Clientes) e política operacional atual DEV/PROD. Use sempre que verificar serviços core, auditar redes/portas, criar bancos para novos projetos, configurar rotas Traefik/DNS ou avaliar impactos antes de alterar a infraestrutura.
 ---
 
 # WETH Workspace Infrastructure — Guia Operacional do Agente
 
-Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada WETH no host Ubuntu, respeitando sua arquitetura atual (**Dokploy + Traefik + PostgreSQL compartilhado por camada + DEV/PROD sem HML**) e preservando serviços críticos em produção (como `weth-stone-bridge`).
+Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada WETH no host Ubuntu, respeitando sua arquitetura atual (**Dokploy + Traefik + PostgreSQL compartilhado por camada + política operacional atual DEV/PROD**) e preservando serviços críticos em produção (como `weth-stone-bridge`).
 
 **Resolução de caminhos:** Resolva `<WORKSPACE_ROOT>` dinamicamente conforme `weth-agent-coordination/references/path-resolution.md`. A estrutura canônica de projetos e infraestrutura reside em `<WORKSPACE_ROOT>/projetos/`.
 
@@ -16,7 +16,7 @@ Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada W
 
 1. **Orquestração & Proxy Principal — Dokploy + Traefik:**
    - **Dokploy (`v0.32.0`)** em modo Docker Swarm (`dokploy-network` overlay, *attachable*) e **Traefik (`v3.8.3`)** são o proxy reverso oficial nas portas `80/tcp`, `443/tcp` e `443/udp`.
-   - O container legado **`weth_proxy` (Caddy `2.9.1-alpine`)** permanece **parado e preservado** — **não** o reative enquanto o Traefik ocupar as portas `80/443`, e **não** remova seus volumes/arquivos sem ordem expressa.
+   - O Caddy (`weth_proxy`) foi substituído pelo Traefik gerenciado pelo Dokploy (`dokploy-traefik`). Não existem containers, imagens ou volumes Docker `caddy`/`weth_proxy` no inventário atual. `dokploy-traefik` é o único responsável pelas portas `80/443`, em IPv4 e IPv6 — **não** reintroduza o Caddy nem inicie outro proxy concorrente nessas portas sem decisão arquitetural explícita.
 2. **Organização Hierárquica no Dokploy (`Organization → Project → Environment → Service`):**
    - **`INFRA`:** serviços compartilhados com ciclo de vida próprio (ex.: projeto `database` com `dev` → `dev-postgres` e `production` → `prod-postgres`; projeto `rede` com `production` → `weth-dns`).
    - **`WETH`:** aplicações internas da WETH (ex.: projeto `weth-connect` com `dev` e `production`).
@@ -27,14 +27,14 @@ Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada W
      DOKPLOY_API_KEY_INFRA=<chave>
      ```
    - **Núcleo do Dokploy intocado:** `dokploy-postgres` e `dokploy-traefik` são gerenciados pelo próprio Dokploy; nunca os cadastre/reimplante como serviços comuns na UI nem insira linhas via SQL direto no `dokploy-postgres`.
-3. **Dois Ambientes Ativos (`DEV` e `PROD` — sem `HML`):**
-   - O ambiente **`HML` foi removido do escopo**. A homologação é realizada na prática em **`DEV`**, reduzindo containers, RAM e complexidade operacional.
-   - Para projetos novos, criar apenas os ambientes **`dev`** e **`production`** (nome padrão imutável do Dokploy para PROD).
+3. **Dois Ambientes Ativos na Política Operacional Atual (`DEV` e `PROD`):**
+   - Atualmente, **`HML` não faz parte do escopo padrão** dos projetos ativos — a homologação é realizada em **`DEV`**, reduzindo containers, RAM e complexidade operacional.
+   - Para projetos novos, adote por padrão os ambientes **`dev`** e **`production`** (nome padrão imutável do Dokploy para PROD), salvo necessidade formal justificada de um ambiente intermediário.
 4. **Diretriz Padrão de Bancos PostgreSQL Compartilhados (*Shared-DB First*):**
    - **Padrão obrigatório daqui para frente:** sempre que possível, **reutilize o gerenciador de banco de dados compartilhado da infraestrutura** (`dev-postgres` / `prod-postgres`) para economizar RAM, CPU, disco e manutenção. **NÃO** crie um container PostgreSQL dentro de cada projeto por padrão.
    - **Projetos de referência:** **`weth-connect`** (primeiro projeto a adotar a arquitetura) e **`weth-stone-bridge`** (em `prod-postgres` com database `weth_stone_bridge`).
-   - **DEV compartilhado:** `dev-postgres` (`postgres:16-alpine`) em `projetos/infraestrutura/postgres-dev/`, rede externa `dev_postgres_net`, volume `dev_postgres_data`.
-   - **PROD compartilhado:** `prod-postgres` (`postgres:16-alpine`) em `Producao/infraestrutura/postgres/` (referenciado em `projetos/infraestrutura/postgres-prod/README.md`), rede externa `prod_postgres_net` (atende `weth_connect` e `weth_stone_bridge`).
+   - **DEV compartilhado:** `dev-postgres` (`postgis/postgis:17-3.6-alpine`) em `<WORKSPACE_ROOT>/projetos/infraestrutura/postgres-dev/`, rede externa `dev_postgres_net`, volume `dev_postgres_data_pg17`.
+   - **PROD compartilhado:** `prod-postgres` (`postgres:17-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0`) em `<WORKSPACE_ROOT>/projetos/infraestrutura/postgres-prod/` (bind mount `data-pg17`), rede externa `prod_postgres_net` (atende `weth_connect` e `weth_stone_bridge`).
    - **Isolamento obrigatório:** Cada projeto/serviço recebe seu próprio **database + role (usuário)** com `REVOKE CONNECT FROM PUBLIC`. Nunca misture `DEV` com `PROD`, nem aplicativos com `dokploy-postgres`.
    - **Exceção única (container próprio no projeto):** permitido **apenas** quando for estritamente necessário que o banco faça parte do container/stack do projeto — por exemplo: exigência regulatória/conformidade/LGPD, versão incompatível de PostgreSQL ou outro SGBD não disponível na infra compartilhada, ou isolamento/alta carga comprovada. A exceção deve ser justificada e registrada no `AGENTS.md` local do projeto.
 5. **Isolamento Total entre `DEV` e `PROD` (Clones Git Independentes):**
@@ -42,7 +42,7 @@ Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada W
    - Containers de `PROD` devem **sempre** ser construídos e executados a partir de `prod/` — **nunca** reaproveitar build context, `.env` ou arquivos de `dev/`.
    - Atualizações em produção ocorrem diretamente em `prod/` (`git pull && docker compose up -d --build`).
 6. **DNS Local Reutilizável & HTTPS Confiável (Sem Let's Encrypt para TLDs internos):**
-   - **`dnsmasq` (`weth_dns`) + `systemd-resolved` (`weth0`):** resolve automaticamente para `127.0.0.1` os escopos `~test`, `~infra`, `~dev` e `~prod` (`weth-dns-route.service`). **Nunca** edite `/etc/hosts`.
+   - **`dnsmasq` (`weth_dns`) + `systemd-resolved` (`weth0`):** resolve automaticamente para `127.0.0.1` os escopos `~infra`, `~dev` e `~prod` (`weth-dns-route.service`). **Nunca** edite `/etc/hosts`.
    - **Padrão de domínios:**
      | Tipo | Padrão | Exemplo |
      | :--- | :--- | :--- |
@@ -62,15 +62,15 @@ Esta skill capacita o Antigravity a administrar a infraestrutura compartilhada W
 | :--- | :--- | :--- |
 | **Painel Dokploy** | `https://dokploy.infra` (`:3000`) | `dokploy` (`v0.32.0`), Swarm manager, `dokploy-postgres` isolado. |
 | **Proxy & TLS** | `dokploy-traefik` (`traefik:v3.8.3`) | Portas `80/443`, dynamic dir `/etc/dokploy/traefik/dynamic/`. |
-| **Config Traefik** | `/etc/dokploy/traefik/dynamic/` | `dokploy.yml`, `weth-tls.yml`, `weth-connect.yml`, `middlewares.yml`. |
+| **Config Traefik** | `/etc/dokploy/traefik/dynamic/` | `dokploy.yml`, `weth-tls.yml`, `middlewares.yml`, `traefik.yml`, `weth-*.yml`. |
 | **CA Local Raiz** | `/etc/dokploy/traefik/dynamic/certificates/weth-ca/` | `weth-infra-ca.{crt,key}` + leaf `weth-local.{crt,key}` (SAN `*.infra`, `*.dev`, `*.prod`). |
-| **DNS Local** | `projetos/infraestrutura/dns/` | `weth_dns` (`127.0.0.1:5300`), wildcards `.test`, `.infra`, `.dev`, `.prod`; gerenciado pelo Dokploy (`INFRA → rede → production → weth-dns`). |
-| **Rota DNS Host** | `/etc/systemd/system/weth-dns-route.service` | Interface `weth0` (`10.254.254.1/24`), escopos `~test ~infra ~dev ~prod`; `ExecStartPre` aponta para `projetos/infraestrutura/dns/scripts/wait-dns.sh`. |
-| **Postgres DEV** | `projetos/infraestrutura/postgres-dev/` | `dev-postgres`, rede `dev_postgres_net`, volume `dev_postgres_data`, script `scripts/create-project-db.sh`. |
-| **Postgres PROD** | `Producao/infraestrutura/postgres/` | `prod-postgres`, rede `prod_postgres_net` (ref. em `projetos/infraestrutura/postgres-prod/README.md`). |
+| **DNS Local** | `projetos/infraestrutura/dns/` | `weth_dns` (`127.0.0.1:5300`), wildcards `.infra`, `.dev`, `.prod`; gerenciado pelo Dokploy (`INFRA → rede → production → weth-dns`). |
+| **Rota DNS Host** | `/etc/systemd/system/weth-dns-route.service` | Interface `weth0` (`10.254.254.1/24`), escopos `~infra ~dev ~prod`; `ExecStartPre` aponta para `projetos/infraestrutura/dns/scripts/wait-dns.sh`. |
+| **Postgres DEV** | `projetos/infraestrutura/postgres-dev/` | `dev-postgres` (`postgis/postgis:17-3.6-alpine`), rede `dev_postgres_net`, volume `dev_postgres_data_pg17`, script `scripts/create-project-db.sh`. |
+| **Postgres PROD** | `projetos/infraestrutura/postgres-prod/` | `prod-postgres` (`postgres:17-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0`), rede `prod_postgres_net`, bind mount `data-pg17`. |
 | **WETH Connect** | `projetos/weth/apps/weth-connect/{dev,prod}/` | Clones Git independentes; `dev` em `dev-postgres` (`https://weth-connect.dev`); `prod` em `prod-postgres` (`https://weth-connect.prod`). |
 | **WETH Stone Bridge** | `projetos/weth/apps/weth-stone-bridge/{dev,prod}/` | Clones Git independentes; `dev` em `dev-postgres`; `prod` em `prod-postgres` + `cloudflared`. |
-| **Caddy Legado** | `weth_proxy` (`caddy:2.9.1-alpine`) | **Parado** (`Exited`), volumes e configs preservados. |
+| **Caddy Legado** | `weth_proxy` (substituído) | Substituído por `dokploy-traefik` (único nas portas `80/443` em IPv4/IPv6). Sem containers, imagens ou volumes `caddy`/`weth_proxy` no inventário atual; não reintroduzir sem decisão arquitetural explícita. |
 | **Chaves Dokploy** | `.secrets/dokploy.txt` (`0600`) | `DOKPLOY_API_KEY_WETH`, `DOKPLOY_API_KEY_INFRA` (nunca exibir/logar). |
 
 ---
@@ -99,7 +99,7 @@ done
 
 ### Passo 1: Criar database e usuário isolados no `dev-postgres`
 ```bash
-/home/arcanus/Workspace/projetos/infraestrutura/postgres-dev/scripts/create-project-db.sh <nome_projeto>
+<WORKSPACE_ROOT>/projetos/infraestrutura/postgres-dev/scripts/create-project-db.sh <nome_projeto>
 ```
 *(Para PROD, criar database + role com acesso restrito no `prod-postgres` via Gate 4.)*
 

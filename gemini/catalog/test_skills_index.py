@@ -40,7 +40,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
                 "|\n  Governance   tier 0\n  multiline desc",
             )
             _write_skill(tmp_root, "weth-agent-coordination", "weth-agent-coordination", "Coordination tier 1")
-            _write_skill(tmp_root, "openchart", "openchart", "Data viz tier 2")
+            _write_skill(tmp_root, "shadcn", "shadcn", "UI components tier 2")
             _write_skill(tmp_root, "agency-agents/engineering/agency-backend-architect", "agency-backend-architect", "Backend specialist")
             _write_skill(tmp_root, "mantis/mantis-advise", "mantis-advise", "Proactive mantis")
             _write_skill(tmp_root, "mantis/mantis-review", "mantis-review", "Review mantis")
@@ -61,7 +61,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
             self.assertEqual(by_name["professional-technical-operations"]["tier"], "tier-0")
             self.assertEqual(by_name["professional-technical-operations"]["description"], "Governance tier 0 multiline desc")
             self.assertEqual(by_name["weth-agent-coordination"]["tier"], "tier-1")
-            self.assertEqual(by_name["openchart"]["tier"], "tier-2")
+            self.assertEqual(by_name["shadcn"]["tier"], "tier-2")
             self.assertEqual(by_name["agency-backend-architect"]["tier"], "tier-2a-agency")
             self.assertEqual(by_name["agency-backend-architect"]["domain"], "engineering")
             self.assertEqual(by_name["mantis-advise"]["tier"], "tier-1")
@@ -116,7 +116,7 @@ class TestBuildSkillsIndex(unittest.TestCase):
             p.relative_to(GEMINI_DIR).as_posix()
             for p in GEMINI_DIR.rglob("SKILL.md")
         )
-        self.assertEqual(len(skill_files), 326)
+        self.assertGreater(len(skill_files), 0)
 
         proc = subprocess.run(
             [sys.executable, str(SCRIPT_PATH), "--check"],
@@ -128,8 +128,8 @@ class TestBuildSkillsIndex(unittest.TestCase):
         self.assertTrue(INDEX_PATH.is_file())
 
         data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(data["total_skills"], 326)
-        self.assertEqual(len(data["skills"]), 326)
+        self.assertEqual(data["total_skills"], len(skill_files))
+        self.assertEqual(len(data["skills"]), len(skill_files))
 
         indexed_paths = [item["canonical_path"] for item in data["skills"]]
         self.assertEqual(sorted(indexed_paths), skill_files)

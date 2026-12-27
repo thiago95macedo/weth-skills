@@ -45,7 +45,7 @@ Toda decisão técnica tomada durante a execução de uma tarefa deve respeitar 
 
 ### Caso 4: Convenções Nativas Apple vs Interfaces Web
 * **Cenário:** A skill `apple-design` sugere cantos squircle contínuos proprietários em um dashboard corporativo web.
-* **Conflito:** O Nível 3/4 (stack web do projeto + `impeccable` Modo Operate / `frontend-ui-engineering`) exige componentes web standards e densidade de dados.
+* **Conflito:** O Nível 3/4 (stack web do projeto + `impeccable` Modo Operate) exige componentes web standards e densidade de dados.
 * **Resolução:** Descartam-se as convenções exclusivas de iOS e aplicam-se apenas os princípios universais de contraste e tipografia.
 
 ### Caso 5: Ferramentas Ofensivas e Comandos com Privilégio (`sudo`)

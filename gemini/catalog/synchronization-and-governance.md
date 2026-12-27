@@ -91,7 +91,7 @@ Para evitar sobrescritas cegas ou quebra de dependências em repositórios que p
 
 ## 7. Como Adicionar Novas Skills a Projetos Consumidores
 
-Ao disponibilizar uma nova competência a um subprojeto (ex.: adicionar `frontend-ui-engineering` ou um especialista do Agency Agents):
+Ao disponibilizar uma nova competência a um subprojeto (ex.: adicionar `impeccable` ou `shadcn`):
 
 1. **Avaliar a Frequência e Natureza da Demanda:**
    - Se a demanda for ocasional, utilize o **Progressive Disclosure**: o agente de coordenação pode consultar a skill diretamente em seu caminho central via leitura de arquivo (`skills/gemini/...`), sem criar links ou cópias locais.

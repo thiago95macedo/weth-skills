@@ -39,11 +39,13 @@ Documentação técnica da suíte de design e refinamento de interfaces Impeccab
 
 ## 4. Versão ou Commit Utilizado
 
-* **Versão:** `4.8.1`
-* **Commit Hash:** `a90602e9f6fed600d6d9b18cf78275d66cac7a6c`
-* **Data do Commit:** `Sun Nov 8 17:20:32 2026 -0800`
-* **Mensagem:** `Merge pull request #1342 from pbakaus/needs-you/agents-engine-hook-options`
+* **Versão da Skill:** `4.13.21`
+* **Versão do Engine CLI (`scripts/VERSION`):** `0.1.56`
+* **Commit Hash:** `6e7765487e0753ba4ac7fd9cd8af6b6086e7d78a`
+* **Data do Commit:** `2026-12-27 02:19:25 +0500`
+* **Mensagem:** `Merge pull request #2367 from pbakaus/loop-pin-0-3-3`
 * **Ramo:** `main`
+* **Ativação Global:** symlink em `~/.gemini/config/skills/impeccable` → `<CATALOG_ROOT>/impeccable`
 
 ---
 
@@ -55,7 +57,7 @@ Documentação técnica da suíte de design e refinamento de interfaces Impeccab
   ---
   name: impeccable
   description: "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks."
-  version: 4.8.1
+  version: 4.13.21
   ---
   ```
 
@@ -70,7 +72,7 @@ skills/gemini/impeccable/
 ├── SKILL.md                           # Ponto de entrada canônico com diretrizes e comandos
 ├── LICENSE                            # Licença Apache 2.0
 ├── NOTICE.md                          # Atribuições e avisos formais
-├── reference/                         # Guias táticos e playbooks específicos (28 documentos)
+├── reference/                         # Guias táticos e playbooks específicos (49 arquivos)
 │   ├── mode-operate.md                # Diretrizes mandatórias para dashboards e ferramentas
 │   ├── craft-floor.md                 # Padrões mínimos inegociáveis de qualidade visual
 │   ├── new-work.md                    # Metodologia de criação de novas superfícies

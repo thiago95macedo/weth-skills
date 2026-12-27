@@ -16,4 +16,4 @@ Documentação técnica da skill `design-systems` (Tier 1) para seleção, adapt
 
 ## 3. Ativação e Uso no WETH
 * Acionada quando um projeto web precisa adotar ou validar um design system estruturado com referência de marca.
-* Deve respeitar a hierarquia WETH: para dashboards operacionais, combinar com `impeccable` (Modo Operate) e `frontend-ui-engineering`.
+* Deve respeitar a hierarquia WETH: para dashboards operacionais, combinar com `impeccable` (Modo Operate).

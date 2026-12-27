@@ -9,10 +9,10 @@ Antes de propor, criar ou alterar qualquer recurso na infraestrutura WETH (Dokpl
 ### A. Camada de Borda e Proxy Reverso (Traefik / Dokploy)
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
-| O domínio segue o padrão oficial? | `.infra` (serviços compartilhados), `.dev` (desenvolvimento/homologação), `.prod` (produção). Sem `.hml`. | **Bloquear.** Ajustar para o padrão oficial. |
+| O domínio segue o padrão oficial? | `.infra` (serviços compartilhados), `.dev` (desenvolvimento/homologação), `.prod` (produção). | **Bloquear.** Ajustar para o padrão oficial (ou justificar exceção). |
 | O domínio entra em conflito com rotas existentes? | Único em `/etc/dokploy/traefik/dynamic/*.yml` e nas labels Traefik. | **Bloquear.** Ajustar nome do domínio. |
 | O alias do container está declarado na `dokploy-network`? | Traefik deve apontar para alias único e estável (ex.: `<projeto>-dev-api:<porta>`), nunca para nome genérico (`connect-api`). | Ajustar `aliases` na rede `dokploy-network`. |
-| Há tentativa de reativar o Caddy legado (`weth_proxy`)? | `weth_proxy` permanece parado enquanto o Traefik ocupar `80/443`. | **Bloquear.** Não disputar portas `80/443`. |
+| Há tentativa de reintroduzir o Caddy (`weth_proxy`) ou outro proxy? | Caddy (`weth_proxy`) foi substituído pelo `dokploy-traefik` (único nas portas `80/443` em IPv4/IPv6). Sem containers, imagens ou volumes `caddy`/`weth_proxy` no inventário atual. Não reintroduzir proxy concorrente sem decisão arquitetural explícita. | **Bloquear.** Não disputar portas `80/443`. |
 
 ---
 
@@ -39,7 +39,7 @@ Antes de propor, criar ou alterar qualquer recurso na infraestrutura WETH (Dokpl
 | Pergunta de Verificação | Critério de Aceitação | Ação se Violado |
 | :--- | :--- | :--- |
 | Há tentativa de editar `/etc/hosts`? | **TERMINANTEMENTE PROIBIDO.** Todo roteamento usa `weth_dns` (`dnsmasq`) + `weth0` (`systemd-resolved`). | **Veto absoluto.** |
-| O escopo do `weth0` preserva a resolução externa? | Apenas `~test ~infra ~dev ~prod` apontam para `127.0.0.1:5300` em `weth0`, com `default-route no`. | Jamais alterar interface física ou default-route. |
+| O escopo do `weth0` preserva a resolução externa? | Apenas `~infra ~dev ~prod` apontam para `127.0.0.1:5300` em `weth0`, com `default-route no`. | Jamais alterar interface física ou default-route. |
 | Os certificados usam a CA local correta? | Certificado SAN emitido pela `WETH Infra Local Root CA` cobrindo `*.infra`, `*.dev` e `*.prod`. Não assumir Let's Encrypt público para TLDs internos. | Usar `/etc/dokploy/traefik/dynamic/weth-tls.yml`. |
 
 ---

@@ -107,7 +107,7 @@ O usuário não precisa citar a skill; o Antigravity aplica as diretrizes de coo
 > *"Precisamos construir a tela de listagem de faturas atrasadas no Dashboard Web, com gráficos de tendência e tabela paginada com ordenação."*
 * **Ação do Agente Principal:**
   - Domínio: Frontend Operacional / UI (respeitando a stack definida no `AGENTS.md` do projeto).
-  - Conhecimento Principal: `frontend-ui-engineering` / `agency-frontend-developer` (consultado sob demanda).
+  - Conhecimento Principal: `impeccable` Modo *Operate* (consultado sob demanda/global).
   - Complementares: `impeccable` (Modo Operate), `agency-data-visualization-engineer`.
   - Entrega: Código do componente pronto, limpo e acessível, com visual contido e foco em dados.
 

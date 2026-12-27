@@ -14,7 +14,7 @@ import yaml
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT = Path(__file__).resolve().parent / "skills-index.json"
 
-TIER_2_DATA_UI = frozenset({"openchart", "opendata-api", "shadcn"})
+TIER_2_DATA_UI = frozenset({"shadcn"})
 
 MANTIS_REFERENCE_ONLY = frozenset({
     "mantis-meta-agent",
@@ -29,21 +29,13 @@ MANTIS_REFERENCE_ONLY = frozenset({
 })
 
 DOMAIN_BY_SKILL: dict[str, str] = {
-    "apple-design": "design",
     "design-systems": "design",
     "emil-design-eng": "design",
-    "epic-design": "design",
-    "frontend-design": "design",
-    "frontend-ui-engineering": "frontend",
     "impeccable": "design",
-    "openchart": "data-viz",
-    "opendata-api": "data",
     "professional-technical-operations": "governance",
     "security-audit": "security",
     "shadcn": "frontend",
     "svg-design": "design",
-    "ui-ux-pro-max": "design",
-    "web-design-guidelines": "frontend",
     "weth-agent-coordination": "orchestration",
     "weth-project-onboarding": "governance",
     "whmcs-development": "whmcs",
