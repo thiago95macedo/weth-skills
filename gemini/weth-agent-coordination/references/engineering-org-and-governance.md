@@ -152,6 +152,7 @@ Nem toda tarefa percorre as 13 etapas com a mesma cerimônia. O Tech Lead escala
 
 ## 6. Processo de Aprovação e Liberação em Produção
 
+0. **Recuperação Obrigatória de Contexto Operacional:** Antes de perguntar ao demandante qual servidor, painel ou método de deploy utilizar, consulte `AGENTS.md`, a documentação operacional do projeto (`docs/workflows/deploy.md`, `docs/deploy.md`, `docs/runtime/`, `docs/database-workflow.md` ou equivalente) e o histórico recente (`git log`). Ausência de CI/CD não indica ausência de procedimento de deploy. Se houver divergência entre documentação, configuração e histórico, reporte-a explicitamente e peça confirmação **somente** do dado realmente desconhecido.
 1. **Pré-checagem:** diff limpo/restrito ao escopo, sintaxe e validação integrada aprovadas (testes, revisão, segurança, desempenho, confiabilidade), patches de banco e comparação entre versão local e produção (nunca sobrescrever cegamente se houver divergência).
 2. **Proposta ao demandante:** apresentar o que será publicado, evidências, impacto, risco, plano de rollback e eventuais pendências de verificação.
 3. **Gate Humano 1 — Aceitação do Produto:** confirmar que a entrega atende aos critérios solicitados (*reprovação → retorna ao Tech Lead para correção e nova avaliação*).

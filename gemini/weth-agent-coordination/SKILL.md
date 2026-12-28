@@ -42,7 +42,7 @@ Esta skill orienta o agente principal (Google Gemini / Antigravity) a atuar como
 ```
 
 * **A — Interpretar:** Identifique objetivo, tipo de entrega, domínio, faixa de risco (**Baixo**, **Médio**, **Alto** ou **Crítico**) e restrições explícitas do usuário.
-* **B — Mapear Contexto:** Leia o `AGENTS.md` local do projeto ativo (e estado mínimo de retomada, se aplicável). Inspecione somente o necessário para decidir e executar. Considere `professional-technical-operations` (`tier-0`) para privilégios/`sudo` e segurança; ative skills condicionais (`workspace-infrastructure`, `whmcs-development`, `weth-guidelines`, etc.) **somente** quando o escopo justificar.
+* **B — Mapear Contexto:** Leia o `AGENTS.md` local do projeto ativo (e estado mínimo de retomada, se aplicável). Em demandas de **infraestrutura, banco ou deploy/publicação**, consulte obrigatoriamente a documentação operacional existente (`docs/workflows/deploy.md`, `docs/deploy.md`, `docs/runtime/`, `docs/database-workflow.md` ou equivalente) e o histórico recente **antes** de perguntar destino ou método ao usuário. Se houver divergência entre documentação, configuração e histórico, reporte a divergência e pergunte somente o dado realmente desconhecido. Considere `professional-technical-operations` (`tier-0`) para privilégios/`sudo` e segurança; ative skills condicionais (`workspace-infrastructure`, `whmcs-development`, `weth-guidelines`, etc.) **somente** quando o escopo justificar.
 * **C — Consultar Sob Demanda:** Selecione apenas as competências necessárias (em geral 1 principal; em tarefas multidomínio, no máximo 2 complementares) via `skills-index.json`, `sources.json`, [domain-mappings.md](references/domain-mappings.md) e [engineering-org-and-governance.md](references/engineering-org-and-governance.md).
 * **D — Combinar Domínios:** Defina contratos/interfaces antes de execuções paralelas. Em entregas multidomínio, siga `Arquitetura → Segurança/Dados → Backend → Frontend/UX → Validação`. O teto de 3–4 competências é limite máximo, nunca meta.
 * **E — Revisar & Resolver Conflitos (Hierarquia de Cinco Níveis):**
@@ -68,7 +68,7 @@ Aplique de forma proporcional à faixa de risco (detalhes em [engineering-org-an
 
 ## 4. Continuidade Operacional entre Conversas
 
-1. **Retomada com Contexto Mínimo:** Leia apenas `<projeto>/AGENTS.md`, o controle de estado já adotado pelo projeto (ex.: `.superpowers/`, `docs/tasks.md`), e `git status --short` (últimos commits só se necessário).
+1. **Retomada com Contexto Mínimo:** Leia `<projeto>/AGENTS.md`, o controle de estado adotado pelo projeto (ex.: `.superpowers/`, `docs/runtime/`, `docs/tasks.md`) e `git status --short` (últimos commits quando útil). Em tarefas de **deploy/infra**, inclua `docs/workflows/deploy.md` (ou `docs/deploy.md`) e **não** pergunte o destino de produção se já estiver documentado; ausência de CI/CD não significa ausência de processo conhecido.
 2. **Registro Incremental por Marcos:** Registre decisões relevantes e progresso apenas em marcos significativos, usando o mecanismo já existente no repositório (sem criar estruturas paralelas em tarefas pontuais).
 3. **Handoff Conciso (4 pontos):** Ao encerrar etapa incompleta, sintetize: **Marco atual / Objetivo**, **Decisões e restrições ativas**, **Arquivos e validações**, e **Próximo passo imediato**.
 
